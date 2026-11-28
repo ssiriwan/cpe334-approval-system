@@ -12,6 +12,7 @@
 #   PROJECT_ID, REGION, IMAGE_TAG   required (IMAGE_TAG = full 40-char commit SHA)
 #   SERVICE_NAME, MIGRATE_JOB_NAME  optional (default: sd3cdaba1, sd3cdaba1-migrate)
 #   ROLLBACK                        true | false (default false)
+#   SEED_DEMO                       true | false (default false; workflow_dispatch demo input)
 #   GITHUB_ENV                      when set, SERVICE_URL / DEPLOYED_IMAGE are
 #                                   appended so later workflow steps can use them
 #
@@ -44,8 +45,13 @@ set -euo pipefail
 SERVICE_NAME="${SERVICE_NAME:-sd3cdaba1}"
 MIGRATE_JOB_NAME="${MIGRATE_JOB_NAME:-sd3cdaba1-migrate}"
 ROLLBACK="${ROLLBACK:-false}"
+SEED_DEMO="${SEED_DEMO:-false}"
 [[ "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]] || { echo 'Invalid image tag.' >&2; exit 1; }
 [[ "$ROLLBACK" == true || "$ROLLBACK" == false ]] || { echo 'Invalid rollback mode.' >&2; exit 1; }
+[[ "$SEED_DEMO" == true || "$SEED_DEMO" == false ]] || { echo 'Invalid SEED_DEMO value.' >&2; exit 1; }
+if [[ "$SEED_DEMO" == true && "$ROLLBACK" == true ]]; then
+  echo 'SEED_DEMO is ignored during rollback.' >&2
+fi
 
 # ------------------------------------------------------------------------------
 # 2. Find the image and pin it by digest
@@ -62,6 +68,14 @@ DIGEST_IMAGE="$(gcloud artifacts docker images describe "$IMAGE" --project="$PRO
 # ------------------------------------------------------------------------------
 if [[ "$ROLLBACK" == false ]]; then
   gcloud run jobs update "$MIGRATE_JOB_NAME" --image="$DIGEST_IMAGE" --project="$PROJECT_ID" --region="$REGION" --quiet
+  if [[ "$SEED_DEMO" == true ]]; then
+    # Explicit opt-in from workflow_dispatch `demo`. The password is read by the
+    # job from Secret Manager; it is never printed or passed as a literal env.
+    gcloud run jobs update "$MIGRATE_JOB_NAME" \
+      --update-env-vars "SEED_DEMO_DATA=true" \
+      --set-secrets "DATABASE_URL=sd3cdaba1-database-url:latest,ADMIN_PASSWORD=sd3cdaba1-admin-password:latest,DEMO_USER_PASSWORD=sd3cdaba1-demo-password:latest" \
+      --project="$PROJECT_ID" --region="$REGION" --quiet
+  fi
   gcloud run jobs execute "$MIGRATE_JOB_NAME" --wait --project="$PROJECT_ID" --region="$REGION" --quiet
 else
   echo 'Rollback: reuse existing image; skip tests, build, migration and seed.'
