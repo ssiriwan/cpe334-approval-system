@@ -66,6 +66,11 @@ on:
         type: string
         required: false
         default: ''
+      demo:
+        description: 'Seed the synthetic demo accounts during the migration job (for TA review). Password stays in Secret Manager.'
+        type: boolean
+        required: false
+        default: false
 
 # Least privilege by default; the deploy job adds `id-token: write` below.
 permissions:
@@ -112,6 +117,7 @@ jobs:
       # Image tag = commit SHA (or the rollback SHA that was typed in).
       IMAGE_TAG: ${{ inputs.image_tag || github.sha }}
       ROLLBACK: ${{ inputs.image_tag != '' }}
+      SEED_DEMO: ${{ inputs.demo }}
     steps:
       # ------------------------------------------------------------------------
       # 1. Get the source code (no git credentials kept on the runner)
@@ -163,6 +169,8 @@ jobs:
       #    DEPLOYED_IMAGE for the next steps.
       # ------------------------------------------------------------------------
       - name: Verify image, migrate and deploy
+        env:
+          SEED_DEMO: ${{ env.SEED_DEMO }}
         run: bash deploy/release.sh
 
       # ------------------------------------------------------------------------
