@@ -12,6 +12,7 @@ import {
 import { listPendingReviews, returnRequest, submitReview } from '../services/review.service.js';
 import { getRequestHistory } from '../services/history.service.js';
 import { parseRequestFilters } from '../validation/filters.js';
+import { getRequesterSummary, getReviewerSummary } from '../services/report.service.js';
 import { listAttachments, uploadAttachment } from '../services/attachment.service.js';
 
 const upload = multer({
@@ -57,6 +58,28 @@ requestsRouter.get(
       const filters = parseRequestFilters(req.query);
       const { requests, count } = await listPendingReviews(req.user!.id, filters);
       res.status(200).json({ data: { requests, count } });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+requestsRouter.get('/reports/summary', async (req, res, next) => {
+  try {
+    const filters = parseRequestFilters(req.query);
+    res.status(200).json({ data: await getRequesterSummary(req.user!.id, filters) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+requestsRouter.get(
+  '/reports/review-summary',
+  requireRole(Role.REVIEWER),
+  async (req, res, next) => {
+    try {
+      const filters = parseRequestFilters(req.query);
+      res.status(200).json({ data: await getReviewerSummary(req.user!.id, filters) });
     } catch (error) {
       next(error);
     }
