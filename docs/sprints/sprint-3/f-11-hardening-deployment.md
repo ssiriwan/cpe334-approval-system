@@ -1,33 +1,33 @@
-# Contract F-11 — Hardening, Regression & Deployment (Planned)
+# Contract F-11 — Hardening, Regression & Deployment
 
-> **Feature ID:** F-11 · **Issue:** #72 · **Linked requirements:** NFR-01..NFR-06
+> **Feature ID:** F-11 · **Issues:** #97 (contract), #101 (implementation) · **Linked requirements:** NFR-01..NFR-06
 > **Owner:** T (67070501021) · **Reviewer:** Oum (67070501075)
-> **Status:** v1.0 **PLANNED** — final Sprint 3 activity; no work claimed as done here
+> **Status:** v1.1 **implementation-ready** — supersedes the v1.0 *planned* contract in Deliverable 2; committed before measurements/code (#97)
 > **Artifact:** `docs/sprints/sprint-3/f-11-hardening-deployment.md`
 > **Dependencies:** F-01..F-10 (all product features)
 
 ---
 
-## 1. Feature SDS (planned)
+## 1. Feature SDS
 
 Final hardening pass on the integrated product. No new business feature; the goal is measurable NFR evidence and a reproducible final release.
 
-### Planned work items
-| Item | NFR | Planned verification |
+### Work items and verification
+| Item | NFR | Verification / evidence |
 | :--- | :--- | :--- |
-| Secret scan, dependency audit, cookie flags review | NFR-01 | secret scan + code review + TEST-AUTH-01..05 |
-| p95 < 300 ms over 50 warm requests for list/review endpoints; no N+1 | NFR-02 | autocannon/timing script with recorded output |
-| Restart + clean-clone `migrate deploy` + seed reproducibility | NFR-03 | restart test + clean DB run |
-| Negative/boundary suite for every new endpoint, no stack trace/secret in response | NFR-04 | negative tests + error middleware review |
-| 100% AC mapped to an executed test | NFR-05 | AC/TEST registry (#81) + traceability (#73) |
+| Secret scan, dependency audit, cookie flags review | NFR-01 | `secret scan` command output + code review + TEST-AUTH-01..05 |
+| p95 < 300 ms over 50 warm requests for list/review/report endpoints; no N+1 | NFR-02 | autocannon/timing script with **recorded output**, not invented numbers |
+| Restart + clean-clone `migrate deploy` + seed reproducibility | NFR-03 | restart test (read back after restart) + clean DB run |
+| Negative/boundary suite for every endpoint, no stack trace/secret in response | NFR-04 | negative test matrix with asserted 4xx codes |
+| 100% AC mapped to an executed test | NFR-05 | AC/TEST registry + final traceability matrix (#104) |
 | Docker + env injection + `/api/health`, GCP deploy, migration job | NFR-06 | clean-clone build/run + deployed health commit check |
-| CSRF token / rate limiting / audit export review | NFR-01/04 | document decision; implement only if approved in change log |
+| CSRF token / rate limiting / audit export | NFR-01/04 | document decision; implement only with an approved change record |
 
 **Out of scope for F-11 unless a change record is approved:** new business rules, new screens, new roles.
 
 ---
 
-## 2. Acceptance criteria (planned)
+## 2. Acceptance criteria
 
 | ID | Criterion |
 | :--- | :--- |
@@ -38,7 +38,7 @@ Final hardening pass on the integrated product. No new business feature; the goa
 | AC-19.5 | Every AC has an executed test or documented verification; no unexecuted check marked passed. |
 | AC-19.6 | Deployed `/api/health` commit matches the final release tag; Docker build/run reproducible. |
 
-## 3. Software Test Specification (planned)
+## 3. Software Test Specification
 
 | Test ID | AC | Level | Expected |
 | :--- | :--- | :--- | :--- |
@@ -49,10 +49,11 @@ Final hardening pass on the integrated product. No new business feature; the goa
 | TEST-20.5 | AC-19.5 | traceability | registry has no orphan AC/test |
 | TEST-20.6 | AC-19.6 | deploy | health commit == release tag |
 
-## 4. Definition of Done (future)
-All six NFR rows measured with recorded evidence; failed/skipped tests disclosed; final release + tag + deployed URL recorded; remaining-work table closed or explicitly carried forward.
+## 4. Definition of Done (final)
+All six NFR rows measured with recorded evidence (or an explicit access check where a measurement is not appropriate); failed/skipped tests disclosed; final release + tag + deployed URL recorded; remaining-work table closed or explicitly carried forward.
 
 ## 5. Version history
 | Version | Date | Change | Reason |
 | :--- | :--- | :--- | :--- |
 | v1.0 | 28 Nov 2026 | Initial planned hardening/deployment contract. | Deliverable 2 Part C requires contracts for remaining features. |
+| v1.1 | 10 Dec 2026 | Promote to implementation-ready with concrete verification commands and DoD for the final release. | Final delivery Part C/D require measured NFR results, not planned rows. |

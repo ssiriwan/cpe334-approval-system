@@ -31,8 +31,9 @@
 | ID | Status | Missing AC / verification | Owner | Dependency | Next action | Target | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | F-09 | Implemented / Tested | Acceptance after teammate PR review; merge to `main`; UAT re-test on deployed candidate | T | PR review | Substantive review + merge, then record release commit | 29 Nov 2026 | PR + merge commit |
-| F-10 | Planned | AC-18.1..18.6, TEST-19.1..19.6 all unexecuted | Oum | F-01, F-04, F-07 | New reviewed migration for `ADMIN_*` history actions; implement + TDD | 6 Dec 2026 (contract + start) | Contract, then test output |
-| F-11 | Planned | AC-19.1..19.6, TEST-20.1..20.6 all unexecuted | T | F-01..F-10 | Run NFR measurement scripts, secret scan, clean-clone check | 9–11 Dec 2026 | NFR evidence table |
+| F-10 | Contract final (v1.1), implementation pending | AC-18.1..18.6, TEST-19.1..19.6 all unexecuted | Oum | F-01, F-04, F-07 (#97 contract) | New reviewed migration for `ADMIN_*` history actions; implement + TDD (#99/#100) | 10–12 Dec 2026 | Contract, then test output |
+| F-11 | Contract final (v1.1), implementation pending | AC-19.1..19.6, TEST-20.1..20.6 all unexecuted | T | F-01..F-10 (#97 contract) | Run NFR measurement scripts, secret scan, clean-clone check (#101) | 10–12 Dec 2026 | NFR evidence table |
+| F-09 reporting | Contract v1.0, implementation pending | AC-17.6..17.8, TEST-18.6..18.8 unexecuted | T | F-09 filters (#72) | Implement summary endpoint + UI (#98) | 10–12 Dec 2026 | `f-09-reporting.md`, test output |
 | F-07 limitation | Implemented with boundary | `RETURN` from `PENDING_STAGE2` rejected; max two stages | T | F-06/F-07 | Decide in Sprint 3 whether to extend; requires approved change record | 6 Dec 2026 | Decision record |
 | UAT re-test | Planned | Re-run Lab 6 UAT cases against integrated candidate (F-PB-01/02, CE-F-01, UATF-01) | Both | Release candidate | Execute + record results | 10 Dec 2026 | UAT result table |
 | Final release | Planned | Final tag, deployed health commit match, PDF + video | Both | F-09..F-11 | Release PR, deploy, verify, assemble | 13 Dec 2026 | Tag + URL |
