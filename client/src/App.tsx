@@ -53,9 +53,32 @@ function PublicLoginRoute() {
     );
   }
   if (user) {
-    return <Navigate to={user.role === 'REVIEWER' ? '/reviewer/pending' : '/requests/my'} replace />;
+    return (
+      <Navigate
+        to={user.role === 'ADMIN' ? '/admin' : user.role === 'REVIEWER' ? '/reviewer/pending' : '/requests/my'}
+        replace
+      />
+    );
   }
   return <LoginPage />;
+}
+
+function RootRedirect() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-500">
+        Checking session...
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" replace />;
+  return (
+    <Navigate
+      to={user.role === 'ADMIN' ? '/admin' : user.role === 'REVIEWER' ? '/reviewer/pending' : '/requests/my'}
+      replace
+    />
+  );
 }
 
 export function AppRoutes() {
@@ -118,7 +141,7 @@ export function AppRoutes() {
           </Layout>
         }
       />
-      <Route path="/" element={<Navigate to="/requests/my" replace />} />
+      <Route path="/" element={<RootRedirect />} />
       <Route
         path="*"
         element={

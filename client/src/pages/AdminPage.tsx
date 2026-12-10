@@ -18,7 +18,7 @@ export function AdminPage() {
     try {
       const [u, r] = await Promise.all([
         apiFetch<UsersResponse>('/api/admin/users'),
-        apiFetch<{ requests: ApprovalRequest[] }>('/api/requests/pending'),
+        apiFetch<{ requests: ApprovalRequest[] }>('/api/admin/requests'),
       ]);
       setUsers(u.users);
       setRequests(r.requests);

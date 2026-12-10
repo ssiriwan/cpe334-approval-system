@@ -74,18 +74,22 @@ async function main() {
   }
 
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 12);
+  // Admin password comes from its own secret (sd3cdaba1-admin-password) when
+  // present, falling back to the demo password for local/CI seeds.
+  const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD ?? DEMO_PASSWORD, 12);
 
   for (const account of accounts) {
+    const hash = account.role === Role.ADMIN ? adminPasswordHash : passwordHash;
     await prisma.user.upsert({
       where: { email: account.email },
       update: {
         name: account.name,
         role: account.role,
-        passwordHash,
+        passwordHash: hash,
       },
       create: {
         ...account,
-        passwordHash,
+        passwordHash: hash,
       },
     });
   }

@@ -17,6 +17,19 @@ export function listAdminUsers() {
   return prisma.user.findMany({ select: PUBLIC_USER, orderBy: { createdAt: 'asc' } });
 }
 
+/** Requests an admin may reassign (still awaiting a decision at some stage). */
+export async function listAdminRequests() {
+  const records = await prisma.approvalRequest.findMany({
+    where: { status: { in: ASSIGNABLE } },
+    orderBy: { createdAt: 'asc' },
+    include: {
+      requester: { select: PUBLIC_USER },
+      assignedReviewer: { select: PUBLIC_USER },
+    },
+  });
+  return records.map((r) => ({ ...r, amount: (r.amount as Prisma.Decimal).toFixed(2) }));
+}
+
 /** check order: existence -> payload -> transaction (role update + audit). */
 export async function changeUserRole(targetId: string, adminId: string, body: unknown) {
   const target = await prisma.user.findUnique({ where: { id: targetId }, select: { id: true } });
@@ -44,6 +57,13 @@ export async function reassignRequest(requestId: string, adminId: string, body: 
     throw new AppError(400, 'INVALID_STATE_TRANSITION', `Request is already ${request.status}.`);
   }
   const { reviewerId, stage } = assignSchema.parse(body ?? {});
+  if (stage !== undefined && stage !== request.stage) {
+    throw new AppError(
+      400,
+      'INVALID_STATE_TRANSITION',
+      `Request is at stage ${request.stage}; cannot assign stage ${stage}.`
+    );
+  }
 
   const reviewer = await prisma.user.findUnique({
     where: { id: reviewerId }, select: { id: true, role: true },

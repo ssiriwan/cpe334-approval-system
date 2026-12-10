@@ -25,6 +25,7 @@ beforeAll(async () => {
   await upsert(ADMIN, 'System Admin', Role.ADMIN);
   await upsert(OWNER, 'Admin Test Owner', Role.REQUESTER);
   await upsert(REVIEWER, 'T Reviewer', Role.REVIEWER);
+  await upsert('manager.hybrid@cpe334.local', 'Manager Hybrid', Role.REVIEWER);
 });
 afterAll(async () => {
   if (ids.length) await prisma.approvalRequest.deleteMany({ where: { id: { in: ids } } });
@@ -102,5 +103,55 @@ describe('F-10 admin (TEST-19.1..19.6)', () => {
       .set('Cookie', await cookie(ADMIN)).send({ decision: 'APPROVE' });
     expect(review.status).toBe(403);
     expect(review.body.error.code).toBe('FORBIDDEN');
+  });
+
+  it('TEST-19.7: stage mismatch is rejected with INVALID_STATE_TRANSITION', async () => {
+    const id = await makeRequest(); // PENDING stage 1
+    const reviewer = await prisma.user.findUniqueOrThrow({ where: { email: REVIEWER } });
+    const before = await prisma.approvalRequest.findUniqueOrThrow({ where: { id } });
+    const r = await request(app).patch(`/api/admin/requests/${id}/assignment`)
+      .set('Cookie', await cookie(ADMIN)).send({ reviewerId: reviewer.id, stage: 2 });
+    expect(r.status).toBe(400);
+    expect(r.body.error.code).toBe('INVALID_STATE_TRANSITION');
+    const after = await prisma.approvalRequest.findUniqueOrThrow({ where: { id } });
+    expect(after.assignedReviewerId).toBe(before.assignedReviewerId);
+    expect(after.stage).toBe(1);
+  });
+
+  it('TEST-19.8: stage-2 reassignment works and terminal requests are rejected', async () => {
+    const manager = await prisma.user.findUniqueOrThrow({ where: { email: 'manager.hybrid@cpe334.local' } });
+    const reviewer = await prisma.user.findUniqueOrThrow({ where: { email: REVIEWER } });
+    const id = await makeRequest(); // 7500 EQUIPMENT -> stage 1 manager.hybrid
+    const approve1 = await request(app).post(`/api/requests/${id}/review`)
+      .set('Cookie', await cookie('manager.hybrid@cpe334.local'))
+      .send({ decision: 'APPROVE', comment: 'Stage 1' });
+    expect(approve1.status).toBe(200);
+    expect(approve1.body.data.request.status).toBe('PENDING_STAGE2');
+
+    const reassign = await request(app).patch(`/api/admin/requests/${id}/assignment`)
+      .set('Cookie', await cookie(ADMIN)).send({ reviewerId: manager.id, stage: 2 });
+    expect(reassign.status).toBe(200);
+    expect(reassign.body.data.request.assignedReviewerId).toBe(manager.id);
+    expect(reassign.body.data.request.stage).toBe(2);
+
+    const approve2 = await request(app).post(`/api/requests/${id}/review`)
+      .set('Cookie', await cookie('manager.hybrid@cpe334.local'))
+      .send({ decision: 'APPROVE', comment: 'Stage 2' });
+    expect(approve2.status).toBe(200);
+    expect(approve2.body.data.request.status).toBe('APPROVED');
+
+    const terminal = await request(app).patch(`/api/admin/requests/${id}/assignment`)
+      .set('Cookie', await cookie(ADMIN)).send({ reviewerId: reviewer.id, stage: 2 });
+    expect(terminal.status).toBe(400);
+    expect(terminal.body.error.code).toBe('INVALID_STATE_TRANSITION');
+  });
+
+  it('TEST-19.9: GET /api/admin/requests lists only assignable requests for ADMIN', async () => {
+    const id = await makeRequest();
+    const asAdmin = await request(app).get('/api/admin/requests').set('Cookie', await cookie(ADMIN));
+    expect(asAdmin.status).toBe(200);
+    expect((asAdmin.body.data.requests as Array<{ id: string }>).map((x) => x.id)).toContain(id);
+    const asUser = await request(app).get('/api/admin/requests').set('Cookie', await cookie(OWNER));
+    expect(asUser.status).toBe(403);
   });
 });
