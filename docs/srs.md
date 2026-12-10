@@ -60,13 +60,13 @@
 
 ### 3.4 Sprint 3 Progress in this Deliverable
 - **F-09 (implemented/tested):** server-side `status`/`category`/`from`/`to` filters on both list endpoints, result count, and URL-synced filter UI.
-- **F-10 (admin) / F-11 (hardening):** contracts only — explicitly **planned**, no AC has been executed.
+- **F-10 (admin):** implemented and tested in Sprint 3 (#99/#100, PR #120 merged `8d06bbd`). **F-11 (hardening):** NFR measured (#101).
 
 ### 3.5 Explicit Exclusions (สิ่งที่ยังไม่ทำ — status at Deliverable 2)
 - ไม่มีระบบตัดเงินหรือ Payment Gateway จริง; ไม่มีการแจ้งเตือนภายนอก (SMS/Email/Slack); ไม่เชื่อมบัญชีธนาคาร; ใช้สกุล THB เดียว
 - ไม่มี self-registration / password recovery; ใช้ seed demo accounts เท่านั้น
 - Sprint 1 exclusions ที่เลื่อนมาแล้วจาก history: attachments / return-for-revision / multi-stage (ตอนนี้ **ทำแล้วใน Sprint 2**)
-- ยังไม่มี: Admin endpoints (F-10), full reporting/aggregation, audit export, rate limiting, CSRF token, real production secrets (F-11 / Sprint 3)
+- Audit export, rate limiting, CSRF token, real production secrets (F-11 / Sprint 3)
 - `RETURN` จาก `PENDING_STAGE2` และมากกว่า 2 stages ยังไม่รองรับ (burned into F-07 contract, disclosed)
 
 > มุ่งหมายของ §3.5 คือเอกสาร ณ Deliverable 2 — รายการ Sprint 1 เดิมในหัวข้อเดิมยังคงเป็นหลักฐานประวัติศาสตร์ของสิ่งที่เคยกันออกไปใน Sprint 1
@@ -97,7 +97,7 @@
 | **FR-08** | รองรับการอนุมัติหลายระดับขั้น (Multi-stage Approval) พร้อมบันทึกประวัติแยกแต่ละ stage | S2 | AC-15.1..15.6 / TEST-16.1..16.6 (RED `9f76c59` → GREEN `142bbe6`) |
 | **FR-09** | รองรับการแนบไฟล์เอกสารประกอบคำขอ พร้อมระบบควบคุมสิทธิ์การเข้าถึงไฟล์ | S2 | AC-16.1..16.6 / TEST-17.1..17.6 (RED `7e9d98b` → GREEN `8ae1271`) |
 | **FR-10** | ค้นหา คัดกรองคำขอ และออกรายงานสรุปยอดงบประมาณตามสถานะและหมวดหมู่ | S3 | **Complete:** filters AC-17.1..17.5 / TEST-18.1..18.5 + reporting AC-17.6..17.8 / TEST-18.6..18.8, PASS on candidate |
-| **FR-11** | Admin สามารถจัดการบัญชีผู้ใช้, บทบาท, และ reviewer assignment ได้ | S3 | **IN PROGRESS** — contract v1.1 final; AC-18.1..18.6 / TEST-19.1..19.6 pending implementation (#99/#100) |
+| **FR-11** | Admin can manage users, roles, and reviewer assignment | S3 | **Complete:** AC-18.1..18.6 / TEST-19.1..19.9 PASS (`server/tests/admin.test.ts`, `AdminPage.test.tsx`, PR #120 merged `8d06bbd`). Honest AC-18.6 note: ADMIN is blocked by `requireRole(REVIEWER)` with `403 FORBIDDEN` before any decision; `SELF_APPROVAL_NOT_ALLOWED` is not claimed for admin because the role guard fires first and BR-01 is never bypassed. |
 
 ---
 
@@ -170,4 +170,4 @@
 
 ## 9. Final Delivery status note (10 Dec 2026)
 
-F-09 reporting, F-10 admin and F-11 hardening are the baseline Sprint 3 scope from `docs/sprints/plan.md` §5 — not new scope. F-09 is complete and verified; F-10 and F-11 have final implementation-ready contracts and measured/supported evidence where applicable. Requirement statuses, measured NFR results and honest gaps are in `docs/traceability.md` v2.0 and `docs/final/nfr-measurements.md`. No requirement was silently deleted or moved.
+F-09 reporting, F-10 admin and F-11 hardening are the baseline Sprint 3 scope from `docs/sprints/plan.md` §5 — not new scope. F-09 is complete and verified, F-10 is implemented and verified (PR #120), and F-11 NFRs are measured (PR #118). Requirement statuses, measured NFR results and honest gaps are in `docs/traceability.md` v2.0 and `docs/final/nfr-measurements.md`. No requirement was silently deleted or moved.

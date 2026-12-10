@@ -20,8 +20,8 @@
 | **F-06** | Return for Revision & Resubmission | FR-07, BR-02, BR-06 | F-04, CR-05 | S2 | **TEST-15.1..15.6** (RED `b54d01f` → GREEN `1302efb`) | Implemented/tested (#69) |
 | **F-07** | Multi-Stage Approval Workflow | FR-08, BR-01, BR-02, BR-05, BR-06 | F-06, CR-05, CR-04 | S2 | **TEST-16.1..16.6** (RED `9f76c59` → GREEN `142bbe6`) | Implemented/tested (#70) |
 | **F-08** | Document & Receipt Attachments | FR-09, BR-03, NFR-01, NFR-04, NFR-06 | F-02, F-07 | S2 | **TEST-17.1..17.6** (RED `7e9d98b` → GREEN `8ae1271`) | Implemented/tested (#71) |
-| **F-09** | Search, Filter & Expense Reporting | FR-10, BR-03, BR-05, NFR-02 | F-03, F-04, F-05 | S3 | **TEST-18.1..18.8** (filters #72 + reporting #98) | Implemented/tested — FR-10 complete |
-| **F-10** | Admin User & Assignment Management | FR-11, BR-05 | F-01, F-04, F-07 | S3 | TEST-19.1..19.6 pending | Contract v1.1 final; implementation #99/#100 in progress |
+| **F-09** | Search, Filter & Expense Reporting | FR-10, BR-03, BR-05, NFR-02 | F-03, F-04, F-05 | S3 | **TEST-18.1..18.8** (filters #72 + reporting #98) + `SummaryCard.test.tsx` (4 UI tests) | Implemented/tested — FR-10 complete |
+| **F-10** | Admin User & Assignment Management | FR-11, BR-05 | F-01, F-04, F-07 | S3 | **TEST-19.1..19.9 PASS** + `AdminPage.test.tsx` | Implemented/tested (PR #120, `8d06bbd`) — FR-11 complete |
 | **F-11** | System Hardening, Regression & Deployment | NFR-01..NFR-06 | F-01..F-10 | S3 | TEST-20.1..20.6 measured in #101 | NFR-01/02/03 measured PASS; evidence `docs/final/nfr-measurements.md` |
 
 > F-05 split (write in S1 / view in S2) and CR-04 (Lab 7) are approved changes recorded in `docs/srs.md` §8 and `docs/traceability.md` §3.
@@ -55,14 +55,14 @@ F-01 (Auth & Session)
 * **Sprint 1 (Deliverable 1 — released `v0.1.0-sprint1`):** F-01, F-02, F-03, F-04, F-05 (write).
 * **Sprint 2 (Deliverable 2 candidate):** F-05 (view), F-06, F-07, F-08 + additive migration bundle + third reviewer seed.
 * **Sprint 3 (Final — 13 Dec 2026):**
-  * F-09 filter part **implemented and tested** in this candidate.
-  * F-10 and F-11 **planned** with contracts in `docs/sprints/sprint-3/`; the full remaining-work table is in `docs/sprints/sprint-3/progress-and-remaining-work.md`.
+* F-09 (filters + reporting) **implemented and tested**.
+* F-10 admin **implemented and tested** (PR #120); F-11 NFRs **measured** (#101) with the final release in #106.
 
 ---
 
 ## 4. Coverage Gaps (honest)
 
-* FR-11 admin management has a final contract but no executed verification yet (#99/#100); it is not counted as passing.
+* Final-version E2E, independent UAT re-test and the demo video are tracked in #102/#103/#108.
 * Final-version E2E, independent UAT re-test and the demo video are tracked in #102/#103/#108.
 * NFR performance measurement (p95) is not yet executed on the candidate; F-11 owns it.
 * No requirement was silently deleted or moved to a later sprint without a change record.

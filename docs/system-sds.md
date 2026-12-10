@@ -450,9 +450,9 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 ## 14. Final Sprint 3 SDS Additions (Deliverable final)
 
 - **F-09 reporting:** `GET /api/requests/reports/summary` and role-guarded `/reports/review-summary`; base ownership/assignment predicate composed with optional filters via `AND`; server-computed `{ count, byStatus, byCategory, amountTotal }`; no schema change.
-- **F-10 admin:** `ADMIN` becomes active with `GET /api/admin/users`, `PATCH /api/admin/users/:id/role`, `PATCH /api/admin/requests/:id/assignment`; new reviewed migration adds `ADMIN_*` history actions; one synthetic ADMIN account with private credentials; BR-01 still blocks admin self-approval.
+- **F-10 admin:** `ADMIN` is active with `GET /api/admin/users`, `GET /api/admin/requests` (assignable statuses only), `PATCH /api/admin/users/:id/role`, `PATCH /api/admin/requests/:id/assignment`; two additive migrations (`20261210092816_admin_history_actions`, `20261210092916_nullable_history_request_for_admin_audit`) add `ADMIN_*` history actions and nullable `ApprovalHistory.requestId` for system audit rows; one synthetic ADMIN account (private credentials); reassignment validates the requested stage against the current stage; BR-01/role guards mean an ADMIN still cannot decide any request (`403 FORBIDDEN` before SELF_APPROVAL check). Route `/admin` is ADMIN-only in navigation and routing.
 - **F-11:** measured NFR results in `docs/final/nfr-measurements.md` (secret scan 0 findings; p95 1.01/6.89/10.66 ms; restart persistence proof); CSRF/rate-limit deferred by documented decision.
-- **UI:** `SummaryCard` on My Requests and reviewer queue; admin screens `/admin/users` and `/admin/requests` with shared loading/empty/error states.
+- **UI:** `SummaryCard` on My Requests and reviewer queue; single `/admin` screen (users table + reassignment form) with ADMIN-only navigation/route and shared loading/empty/error states.
 - **CI:** `sprint-3-staging` added to `ci-docker.yml` triggers (#110); deployment remains `main`-only through `deploy.yml`.
 
 ---
