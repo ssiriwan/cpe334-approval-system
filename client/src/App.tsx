@@ -6,6 +6,7 @@ import { MyRequestsPage } from './pages/MyRequestsPage';
 import { NewRequestPage } from './pages/NewRequestPage';
 import { RequestDetailPage } from './pages/RequestDetailPage';
 import { PendingReviewsPage } from './pages/PendingReviewsPage';
+import { AdminPage } from './pages/AdminPage';
 import { ReviewDetailPage } from './pages/ReviewDetailPage';
 import { ForbiddenPage, NotFoundPage } from './pages/ErrorPages';
 import type { Role } from './lib/api';
@@ -98,6 +99,14 @@ export function AppRoutes() {
         element={
           <ProtectedRoute allowedRoles={['REVIEWER']}>
             <ReviewDetailPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN']}>
+            <AdminPage />
           </ProtectedRoute>
         }
       />

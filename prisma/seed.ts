@@ -52,6 +52,13 @@ const accounts = [
     name: 'Finance Reviewer',
     role: Role.REVIEWER,
   },
+  // Sprint 3 / F-10: one synthetic ADMIN for user and assignment management.
+  // Credentials are private (Secret Manager / course handoff), never real.
+  {
+    email: 'admin@cpe334.local',
+    name: 'System Admin',
+    role: Role.ADMIN,
+  },
 ];
 
 async function main() {
