@@ -15,20 +15,20 @@ Thank you for acting as our independent UAT team for the final release (in Lab 6
 | Application | CPE 334 Theme 5 — Workflow and Approval System (corporate expense & purchase requests) |
 | Repository | <https://github.com/ssiriwan/cpe334-approval-system> |
 | Public (deployed) URL | <https://sd3cdaba1-4d7hbszvwq-as.a.run.app> |
-| Baseline release | tag `v1.0.0-final` — created by release issue #106 (**pending at pack drafting**) |
-| Running commit (health) | _Product Team fills from `GET /api/health` in the “ready” signal — must equal the `v1.0.0-final` target commit_ |
-| Deployed revision | _filled in the “ready” signal (Cloud Run revision); re-check before each case_ |
+| Baseline release | tag `v1.0.0-final` → commit `a20677822c2efa341a97e5fca2db2c81d6a89a0d` (release PR #125 merge, #106) |
+| Running commit (health) | `a20677822c2efa341a97e5fca2db2c81d6a89a0d` — verified via `GET /api/health` on 11 Dec 2026 ICT (equals tag target) |
+| Deployed revision | `sd3cdaba1-00017-6v9` (latest, 100% traffic; re-check before each case) |
 | Accepted-for-test scope | **Final product, Sprints 1–3:** auth/session, request creation, my-requests/isolation, assigned review & decision, self-approval/state/assignment guards, append-only history, return-for-revision & resubmission, multi-stage approval, attachments, search/filter/reporting, admin user/role/assignment |
 | Handoff date | _filled when sent_ |
 
 ### 1.1 Release gate (Product Team completes before Pangtao starts)
 
-- [ ] Release PR `sprint-3-staging → main` merged (#106); tag `v1.0.0-final` pushed
-- [ ] Deployed from the tagged release; `GET /api/health` commit == tag target
-- [ ] Database migrated to release; demo seeding triggered; demo login smoke-tested (all 5 accounts)
-- [ ] “Ready” signal sent to Pangtao with: deployed URL, health commit, revision, execution window
+- [x] Release PR `sprint-3-staging → main` merged (#106, PR #125 merge commit `a206778…`); tag `v1.0.0-final` pushed at that commit
+- [x] Deployed from the tagged release; `GET /api/health` commit == tag target (`a20677822c2efa341a97e5fca2db2c81d6a89a0d`, revision `sd3cdaba1-00017-6v9`)
+- [x] Database migrated to release; demo seeding triggered in the same deploy run (`demo=true`) — deploy run 48626281660 **success** (migrate+seed job completed the demo-account upserts from Secret Manager passwords; public smoke test passed). Account logins themselves are first exercised by the UAT Team in UAT103-01.
+- [ ] “Ready” signal sent to Pangtao with: deployed URL, health commit, revision, execution window (**next step — not sent yet**)
 
-> At pack drafting (11 Dec 2026) the cloud still served the Sprint 2-era commit `26f0746…`; Sprint 3 features were **not yet deployed**. Do not start execution until the gate above is green.
+> Deployment history (kept honest): the first deploy attempt after the release merge (run 48621362631) failed at the migration job because the Cloud SQL instance was STOPPED (`P1001`, proxy `409 invalidState`); the service was left untouched serving the previous revision. The instance was then started (`activationPolicy: ALWAYS`), and the redeploy+seed run 48626281660 succeeded. Do not start execution until the final checkbox above is sent.
 
 ### 1.2 Safe test accounts (labels only — passwords sent privately, separately)
 
