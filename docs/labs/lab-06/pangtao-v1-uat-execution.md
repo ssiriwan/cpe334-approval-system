@@ -61,9 +61,23 @@ After UAT-07 step 8 the Alice page was displaying raw JSON from `/api/v1/admin/u
 
 **Required next step:** Product Team re-runs §A4, confirms Alice and Bob at 0.00 with empty History (send the actual reset time), then the UAT Team re-runs UAT-01..14 in one ordered session with the corrected automation. USER-C (UAT-13) password, if created on the re-run, must be chosen by the tester, used only in-session, and never recorded.
 
-## 5. Version history
+## 5. Resume options (what the UAT Team can do without waiting idle)
+
+The UAT Team does not need to wait idle: the automation defects that caused the UAT-06/UAT-08 deviations are already identified (choose the **smallest** card/row container, use `data-testid` selectors for history rows, and navigate to Dashboard before Log out instead of trying to log out from a raw JSON page). The retest scripts for UAT-09..14 can be prepared and selector-checked read-only in the meantime.
+
+What cannot be fixed from the tester side is Bob's ledger state: his Bank Account now has a 0.00 opening balance (voiding it via F-12 would leave a Voided row and still break the expected 2-row history), so a clean UAT-06 step 2 requires a database reset of Bob at minimum. Two options, Product Team to choose and record in §A7.1:
+
+| Option | Scope | Effect on recorded results |
+| :--- | :--- | :--- |
+| **A. Full §A4 reset (cleanest, recommended if strict order is required)** | Reset Alice + Bob per §A4 | UAT-01..14 re-run in one ordered session; prior PASS rows are superseded by the retest |
+| **B. Bob-only reset (documented deviation, fastest)** | Delete only Bob's transactions/sessions/login_attempts and reactivate Bob; Alice untouched at her post-UAT-05 state (7 transactions) | UAT-01..05 + UAT-07 results stand; resume at corrected UAT-06, then UAT-08..14 in sequence. Deviation from “reset before every session” must be recorded by the Product Team in §A7.1 |
+
+Until one option is confirmed with an actual reset timestamp, UAT-06/UAT-08 remain FAIL/BLOCKED as executed and no acceptance decision is recorded.
+
+## 6. Version history
 | Version | Date | Change |
 | :--- | :--- | :--- |
 | v1.0 | 10 Dec 2026 | Preparation before first go-ahead; passive check only. |
 | v1.1 | 10 Dec 2026 | First attempt BLOCKED: Alice not reset (finding #96). |
 | v1.2 | 10 Dec 2026 | Corrected 18:41 reset re-verified clean; UAT-01..05 PASS, UAT-07 PASS; UAT-06 FAIL (tester wrong-account opening), UAT-08 aborted/BLOCKED, UAT-09..14 not run. Full reset + clean re-run requested. No credential appears in this document or evidence filenames. |
+| v1.3 | 10 Dec 2026 | Add §5 resume options: full §A4 reset (Option A) or documented Bob-only reset (Option B); tester-side automation fixes identified. |
