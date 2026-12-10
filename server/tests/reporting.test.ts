@@ -7,7 +7,7 @@ import { app } from '../src/app.js';
 /** F-09 final reporting - TEST-18.6..18.8 (AC-17.6..17.8). RED before implementation. */
 const prisma = new PrismaClient();
 const PASSWORD = 'Password123!';
-const OWNER = 'oum.requester@cpe334.local';
+const OWNER = 'f09r.owner@cpe334.local';
 const REVIEWER = 'manager.hybrid@cpe334.local';
 const OTHER_REVIEWER = 't.reviewer@cpe334.local';
 const OTHER_OWNER = 'f09r.other.requester@cpe334.local';
@@ -31,19 +31,21 @@ async function make(email: string, category: string, amount: number) {
 }
 
 beforeAll(async () => {
+  // Remove leftovers from an interrupted earlier run so counts are deterministic.
+  await prisma.approvalRequest.deleteMany({ where: { title: 'Reporting test request' } });
   const passwordHash = await bcrypt.hash(PASSWORD, 12);
   const upsert = (email: string, name: string, role: Role) =>
     prisma.user.upsert({ where: { email }, update: { name, role, passwordHash },
       create: { email, name, role, passwordHash } });
-  await upsert(OWNER, 'Oum Requester', Role.REQUESTER);
+  await upsert(OWNER, 'F09 Report Owner', Role.REQUESTER);
   await upsert(REVIEWER, 'Manager Hybrid', Role.REVIEWER);
   await upsert(OTHER_REVIEWER, 'T Reviewer', Role.REVIEWER);
   await upsert(OTHER_OWNER, 'Other Requester', Role.REQUESTER);
 
   const a = await make(OWNER, 'EQUIPMENT', 7500);
   await make(OWNER, 'EQUIPMENT', 7500);
-  await make(OWNER, 'SOFTWARE', 7500);
-  const decided = await make(OWNER, 'TRAVEL', 7500);
+  await make(OWNER, 'TRAVEL', 1500);
+  const decided = await make(OWNER, 'SOFTWARE', 7500);
   await request(app).post(`/api/requests/${decided}/review`)
     .set('Cookie', await cookie(REVIEWER))
     .send({ decision: 'APPROVE', comment: 'Approved for reporting tests' });
@@ -53,7 +55,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (ids.length) await prisma.approvalRequest.deleteMany({ where: { id: { in: ids } } });
-  await prisma.user.deleteMany({ where: { email: OTHER_OWNER } });
+  await prisma.user.deleteMany({ where: { email: { in: [OTHER_OWNER, OWNER] } } });
   await prisma.$disconnect();
 });
 
@@ -65,18 +67,19 @@ describe('F-09 reporting (TEST-18.6..18.8)', () => {
     const d = r.body.data;
     expect(d.count).toBe(4);
     expect(d.byStatus.PENDING).toBe(3);
-    expect(d.byStatus.APPROVED).toBe(1);
-    expect(d.amountTotal).toBe('30000.00');
+    // F-07: a high-value stage-1 approval moves to PENDING_STAGE2, not APPROVED.
+    expect(d.byStatus.PENDING_STAGE2).toBe(1);
+    expect(d.amountTotal).toBe('24000.00');
     expect(Object.values(d.byStatus).reduce((s: number, n) => s + Number(n), 0)).toBe(d.count);
   });
 
   it('TEST-18.7: filters narrow the summary and invalid dates are rejected', async () => {
     const filtered = await request(app)
-      .get('/api/requests/reports/summary?category=SOFTWARE')
+      .get('/api/requests/reports/summary?category=TRAVEL')
       .set('Cookie', await cookie(OWNER));
     expect(filtered.status).toBe(200);
     expect(filtered.body.data.count).toBe(1);
-    expect(filtered.body.data.byCategory.SOFTWARE).toBe(1);
+    expect(filtered.body.data.byCategory.TRAVEL).toBe(1);
 
     const bad = await request(app)
       .get('/api/requests/reports/summary?from=2026-99-99')
@@ -90,7 +93,10 @@ describe('F-09 reporting (TEST-18.6..18.8)', () => {
       .set('Cookie', await cookie(REVIEWER));
     expect(reviewerSummary.status).toBe(200);
     const idsSeen = (reviewerSummary.body.data.requestIds as string[] | undefined) ?? [];
-    expect(idsSeen.every((id) => ids.includes(id))).toBe(true);
+    // High-value EQUIPMENT escalates to manager.hybrid; low-value TRAVEL maps
+    // to t.reviewer, so the reviewer's summary must include one and exclude the other.
+    expect(idsSeen).toContain(ids[0]);
+    expect(idsSeen).not.toContain(ids[2]);
 
     const requester = await request(app).get('/api/requests/reports/review-summary')
       .set('Cookie', await cookie(OWNER));
