@@ -4,7 +4,7 @@
 > **Project:** Corporate Expense & Purchase Request Approval System  
 > **Theme:** Theme 5 — Workflow and Approval System  
 > **Authors:** Oum (67070501075) & T (67070501021)  
-> **Status:** Baseline Released (Sprint 1); Updated for Sprint 2 / Deliverable 2 candidate (28 Nov 2026)
+> **Status:** Sprint 1 released; Sprint 2 complete; **Sprint 3 final candidate (10 Dec 2026)**
 
 ---
 
@@ -96,8 +96,8 @@
 | **FR-07** | Reviewer สามารถส่งคำขอกลับให้แก้ไข (RETURNED); Requester สามารถแก้ไขและ resubmit ได้ | S2 | AC-14.1..14.6 / TEST-15.1..15.6 (RED `b54d01f` → GREEN `1302efb`) |
 | **FR-08** | รองรับการอนุมัติหลายระดับขั้น (Multi-stage Approval) พร้อมบันทึกประวัติแยกแต่ละ stage | S2 | AC-15.1..15.6 / TEST-16.1..16.6 (RED `9f76c59` → GREEN `142bbe6`) |
 | **FR-09** | รองรับการแนบไฟล์เอกสารประกอบคำขอ พร้อมระบบควบคุมสิทธิ์การเข้าถึงไฟล์ | S2 | AC-16.1..16.6 / TEST-17.1..17.6 (RED `7e9d98b` → GREEN `8ae1271`) |
-| **FR-10** | ค้นหา คัดกรองคำขอ และออกรายงานสรุปยอดงบประมาณตามสถานะและหมวดหมู่ | S3 | **Partial (D2):** filter AC-17.1..17.5 / TEST-18.1..18.5; aggregation/reporting still planned (TEST-19/20 n/a) |
-| **FR-11** | Admin สามารถจัดการบัญชีผู้ใช้, บทบาท, และ reviewer assignment ได้ | S3 | **Planned** — AC-18.1..18.6 / TEST-19.1..19.6 (contract only, none executed) |
+| **FR-10** | ค้นหา คัดกรองคำขอ และออกรายงานสรุปยอดงบประมาณตามสถานะและหมวดหมู่ | S3 | **Complete:** filters AC-17.1..17.5 / TEST-18.1..18.5 + reporting AC-17.6..17.8 / TEST-18.6..18.8, PASS on candidate |
+| **FR-11** | Admin สามารถจัดการบัญชีผู้ใช้, บทบาท, และ reviewer assignment ได้ | S3 | **IN PROGRESS** — contract v1.1 final; AC-18.1..18.6 / TEST-19.1..19.6 pending implementation (#99/#100) |
 
 ---
 
@@ -165,3 +165,9 @@
 | **CR-04** | 25–27 Nov 2026 | BR-05, FR-06 | Dynamic assignment by amount/time (Lab 7 option 1 adapted) | ทำให้ assignment สอดคล้องความเสี่ยง; มี TEST-01a..01f; ไม่มี TA approval form under updated lab — record `NOT AVAILABLE` | Oum & T |
 | **CR-05** | 28 Nov 2026 | BR-02, BR-06, schema | `RETURNED`, `PENDING_STAGE2`, `RESUBMITTED`/`RETURNED` history | จำเป็นสำหรับ F-06/F-07; migration แบบ additive; ทดสอบ regression 43/43 ก่อน merge | Oum & T |
 | **F-07 v1.1** | 28 Nov 2026 | seed accounts, D-17 | เพิ่ม reviewer คนที่ 3 | กันไม่ให้ F-07 ทำลาย CR-04 fallback (TEST-01f) | Oum & T |
+
+---
+
+## 9. Final Delivery status note (10 Dec 2026)
+
+F-09 reporting, F-10 admin and F-11 hardening are the baseline Sprint 3 scope from `docs/sprints/plan.md` §5 — not new scope. F-09 is complete and verified; F-10 and F-11 have final implementation-ready contracts and measured/supported evidence where applicable. Requirement statuses, measured NFR results and honest gaps are in `docs/traceability.md` v2.0 and `docs/final/nfr-measurements.md`. No requirement was silently deleted or moved.

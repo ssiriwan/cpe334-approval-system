@@ -447,9 +447,20 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 
 ---
 
+## 14. Final Sprint 3 SDS Additions (Deliverable final)
+
+- **F-09 reporting:** `GET /api/requests/reports/summary` and role-guarded `/reports/review-summary`; base ownership/assignment predicate composed with optional filters via `AND`; server-computed `{ count, byStatus, byCategory, amountTotal }`; no schema change.
+- **F-10 admin:** `ADMIN` becomes active with `GET /api/admin/users`, `PATCH /api/admin/users/:id/role`, `PATCH /api/admin/requests/:id/assignment`; new reviewed migration adds `ADMIN_*` history actions; one synthetic ADMIN account with private credentials; BR-01 still blocks admin self-approval.
+- **F-11:** measured NFR results in `docs/final/nfr-measurements.md` (secret scan 0 findings; p95 1.01/6.89/10.66 ms; restart persistence proof); CSRF/rate-limit deferred by documented decision.
+- **UI:** `SummaryCard` on My Requests and reviewer queue; admin screens `/admin/users` and `/admin/requests` with shared loading/empty/error states.
+- **CI:** `sprint-3-staging` added to `ci-docker.yml` triggers (#110); deployment remains `main`-only through `deploy.yml`.
+
+---
+
 ## 13. Version History
 
 | Version | Date | Change | Author | Reviewer |
 | :--- | :--- | :--- | :--- | :--- |
 | v1.0 | 6 Nov 2026 | Initial system-level SDS baseline for Sprint 1. | T | Oum |
-| v1.1 | 28 Nov 2026 | Add §12 for CR-05 lifecycle, migration bundle, F-05..F-09 endpoints/UI/config, and candidate limitations; refresh FR/BR/NFR references. | T | Oum (pending review) |
+| v1.1 | 28 Nov 2026 | Add §12 for CR-05 lifecycle, migration bundle, F-05..F-09 endpoints/UI/config, and candidate limitations; refresh FR/BR/NFR references. | T | Oum |
+| v1.2 | 10 Dec 2026 | Add §14 for final F-09 reporting, F-10 admin, F-11 measured NFR and CI trigger. | T | Oum (pending review) |
