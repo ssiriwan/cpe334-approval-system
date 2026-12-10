@@ -67,7 +67,7 @@ PASS is only entered when every step matched what was actually seen (with §A5 a
 
 | Field | Content |
 | :--- | :--- |
-| Issue ID | `UATF-V1-01` — GitHub: https://github.com/yakginmomo/pangtao/issues/96 (label `bug`) |
+| Issue ID | `UATF-V1-01` — GitHub: https://github.com/yakginmomo/pangtao/issues/96 (`bug` label requested; UAT account has READ-only permission on that repo, so a maintainer may need to apply it) |
 | Title | `UAT-02 step 1: Alice ledger was not reset before the v1.0.0 UAT session` |
 | Product (owning team) | Pangtao, team ผิงโหด |
 | Reporter, team, date | Thanabun Tikaew (67070501021), ปลวกแดง, 2026-12-10 (Bangkok) |
@@ -93,4 +93,4 @@ URL-A, URL-B, the voided-payment id, URL-S and ID-A were not obtained. USER-C wa
 | Version | Date | Change |
 | :--- | :--- | :--- |
 | v1.0 | 10 Dec 2026 | Preparation before go-ahead; passive reachability check only. |
-| v1.1 | 10 Dec 2026 | Go-ahead received; UAT-01 executed and PASS; §A4 precondition for Alice found not met; UAT-02..14 BLOCKED; finding `UATF-V1-01` recorded and filed as yakginmomo/pangtao#96. No password appears in this document or evidence filenames. |
+| v1.1 | 10 Dec 2026 | Go-ahead received; UAT-01 executed and PASS; §A4 precondition for Alice found not met; UAT-02..14 BLOCKED; finding `UATF-V1-01` recorded and filed as yakginmomo/pangtao#96 (`bug` label requested; READ-only account cannot apply labels). No credential appears in this document or evidence filenames. |
