@@ -96,7 +96,7 @@ export function AppRoutes() {
       <Route
         path="/requests/my"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['REQUESTER', 'REVIEWER']}>
             <MyRequestsPage />
           </ProtectedRoute>
         }
@@ -104,7 +104,7 @@ export function AppRoutes() {
       <Route
         path="/requests/:id"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['REQUESTER', 'REVIEWER']}>
             <RequestDetailPage />
           </ProtectedRoute>
         }
