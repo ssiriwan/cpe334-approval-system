@@ -40,19 +40,26 @@ export function SummaryCard({ query, title, enabled = true }: Props) {
   if (error) return <p role="alert" className="text-sm text-rose-700">{error}</p>;
   if (!data) return null;
 
+  // Defensive guards: tolerate partial/legacy payloads (e.g. a list response
+  // consumed by a stale mock) instead of crashing on Object.entries(undefined).
+  const count = data.count ?? 0;
+  const byStatus = data.byStatus ?? {};
+  const byCategory = data.byCategory ?? {};
+  const amountTotal = data.amountTotal ?? '0.00';
+
   return (
     <section className="bg-white rounded-xl border border-slate-200 p-4 mb-6" aria-label={title}>
       <h2 className="text-sm font-bold text-slate-900 mb-3">{title}</h2>
       <div className="flex flex-wrap gap-4 text-sm">
-        <span><strong>{data.count}</strong> requests</span>
-        <span>Total: <strong>{Number(data.amountTotal).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong> THB</span>
+        <span><strong>{count}</strong> requests</span>
+        <span>Total: <strong>{Number(amountTotal).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong> THB</span>
       </div>
-      {data.count === 0 ? (
+      {count === 0 ? (
         <p className="text-sm text-slate-500 mt-2">No requests in this range.</p>
       ) : (
         <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-          {Object.entries(data.byStatus).map(([k, v]) => <div key={k}>{k}: <strong>{v}</strong></div>)}
-          {Object.entries(data.byCategory).map(([k, v]) => <div key={k}>{k}: <strong>{v}</strong></div>)}
+          {Object.entries(byStatus).map(([k, v]) => <div key={k}>{k}: <strong>{v}</strong></div>)}
+          {Object.entries(byCategory).map(([k, v]) => <div key={k}>{k}: <strong>{v}</strong></div>)}
         </div>
       )}
     </section>

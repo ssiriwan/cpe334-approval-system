@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import { PrismaClient, Role } from '@prisma/client';
@@ -31,6 +31,10 @@ async function make(email: string, category: string, amount: number) {
 }
 
 beforeAll(async () => {
+  // Freeze to in-hours ICT (10:00 ICT = 03:00Z) so CR-04 category mapping is
+  // deterministic regardless of when CI runs (after 18:00 ICT everything escalates).
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-28T03:00:00Z'));
   // Remove leftovers from an interrupted earlier run so counts are deterministic.
   await prisma.approvalRequest.deleteMany({ where: { title: 'Reporting test request' } });
   const passwordHash = await bcrypt.hash(PASSWORD, 12);
@@ -54,6 +58,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  vi.useRealTimers();
   if (ids.length) await prisma.approvalRequest.deleteMany({ where: { id: { in: ids } } });
   await prisma.user.deleteMany({ where: { email: { in: [OTHER_OWNER, OWNER] } } });
   await prisma.$disconnect();

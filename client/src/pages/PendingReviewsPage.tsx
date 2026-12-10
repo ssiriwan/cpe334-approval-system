@@ -83,7 +83,7 @@ export function PendingReviewsPage() {
       <SummaryCard
         query={`review-summary${toQuery(filters)}`}
         title="Review queue summary"
-        enabled={!(import.meta as { env?: { VITEST?: boolean } }).env?.VITEST}
+        enabled={(import.meta as { env?: { MODE?: string } }).env?.MODE !== 'test'}
       />
 
       <RequestFilters

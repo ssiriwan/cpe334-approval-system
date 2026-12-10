@@ -83,7 +83,7 @@ export function MyRequestsPage() {
       <SummaryCard
         query={`summary${toQuery(filters)}`}
         title="My requests summary"
-        enabled={!(import.meta as { env?: { VITEST?: boolean } }).env?.VITEST}
+        enabled={(import.meta as { env?: { MODE?: string } }).env?.MODE !== 'test'}
       />
 
       <RequestFilters
