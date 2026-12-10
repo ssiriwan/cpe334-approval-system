@@ -1,15 +1,15 @@
 # Final Independent UAT Tester Pack (#103)
 
 > **Issue:** #103 · **Product:** CPE 334 Workflow and Approval System (final candidate)
-> **Candidate commit:** `42130ef` on `sprint-3-staging` (verify before execution; if a newer merged commit is tested, record that hash instead)
+> **Test target:** the **deployed** final release (after #106). Baseline candidate at pack creation: `42130ef` on `sprint-3-staging`; the tester records the actual deployed commit shown by `/api/health` — that is the tested version.
 > **Tester:** Oum (independent tester for this re-test — the pack author does not execute/sign these results)
 > **Pack author:** T
 > **Status:** READY FOR EXECUTION — no case below is marked PASS until the tester runs it and fills §6.
 
 ## 1. Handoff & preconditions (read first)
 
-1. **Version lock:** run against the final candidate (local `sprint-3-staging` at the recorded commit, or the deployed URL only if `/api/health` shows the same version/commit). Record the exact commit + environment in §6 before testing.
-2. **Reset:** start from a migrated + seeded database (`npx prisma migrate deploy` then `npx prisma db seed`, or the documented local equivalent). Use only the synthetic demo accounts listed in `README.md` (passwords are supplied privately / from the README demo table — never write a real credential into this document, a filename, or a screenshot name).
+1. **Version lock (cloud-first):** the signed execution runs on the **deployed URL** after #106. Before starting, `GET /api/health` must show the final release commit (tag `v1.0.0-final` target) — record that commit + the deployed URL + Cloud Run revision in §5. A local run on `sprint-3-staging` is allowed only as a rehearsal/smoke check; if cloud execution is impossible, a local execution must be disclosed as a limitation (tested ≠ deployed environment). Do not start if health shows an older commit (at pack creation the cloud still served Sprint 2-era `26f0746…`).
+2. **Reset / accounts:** the deployed DB must be migrated to the release and demo-seeded (opt-in demo seeding, PR #96) before the session, and demo login must be smoke-tested by the Product Team first. Original migration history must never be edited. Use only the synthetic demo accounts listed in `README.md` (passwords are supplied privately / from the README demo table — never write a real credential into this document, a filename, or a screenshot name). If a destructive reset is needed, it is agreed with the Product Team in advance and recorded in §5 — never mid-session except the planned UAT103-14 restart/redeploy check.
 3. **Accounts you will use** (roles): `oum.requester@…` (REQUESTER), `t.reviewer@…` (REVIEWER), `manager.hybrid@…` (REVIEWER), `finance.reviewer@…` (REVIEWER, stage-2), `admin@…` (ADMIN).
 4. **Test data rules:** synthetic requests only; use distinctive titles prefixed `UAT103-` so your records are findable and separable from other data. Do not delete history (the system is append-only).
 5. **One ordered session:** run the cases in order where a later case depends on an earlier record (create → return → resubmit → approvals). Note any blocker instead of improvising around it.
@@ -33,7 +33,7 @@
 | UAT103-11 | **Filter & reporting (F-09):** on My Requests filter by your `UAT103-…` category/status; read SummaryCard; reload the page | List matches the filter; SummaryCard totals/counts equal the filtered API/DB values; filtered URL + results survive reload | EV-UAT103-11 |
 | UAT103-12 | **Admin (F-10):** as ADMIN list users; change a throwaway tester's role and change it back; reassign one pending request to another reviewer (then verify the new assignee sees/decides it); try to reassign a terminal (`APPROVED`/`REJECTED`) request; try to approve a request as ADMIN | Role/assignment changes persist with audit entries; terminal reassignment rejected `400`; ADMIN review attempt → `403` (admin can never decide); non-admin opening `/admin` → forbidden | EV-UAT103-12 |
 | UAT103-13 | **Decision validation (BR-07):** as assignee on a fresh pending request submit REJECT with empty comment, then with a 2-char comment | Both → `400 VALIDATION_ERROR`; request still `PENDING` | EV-UAT103-13 |
-| UAT103-14 | **Persistence & health (F-11/NFR-03/NFR-06):** note a `requestNo` + history count; restart the server (or reload/redeploy); re-open it; `GET /api/health` | Request + full history unchanged after restart; health returns the recorded version/commit | EV-UAT103-14 |
+| UAT103-14 | **Persistence & health (F-11/NFR-03/NFR-06):** note a `requestNo` + history count; reload the page, then run the agreed restart/redeploy check with the Product Team (Cloud Run revision restart/redeploy on cloud, process restart locally); re-open it; `GET /api/health` | Request + full history unchanged after restart; health returns the recorded release commit (revision may change, commit must not silently change version) | EV-UAT103-14 |
 
 ## 3. Stop conditions
 
@@ -49,7 +49,7 @@ Tester, dates/times, version/commit, environment, per-case expected/actual/PASS-
 | :--- | :--- |
 | Tester (name / student ID) | _to be filled by tester_ |
 | Tested commit / version | `${candidate}` → tester records actual |
-| Environment (local / deployed URL) | _to be filled_ |
+| Environment (deployed URL + Cloud Run revision; local rehearsal disclosed separately if any) | _to be filled_ |
 | Started / finished (ICT) | _to be filled_ |
 | Database reset before session? (Y/N + command) | _to be filled_ |
 
