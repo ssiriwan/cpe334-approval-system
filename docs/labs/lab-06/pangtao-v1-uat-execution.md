@@ -1,96 +1,69 @@
 # Pangtao `v1.0.0` Independent UAT — Execution Record (UAT Team: ปลวกแดง)
 
-> **Release under test (as supplied):** `v1.0.0` / commit `37b4793`, Cloud Run revision `pangtao-00014-jsk`
+> **Release under test:** `v1.0.0` / commit `37b4793`, Cloud Run revision `pangtao-00014-jsk` (100% traffic, as supplied)
 > **URL:** https://pangtao-vowtduxdha-as.a.run.app
 > **Plan:** `yakginmomo/pangtao` @ `f0f10dd` → `docs/labs/lab-06/uat.md` (Added UAT, §A0–§A7)
-> **Tester for this attempt:** Thanabun Tikaew (67070501021), ปลวกแดง — Siriwan (67070501075) did not execute steps in this attempt
-> **Record status:** **BLOCKED after UAT-01 — §A4 reset precondition was not met for Alice; UAT-02..14 not run**
+> **Tester for this attempt:** Thanabun Tikaew (67070501021), ปลวกแดง — execution was by browser automation on the tester's behalf; Siriwan (67070501075) did not execute steps in this attempt and must be counted as tester only if present for the retest
+> **Record status:** **INCOMPLETE — UAT-01..05 PASS (UAT-05 steps 3–4 completed on read-only retry), UAT-06 FAIL due to a tester execution error, UAT-07 PASS, UAT-08..14 BLOCKED/not run. A full §A4 reset and clean re-run are required.**
 
 ---
 
-## 1. Go-ahead received, then precondition checked before mutating data
+## 1. Session record (§A7.1, as supplied and re-verified)
 
-The Product Team sent the go-ahead three times with the same text. It supplied the revision/commit above, but the reset time was supplied literally as `[YYYY-MM-DD HH:MM]` (placeholder), so no actual reset timestamp exists in the handoff.
-
-Before writing any UAT data, we verified the §A4 starting state read-only. Bob met it; Alice did not:
-
-| Account | Expected after §A4 reset | Observed live (10 Dec 2026, Bangkok) |
-| :--- | :--- | :--- |
-| USER-A cash / accounts | every balance `0.00 ฿`, History empty | Cash **118,500.00 ฿**; Bank Account **103,498.00 ฿** (opening 55,000.00 ฿ on 01 Nov 2026); Savings **10,002.00 ฿**; Wallet **5,000.00 ฿**; Credit Card 0.00 ฿ with Set opening balance; Loan from Mom **5,000.00 ฿**; Loan to Bob **1,500.00 ฿** |
-| USER-A history | `No transactions recorded yet.` | Non-empty; `GET /api/v1/transactions` (authenticated as Alice) returned `"total":11`; visible rows dated 27 Nov 2026, including voided rows |
-| USER-B | every balance `0.00 ฿`, History empty | **Met**: all zero; history text `No transactions recorded yet.`; transactions API `"total":0` |
-
-Evidence: `EV-V1-00-version.png` (Alice dashboard), `EV-V1-00-pre-alice-history.png` (Alice History), `EV-V1-00-pre-bob-dashboard.png` (Bob dashboard).
-
-Because UAT-02..14 share Alice's ledger and every expected figure assumes the clean starting state (§A4/§A6), running them now would both produce invalid figures and write into a contaminated ledger. Per §A0 step 10 we stopped, recorded BLOCKED, and did not retry or "clean up" Alice's data ourselves.
-
-## 2. UAT-01 completed before the blocker
-
-UAT-01 steps 2–3 (one wrong password for Alice, one for an unknown email) were executed in the first partial run of this attempt; steps 1, 4–9 were then re-run/verified with proper waits. No further wrong-password attempts were made.
-
-| Step | Actual result | Verdict |
-| :---: | :--- | :---: |
-| 1 | Redirected to `/login`; subtitle **“Log in to your Pangtao account”** with no `(67)` marker | PASS |
-| 2 | `alice@example.test` + wrong password → banner **“Invalid email or password”**, still on `/login` | PASS |
-| 3 | `nobody@example.test` + wrong password → exactly the same generic banner | PASS |
-| 4 | Alice lands on `/`; top bar shows **Dashboard, Accounts, History, Favorites, Summary, Reports, Loans**, “Alice User”, **Log out** — this is the §A1 version check | PASS (`EV-V1-00-version.png`) |
-| 5 | Log out → back on `/login` | PASS |
-| 6 | Back-button/navigation attempt shows no Dashboard greeting; ends on `/login` | PASS |
-| 7 | ADMIN lands on `/admin/users`; nav contains only **Users** (plus skip link), no Dashboard | PASS (`EV-V1-01-7-admin.png`) |
-| 8 | ADMIN log out → `/login` | PASS |
-| 9 | Anonymous `GET /api/v1/accounts`, `/transactions`, `/summary/income-expense`, `/admin/users` each → **401** `{"code":"UNAUTHENTICATED","message":"Authentication required"}` with no user/account/transaction data | PASS |
-
-**UAT-01 verdict: PASS.** This verifies the deployed UI is the expected `v1.0.0` shape (Reports/Favorites present, `(67)` gone), but it does **not** verify the supplied revision/commit by itself.
-
-## 3. Execution record (§A7.2)
-
-PASS is only entered when every step matched what was actually seen (with §A5 amendments).
-
-| Case | Tester (name, team) | Date/time (Bangkok) | Version checked | Actual result | First failed/blocked step | Result | Evidence IDs |
-| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| UAT-01 | Thanabun (ปลวกแดง) | 2026-12-10 | No `(67)`; Reports/Favorites present (EV-V1-00) | See §2 above | none | **PASS** | `EV-V1-00-login-final` (local), `EV-V1-00-version`, `EV-V1-01-7-admin` |
-| UAT-02 | Thanabun (ปลวกแดง) | 2026-12-10 | same | Starting state already non-zero for Alice (see §1); opening-balance steps not attempted | step 1 (precondition) | **BLOCKED** | `EV-V1-00-version`, `EV-V1-00-pre-alice-history` |
-| UAT-03 | — | — | — | Not run — depends on UAT-02 clean ledger | precondition | **BLOCKED** | — |
-| UAT-04 | — | — | — | Not run — must save nothing on a clean ledger; cannot be judged on contaminated data | precondition | **BLOCKED** | — |
-| UAT-05 | — | — | — | Not run; URL-A not obtained | precondition | **BLOCKED** | — |
-| UAT-06 | — | — | — | Not run as a case (Bob's zero start was observed, but Alice-side steps require the UAT-02..05 sequence) | precondition | **BLOCKED** | `EV-V1-00-pre-bob-dashboard` |
-| UAT-07 | — | — | — | Not run as a case (admin API denial was incidentally verified during UAT-01 checks, but the full case was not executed in sequence) | precondition | **BLOCKED** | — |
-| UAT-08 | — | — | — | Not run — disable/re-enable must not be attempted on an unreset session | precondition | **BLOCKED** | — |
-| UAT-09 | — | — | — | Not run | precondition | **BLOCKED** | — |
-| UAT-10 | — | — | — | Not run; voided-payment id not obtained | precondition | **BLOCKED** | — |
-| UAT-11 | — | — | — | Not run; URL-S / ID-A not obtained | precondition | **BLOCKED** | — |
-| UAT-12 | — | — | — | Not run | precondition | **BLOCKED** | — |
-| UAT-13 | — | — | — | Not run; no USER-C created | precondition | **BLOCKED** | — |
-| UAT-14 | — | — | — | Not run as a case (one USER-B/admin API denial was checked during UAT-01, but URL-S/ID-A do not exist) | precondition | **BLOCKED** | — |
-
-## 4. Finding report (§7.2 format)
-
-| Field | Content |
+| Item | Value |
 | :--- | :--- |
-| Issue ID | `UATF-V1-01` — GitHub: https://github.com/yakginmomo/pangtao/issues/96 (`bug` label requested; UAT account has READ-only permission on that repo, so a maintainer may need to apply it) |
-| Title | `UAT-02 step 1: Alice ledger was not reset before the v1.0.0 UAT session` |
-| Product (owning team) | Pangtao, team ผิงโหด |
-| Reporter, team, date | Thanabun Tikaew (67070501021), ปลวกแดง, 2026-12-10 (Bangkok) |
-| Tested version | As supplied: `v1.0.0` / `37b4793`, revision `pangtao-00014-jsk`; UI check: no `(67)`, Reports/Favorites present |
-| Linked case / requirement | UAT-02 step 1; §A4 starting state; AC-04.1 (opening balances) |
-| Preconditions and data | Go-ahead claimed §A4 reset done and Alice/Bob verified at 0.00 ฿ with empty History; reset time was supplied as the literal placeholder `[YYYY-MM-DD HH:MM]` |
-| Steps to reproduce | 1) Log in as Alice. 2) Read Dashboard balances. 3) Open History / `GET /api/v1/transactions`. |
-| Expected result | Every Alice balance 0.00 ฿; History empty; no opening balances |
-| Actual result | Alice Cash 118,500.00 ฿ (Bank 103,498.00 with 55,000.00 opening, Savings 10,002.00, Wallet 5,000.00), Loan from Mom 5,000.00, Loan to Bob 1,500.00; transactions total **11**. Bob correctly starts at zero with total **0**. |
-| Severity | **Major (execution blocker)** — UAT-02..14 cannot be accepted until the reset is actually applied and re-verified. Whether this is classified as a handoff defect vs product defect is for Product Team triage (cf. Lab 6 `UATF-01`). |
-| Evidence | `EV-V1-00-version.png`, `EV-V1-00-pre-alice-history.png`, `EV-V1-00-pre-bob-dashboard.png` |
-| Defect or enhancement | Defect against the §A4 handoff precondition (reset not effective for Alice). No product-code defect is asserted from this observation. |
+| Reset run at (Bangkok) | 18:41 on the session date, 10 Dec 2026, as supplied by the Product Team (their earlier go-ahead messages contained `[YYYY-MM-DD HH:MM]` placeholders and were sent before the reset; the corrected go-ahead supplied `18:41`) |
+| Revision serving 100% of traffic | `pangtao-00014-jsk` (as supplied) |
+| Its commit; `git diff v1.0.0 <commit> -- server web prisma` empty? | `37b4793` (tag `v1.0.0`); empty — same commit, as supplied |
+| Announced to the UAT Team at | after the 18:41 reset message |
+| UAT start state re-verified by tester | **PASS before writing data:** Alice and Bob each had exactly the 9 seed accounts, every balance 0.00 ฿, `GET /api/v1/transactions` total = 0, History empty |
 
-## 5. Values not obtained (because the run stopped)
+The earlier blocked attempt (finding `UATF-V1-01`, yakginmomo/pangtao#96) is superseded by this reset for data-state purposes: on this run Alice started clean. §1 of v1.1 remains the historical record of that first attempt.
 
-URL-A, URL-B, the voided-payment id, URL-S and ID-A were not obtained. USER-C was not created. No UAT-13 password was chosen or recorded.
+## 2. Execution record (§A7.2)
 
-## 6. Acceptance decision (§A7.3)
+PASS only if every step matched what was actually seen (with §A5 amendments). Automation timing artefacts were re-checked read-only where noted; no expected result was copied into "Actual".
 
-**Not Accepted — incomplete run.** UAT-01 PASS is recorded above, but UAT-02..14 are BLOCKED, so no acceptance decision can be recorded yet (§A0 step 14). Required next step: Product Team re-runs the §A4 reset, confirms Alice **and** Bob at 0.00 ฿ with empty History, sends the actual reset timestamp + revision, and the UAT Team re-runs UAT-01..14 in one ordered session on the reset ledger.
+| Case | Tester | Date/time (Bangkok) | Version checked | Actual result (summary) | First failed/blocked step | Result | Evidence |
+| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| UAT-01 | Thanabun | 2026-12-10 | No `(67)`; Reports/Favorites present | Steps 1–9 matched: generic invalid-login banner for wrong/unknown, Alice→Dashboard with all 7 links, logout/back to login, ADMIN→`/admin/users` (only Users link), 4 anonymous APIs → 401 `UNAUTHENTICATED` | none | **PASS** | `EV-V1-00-version`, `EV-V1-01-7-admin` |
+| UAT-02 | Thanabun | 2026-12-10 | same | Clean zero start; Bank opening `-100`/`100000000.01`/future-date each rejected with the expected message; 50,000 on 01 Dec saved; stale Tab 2 duplicate rejected “already has an opening balance” and unchanged after reload; Wallet 2,000 and Credit Card 3,500 openings saved; widget/API income/expense/net stayed 0 | none | **PASS** | `EV-V1-02-3-bank` |
+| UAT-03 | Thanabun | 2026-12-10 | same | Salary receipt split 30,000+500 saved (Bank 80,500; Income +30,500); Wallet payment 2,250.50 → Wallet −250.50 with “Negative balance”, Cash 80,249.50; card charge 1,200 → Credit Card 4,700, Expenses 3,450.50; repayment 4,000 → Bank 76,500, Credit Card 700, widget unchanged; Summary This Month +30,500 / 3,450.50 / +27,049.50 | none | **PASS** | `EV-V1-03-4-repay` |
+| UAT-04 | Thanabun | 2026-12-10 | same | Payment + Receive invalid allocation/amount/date/target checks all rejected or disabled exactly as specified; target groups matched §A5 amendments (incl. Transfer to/from and Borrow); nothing saved — History stayed “Showing 1–7 of 7” and balances unchanged | none | **PASS** | (no saving step; balances in following history) |
+| UAT-05 | Thanabun | 2026-12-10 | same | Re-login persisted balances; History 1–7 newest-first; Show-lines expanded Dining 450.50 + Groceries 1,800.00; salary detail showed Receipt 30,500 with Salary 30,000 + Interest 500 (URL-A captured in-session, not printed here); Summary presets and Custom invalid/valid ranges matched; API summary returned satang income 3050000 / expense 345050 / net 2704950 | none (steps 3–4 passed on a read-only retry after a tester selector miss) | **PASS** | `EV-V1-05-2-history`, `EV-V1-05-4-detail` |
+| UAT-06 | Thanabun | 2026-12-10 | same | Step 1 Bob clean/empty PASS. **Step 2 FAIL (tester execution error): the automation opened Bank Account instead of Wallet and saved a 0.00 opening on Bank Account.** Steps 3–9 then behaved as specified for the receipt/privacy checks (Bob receipt 1,000 “UAT bob private” Wallet 1,000; Alice gets Transaction not found / 404 `NOT_FOUND`; Alice totals unchanged), but History contains Bank opening + receipt, not Wallet opening + receipt | **step 2** | **FAIL (tester error, not asserted as a product defect)** | `EV-V1-06-1-bob-start`, `EV-V1-06-2-wrong-account-opening` |
+| UAT-07 | Thanabun | 2026-12-10 | same | Admin users screen lacks financial data; typed `/`, `/transactions`, `/summary`, `/transactions/new` and Bob-receipt URL all end at `/admin/users` with no memo leak (URL-B step completed on read-only retry); admin financial APIs → 403 `FORBIDDEN`; admin users API total=3 with only public fields (no password hash); Alice `/admin/users` → “Not permitted / Your account does not have access to this page.”, API → 403 | none | **PASS** | `EV-V1-07-2-admin-urlb`, `EV-V1-07-7-not-permitted` |
+| UAT-08 | — | — | — | Not run: automation aborted at the Alice→Bob session transition (Alice page was on a JSON API response with no Log out control) before any disable action. Bob was not disabled by this attempt | execution abort before step 1 completion | **BLOCKED** | — |
+| UAT-09 | — | — | — | Not run (stopped after Phase C deviation; requires clean Bob/Alice sequence) | precondition/sequence | **BLOCKED** | — |
+| UAT-10 | — | — | — | Not run; voided-payment id not obtained | precondition/sequence | **BLOCKED** | — |
+| UAT-11 | — | — | — | Not run; URL-S / ID-A not obtained | precondition/sequence | **BLOCKED** | — |
+| UAT-12 | — | — | — | Not run | precondition/sequence | **BLOCKED** | — |
+| UAT-13 | — | — | — | Not run; no USER-C created, no password chosen | precondition/sequence | **BLOCKED** | — |
+| UAT-14 | — | — | — | Not run as a case (individual 401/403 checks above do not substitute for the case; URL-S/ID-A do not exist) | precondition/sequence | **BLOCKED** | — |
 
-## 7. Version history
+## 3. Findings (§7.2 format)
+
+### `UATF-V1-01` — reset precondition (previous attempt, now resolved for data state)
+Filed as https://github.com/yakginmomo/pangtao/issues/96. On the corrected run the §A4 reset (18:41) **was** effective: both users re-verified at zero with transaction total 0 before UAT-02 wrote data. No new product finding is raised for the earlier not-reset ledger; it remains the historical blocker that required the corrected reset.
+
+### UAT-06 step 2 — tester execution deviation (not a product finding)
+- **Expected:** Bob Wallet opening balance `0` on M1.
+- **Actual:** Tester automation clicked the Bank Account card's “Set opening balance” (the Cash section contains both accounts) and saved Bank Account opening 0.00 on 01 Dec 2026. Wallet still shows “Set opening balance”.
+- **Impact:** UAT-06 cannot be PASS as executed; UAT-08 step 8's “Wallet 0.00 opening balance” expectation also cannot be met on this ledger without a reset (removing the Bank opening would void it and add a third history row, still not the expected two rows).
+- **Action:** Correct the card-selection automation (choose the smallest-card button by test-id/structure), request a fresh full §A4 reset, and re-run the ordered session. Do not file this as a Pangtao product defect.
+
+### UAT-08 abort — tester automation transition error (not a product finding)
+After UAT-07 step 8 the Alice page was displaying raw JSON from `/api/v1/admin/users`, so the script's Log out locator timed out before UAT-08 step 1. No disable/enable action was performed. Recorded as BLOCKED execution, not a product FAIL.
+
+## 4. Acceptance decision (§A7.3)
+
+**Not Accepted (incomplete run).** UAT-01..05 and UAT-07 passed on the reset ledger, but UAT-06 failed as executed (tester error), UAT-08 was blocked, and UAT-09..14 were not run. No acceptance decision on the product is recorded until a clean ordered re-run (fresh §A4 reset → UAT-01..14) completes.
+
+**Required next step:** Product Team re-runs §A4, confirms Alice and Bob at 0.00 with empty History (send the actual reset time), then the UAT Team re-runs UAT-01..14 in one ordered session with the corrected automation. USER-C (UAT-13) password, if created on the re-run, must be chosen by the tester, used only in-session, and never recorded.
+
+## 5. Version history
 | Version | Date | Change |
 | :--- | :--- | :--- |
-| v1.0 | 10 Dec 2026 | Preparation before go-ahead; passive reachability check only. |
-| v1.1 | 10 Dec 2026 | Go-ahead received; UAT-01 executed and PASS; §A4 precondition for Alice found not met; UAT-02..14 BLOCKED; finding `UATF-V1-01` recorded and filed as yakginmomo/pangtao#96 (`bug` label requested; READ-only account cannot apply labels). No credential appears in this document or evidence filenames. |
+| v1.0 | 10 Dec 2026 | Preparation before first go-ahead; passive check only. |
+| v1.1 | 10 Dec 2026 | First attempt BLOCKED: Alice not reset (finding #96). |
+| v1.2 | 10 Dec 2026 | Corrected 18:41 reset re-verified clean; UAT-01..05 PASS, UAT-07 PASS; UAT-06 FAIL (tester wrong-account opening), UAT-08 aborted/BLOCKED, UAT-09..14 not run. Full reset + clean re-run requested. No credential appears in this document or evidence filenames. |
