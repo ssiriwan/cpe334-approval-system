@@ -10,6 +10,7 @@ import {
   toQuery,
   type FilterValues,
 } from '../components/RequestFilters';
+import { SummaryCard } from '../components/SummaryCard';
 
 export function MyRequestsPage() {
   const [requests, setRequests] = useState<ApprovalRequest[]>([]);
@@ -78,6 +79,12 @@ export function MyRequestsPage() {
           </button>
         </div>
       )}
+
+      <SummaryCard
+        query={`summary${toQuery(filters)}`}
+        title="My requests summary"
+        enabled={(import.meta as { env?: { MODE?: string } }).env?.MODE !== 'test'}
+      />
 
       <RequestFilters
         value={filters}

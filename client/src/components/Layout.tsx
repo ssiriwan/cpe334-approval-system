@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FilePlus2, ClipboardList, CheckSquare, LogOut } from 'lucide-react';
+import { FilePlus2, ClipboardList, CheckSquare, LogOut, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -24,11 +24,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
-            <Link to="/requests/my" className="font-bold text-slate-900 text-lg tracking-tight">
+            <Link
+              to={user?.role === 'ADMIN' ? '/admin' : '/requests/my'}
+              className="font-bold text-slate-900 text-lg tracking-tight"
+            >
               ApprovalFlow
             </Link>
 
-            {user && (
+            {user?.role === 'ADMIN' ? (
+              <nav className="flex items-center gap-1">
+                <Link to="/admin" className={navLinkClass('/admin')}>
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Admin</span>
+                </Link>
+              </nav>
+            ) : user && (
               <nav className="flex items-center gap-1">
                 <Link to="/requests/my" className={navLinkClass('/requests/my')}>
                   <ClipboardList className="w-4 h-4" />
