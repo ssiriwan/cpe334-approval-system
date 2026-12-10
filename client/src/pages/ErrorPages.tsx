@@ -1,7 +1,17 @@
 import { Link } from 'react-router-dom';
 import { ShieldAlert, FileQuestion } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+
+function useHomeTarget() {
+  const { user } = useAuth();
+  if (user?.role === 'ADMIN') {
+    return { to: '/admin', label: 'Go to Admin' };
+  }
+  return { to: '/requests/my', label: 'Go to My Requests' };
+}
 
 export function ForbiddenPage() {
+  const home = useHomeTarget();
   return (
     <div className="max-w-md mx-auto bg-white rounded-xl border border-slate-200 p-8 text-center mt-10">
       <div className="inline-flex p-3 rounded-full bg-rose-50 text-rose-600 mb-3">
@@ -12,16 +22,17 @@ export function ForbiddenPage() {
         You do not have permission to view this page.
       </p>
       <Link
-        to="/requests/my"
+        to={home.to}
         className="inline-flex px-4 py-2 rounded-lg text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100"
       >
-        Go to My Requests
+        {home.label}
       </Link>
     </div>
   );
 }
 
 export function NotFoundPage() {
+  const home = useHomeTarget();
   return (
     <div className="max-w-md mx-auto bg-white rounded-xl border border-slate-200 p-8 text-center mt-10">
       <div className="inline-flex p-3 rounded-full bg-slate-100 text-slate-600 mb-3">
@@ -32,10 +43,10 @@ export function NotFoundPage() {
         The page you requested does not exist.
       </p>
       <Link
-        to="/requests/my"
+        to={home.to}
         className="inline-flex px-4 py-2 rounded-lg text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100"
       >
-        Go to My Requests
+        {home.label}
       </Link>
     </div>
   );

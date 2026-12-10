@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export interface FilterValues {
   status: string;
@@ -61,10 +61,18 @@ interface Props {
  */
 export function RequestFilters({ value, onChange, count, noun }: Props) {
   const [draft, setDraft] = useState<FilterValues>(value);
+  // Parents recreate the filters object on every render (fromParams), so sync
+  // by content, not identity — otherwise a parent re-render (e.g. list loading)
+  // wipes a half-filled draft (status chosen, category not yet applied).
+  const valueKey = JSON.stringify(value);
+  const prevValueKey = useRef(valueKey);
 
   useEffect(() => {
-    setDraft(value);
-  }, [value]);
+    if (prevValueKey.current !== valueKey) {
+      prevValueKey.current = valueKey;
+      setDraft(value);
+    }
+  }, [valueKey, value]);
 
   const field = (key: keyof FilterValues) => ({
     value: draft[key],

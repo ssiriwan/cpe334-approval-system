@@ -6,6 +6,7 @@ import { MyRequestsPage } from './pages/MyRequestsPage';
 import { NewRequestPage } from './pages/NewRequestPage';
 import { RequestDetailPage } from './pages/RequestDetailPage';
 import { PendingReviewsPage } from './pages/PendingReviewsPage';
+import { AdminPage } from './pages/AdminPage';
 import { ReviewDetailPage } from './pages/ReviewDetailPage';
 import { ForbiddenPage, NotFoundPage } from './pages/ErrorPages';
 import type { Role } from './lib/api';
@@ -52,9 +53,32 @@ function PublicLoginRoute() {
     );
   }
   if (user) {
-    return <Navigate to={user.role === 'REVIEWER' ? '/reviewer/pending' : '/requests/my'} replace />;
+    return (
+      <Navigate
+        to={user.role === 'ADMIN' ? '/admin' : user.role === 'REVIEWER' ? '/reviewer/pending' : '/requests/my'}
+        replace
+      />
+    );
   }
   return <LoginPage />;
+}
+
+function RootRedirect() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-500">
+        Checking session...
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" replace />;
+  return (
+    <Navigate
+      to={user.role === 'ADMIN' ? '/admin' : user.role === 'REVIEWER' ? '/reviewer/pending' : '/requests/my'}
+      replace
+    />
+  );
 }
 
 export function AppRoutes() {
@@ -72,7 +96,7 @@ export function AppRoutes() {
       <Route
         path="/requests/my"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['REQUESTER', 'REVIEWER']}>
             <MyRequestsPage />
           </ProtectedRoute>
         }
@@ -80,7 +104,7 @@ export function AppRoutes() {
       <Route
         path="/requests/:id"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['REQUESTER', 'REVIEWER']}>
             <RequestDetailPage />
           </ProtectedRoute>
         }
@@ -102,6 +126,14 @@ export function AppRoutes() {
         }
       />
       <Route
+        path="/admin"
+        element={
+          <ProtectedRoute allowedRoles={['ADMIN']}>
+            <AdminPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/403"
         element={
           <Layout>
@@ -109,7 +141,7 @@ export function AppRoutes() {
           </Layout>
         }
       />
-      <Route path="/" element={<Navigate to="/requests/my" replace />} />
+      <Route path="/" element={<RootRedirect />} />
       <Route
         path="*"
         element={

@@ -9,6 +9,7 @@ import {
   toQuery,
   type FilterValues,
 } from '../components/RequestFilters';
+import { SummaryCard } from '../components/SummaryCard';
 
 export function PendingReviewsPage() {
   const [requests, setRequests] = useState<ApprovalRequest[]>([]);
@@ -78,6 +79,12 @@ export function PendingReviewsPage() {
           </button>
         </div>
       )}
+
+      <SummaryCard
+        query={`review-summary${toQuery(filters)}`}
+        title="Review queue summary"
+        enabled={(import.meta as { env?: { MODE?: string } }).env?.MODE !== 'test'}
+      />
 
       <RequestFilters
         value={filters}
