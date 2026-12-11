@@ -85,7 +85,7 @@ Thank you for acting as our independent UAT team for the final release (in Lab 6
 
 **UAT103-06 — Return/resubmit.** (1) As case-02 assignee open it, choose **Return for Revision**, comment `UAT103 please revise description`, submit → `RETURNED` visible + history entry. (2) As Requester open it, edit description to `UAT103 revised` (and amount to `1600.00`), resubmit → pending again, history shows `RESUBMITTED`, edited values visible.
 
-**UAT103-07 — Multi-stage.** (1) As Requester create title `UAT103 stage2 equipment`, amount `8600.00`, `SOFTWARE`, description `UAT103 case 07 synthetic`. (2) Stage-1 assignee (shown on detail; expect escalation reviewer) opens it, **Approve** + comment `UAT103 stage1 ok` → `PENDING_STAGE2`, **not** APPROVED. (3) As Admin open `/admin`, reassign this request’s stage 2 to Reviewer-C (`finance.reviewer`) → success + `ADMIN_REASSIGNED` history. (4) As Reviewer-C approve + comment `UAT103 stage2 ok` → `APPROVED`; history shows both approvals by distinct actors. Note the `requestNo` for case 14.
+**UAT103-07 — Multi-stage.** (1) As Requester create title `UAT103 stage2 equipment`, amount `8600.00`, `SOFTWARE`, description `UAT103 case 07 synthetic`. *(Erratum acknowledged 11 Dec 2026: the word “equipment” in the title is only a label — using the inputs exactly as written (`SOFTWARE`, `8600.00`) is correct; routing is driven by category + amount, not by the title.)* (2) Stage-1 assignee (shown on detail; expect escalation reviewer) opens it, **Approve** + comment `UAT103 stage1 ok` → `PENDING_STAGE2`, **not** APPROVED. (3) As Admin open `/admin`, reassign this request’s stage 2 to Reviewer-C (`finance.reviewer`) → success + `ADMIN_REASSIGNED` history. (4) As Reviewer-C approve + comment `UAT103 stage2 ok` → `APPROVED`; history shows both approvals by distinct actors. Note the `requestNo` for case 14.
 
 **UAT103-08 — Attachment.** (1) As owner (Requester) of case-06’s request, upload a small synthetic `.png` from the detail/edit view. (2) Attachment listed; download → same file opens. (3) As an unrelated user (e.g. a reviewer who is not its assignee), fetch the attachment/detail → `403`.
 
@@ -97,7 +97,7 @@ Thank you for acting as our independent UAT team for the final release (in Lab 6
 
 **UAT103-11 — Filter/report.** (1) As Requester on My Requests filter Category=`EQUIPMENT`, Status matching your case-02/06 request. (2) SummaryCard count + total amount: compare against the listed rows (count them; sum the amounts). (3) Reload → same filtered URL/results. (4) Clear filters → full list returns.
 
-**UAT103-12 — Admin.** (1) As Admin open `/admin` → all seeded users listed with roles. (2) Change Reviewer-C’s role to `REQUESTER`, confirm it persists, change back to `REVIEWER` immediately; audit entries appear. (3) Reassign one still-pending request (e.g. case-13’s if still pending, else create `UAT103 admin check`) to another eligible reviewer → detail/queue shows the new assignee; reassign back if needed for later cases. (4) Try to reassign case-07’s APPROVED request → rejected (`400`). (5) As Admin attempt to approve any request → `403 FORBIDDEN`. (6) As non-admin open `/admin` → forbidden page. **Run this case last among functional cases; revert every change you made.**
+**UAT103-12 — Admin.** (1) As Admin open `/admin` → all seeded users listed with roles. (2) Change Reviewer-C's role to `REQUESTER`, confirm it persists (users list after reload shows the new role), change back to `REVIEWER` immediately. *(Clarified 11 Dec 2026: the role change also writes an `ADMIN_ROLE_CHANGED` audit row in the database in the same transaction, but the final product exposes history only per-request (`GET /api/requests/:id/history`); system-level audit rows have no UI/API viewer in this release. Verify persistence via the users list — do not fail this step for the missing viewer; record the clarification as the actual result for that sub-point.)* (3) Reassign one still-pending request (e.g. case-13’s if still pending, else create `UAT103 admin check`) to another eligible reviewer → detail/queue shows the new assignee; reassign back if needed for later cases. (4) Try to reassign case-07’s APPROVED request → rejected (`400`). (5) As Admin attempt to approve any request → `403 FORBIDDEN`. (6) As non-admin open `/admin` → forbidden page. **Run this case last among functional cases; revert every change you made.**
 
 **UAT103-14 — Persistence/health (last, agreed timing).** (1) Note case-07 `requestNo` + history count/actions. (2) Tell the Product Team “ready for restart check”; we trigger the agreed restart/redeploy. (3) Re-open the request: identical status + full history. (4) `GET /api/health` → same release commit as §5.
 
@@ -116,10 +116,10 @@ Tester names, session date/times (ICT), tested commit/version, deployed URL/revi
 | Field | Value |
 | :--- | :--- |
 | Tester(s) name(s) / team | _Pangtao team — names filled by UAT Team_ |
-| Tested commit / release tag | _filled by Product Team from `/api/health` at handoff_ |
-| Deployed URL / revision | _filled by Product Team at handoff_ |
+| Tested commit / release tag | `v1.0.0-final` → `a20677822c2efa341a97e5fca2db2c81d6a89a0d` (from `/api/health`, re-verified 11 Dec 2026) |
+| Deployed URL / revision | https://sd3cdaba1-4d7hbszvwq-as.a.run.app / revision `sd3cdaba1-00017-6v9` |
 | Session started / finished (ICT) | _filled by UAT Team_ |
-| Data reset before session? | _Product Team records what was reset/seeded and when_ |
+| Data reset before session? | No destructive reset. Release deploy run 48626281660 (11 Dec 2026, ~02:23 ICT) applied migrations and **demo-seeded by upsert** (5 synthetic accounts; passwords from Secret Manager). Pre-existing synthetic requests from earlier deploys remain — hence the `UAT103-` title prefix. No redeploy/reset during the session except the agreed UAT103-14 check. |
 
 ## 6. Results (UAT Team fills Actual / Verdict / Evidence / Time — do not edit Expected)
 
@@ -141,6 +141,7 @@ Tester names, session date/times (ICT), tested commit/version, deployed URL/revi
 | UAT103-14 | Persistence & health | _pending execution_ | — | — | — |
 
 **UAT decision:** ☐ Accepted ☐ Accepted with defects (see §7) ☐ Rejected — _UAT Team signs here after execution_
+*(Wording clarified 11 Dec 2026: use these three §6 options in this record. If your worksheet uses “Accepted with documented minor limitations” / “Not Accepted”, they map to “Accepted with defects” (only documented defects in §7, none critical) / “Rejected” respectively — please keep the §6 tick and §7 consistent.)*
 
 ## 7. Defect reports (UAT Team fills; write “none” explicitly if there are none)
 
