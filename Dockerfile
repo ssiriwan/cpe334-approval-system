@@ -34,6 +34,13 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/server/dist ./server/dist
 COPY --from=build /app/client/dist ./client/dist
 
+# F-08 attachments are stored on local disk (UPLOAD_DIR, default "uploads"
+# under /app). The runtime user is `node` but /app is root-owned, so create
+# the upload directory owned by `node` or uploads fail with EACCES (500).
+# Note: files live on the container filesystem — they survive only for the
+# lifetime of this revision (see known limitations in docs/final/).
+RUN mkdir -p /app/uploads && chown -R node:node /app/uploads
+
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD wget -qO- "http://127.0.0.1:${PORT}/api/health" >/dev/null || exit 1
