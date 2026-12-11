@@ -1,11 +1,12 @@
 # CPE 334 — Workflow and Approval System
 
-> **Group Project Deliverable 2 — Sprint 2 complete + Sprint 3 progress**  
+> **Final Integrated Product Release — `v1.0.0-final` (Sprints 1–3 Complete)**  
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Theme:** Theme 5 — Workflow and Approval System (Corporate Expense & Purchase Requests)  
-> **Authors:**
-> - Oum (`67070501075`) — Requester Slice & Baseline Specifications (Parts A & B)
-> - T (`67070501021`) — Reviewer Slice & System SDS (Parts C & D)
+> **Live Deployment:** `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` (`v1.0.0-final` · `2cf8869` · revision `sd3cdaba1-00018-nm2`)  
+> **Authors (Team Pluak Daeng / ปลวกแดง):**
+> - Siriwan Yindeepot / Oum (`67070501075`, `@ssiriwan`)
+> - Thanaboon Tikaew / T (`67070501021`, `@thhanabun`)
 
 ---
 
@@ -60,22 +61,24 @@ npm run prisma:migrate
 npm run prisma:seed
 ```
 
-Two migrations are applied in order: `20261110084745_init_schema` (Sprint 1)
-and `20261127183708_sprint2_lifecycle_and_attachments` (CR-05: `RETURNED`,
-`PENDING_STAGE2`, `stage`, `Attachment`). For released/production environments
-use `npx prisma migrate deploy --schema prisma/schema.prisma`, then verify with
-`npx prisma migrate status`. Details and the rollback note are in
-`docs/sprints/sprint-2/migration-note.md`.
+Four additive migrations are applied in order:
+1. `20261110084745_init_schema` (Sprint 1 baseline tables & enums)
+2. `20261127183708_sprint2_lifecycle_and_attachments` (CR-05: `RETURNED`, `PENDING_STAGE2`, `stage`, `Attachment`)
+3. `20261210092816_admin_history_actions` (F-10: `ADMIN_ROLE_CHANGED`, `ADMIN_REASSIGNED`)
+4. `20261210092916_nullable_history_request_for_admin_audit` (F-10: nullable `requestId` for system-level admin audit)
+
+For released/production environments use `npx prisma migrate deploy --schema prisma/schema.prisma`, then verify with `npx prisma migrate status`. Details and the rollback note are in `docs/sprints/sprint-2/migration-note.md`.
 
 ### 2.5 Seed Accounts (Local Testing Only)
-All demo accounts use password: `Password123!`
+Local synthetic demo accounts default to `DEMO_USER_PASSWORD` (local dev fallback `Password123!`); `ADMIN` uses `ADMIN_PASSWORD ?? DEMO_USER_PASSWORD`. Production Cloud Run reads separate passwords from GCP Secret Manager (`sd3cdaba1-demo-password`, `sd3cdaba1-admin-password`).
 
 | Email | Role | Purpose / Scope |
 | :--- | :---: | :--- |
-| `oum.requester@cpe334.local` | `REQUESTER` | Create and track requests |
+| `oum.requester@cpe334.local` | `REQUESTER` | Create, edit/resubmit, attach receipts, filter & view reports |
 | `t.reviewer@cpe334.local` | `REVIEWER` | Review assigned requests (`EQUIPMENT`, `TRAVEL`) |
 | `manager.hybrid@cpe334.local` | `REVIEWER` | Review requests (`SOFTWARE`, `SUPPLIES`); CR-04 escalation for > 5,000 THB / out-of-hours; test BR-01 |
-| `finance.reviewer@cpe334.local` | `REVIEWER` | Distinct stage-2 reviewer for F-07 multi-stage approval (added in Sprint 2) |
+| `finance.reviewer@cpe334.local` | `REVIEWER` | Distinct stage-2 reviewer for F-07 multi-stage approval |
+| `admin@cpe334.local` | `ADMIN` | Manage user roles and reassign active requests (F-10; barred from approving/rejecting requests) |
 
 ---
 
@@ -110,6 +113,9 @@ Role/ownership is always enforced by the backend, not only by the UI.
 | GET | `/api/requests/:id/attachments` | Attachment metadata — never exposes the disk path |
 | GET | `/api/attachments/:id` | Authorized file download; rights re-checked at request time |
 | GET | `/api/requests/my`, `/api/requests/pending` | Optional `status`, `category`, `from`, `to` filters plus `count` (F-09) |
+| GET | `/api/requests/reports/summary`, `/api/requests/reports/review-summary` | Scoped count, status/category breakdowns, and exact 2-decimal `amountTotal` (F-09) |
+| GET | `/api/admin/users`, `/api/admin/requests` | Admin user list (no `passwordHash`) and assignable active requests (`ADMIN` only, F-10) |
+| PATCH | `/api/admin/users/:id/role`, `/api/admin/requests/:id/assignment` | Audited role updates and active-stage reviewer reassignment (`ADMIN` only, F-10) |
 
 High-value requests (`amount > 5000.00` THB) use two approval stages: stage 1
 approve moves to `PENDING_STAGE2`, stage 2 approve finalises to `APPROVED`.
@@ -141,11 +147,7 @@ npm run e2e
 > auth tests create and remove their own `@cpe334.local` test users. Attachment
 > tests write synthetic files under `UPLOAD_DIR` (gitignored) and clean them up.
 
-On the Deliverable 2 candidate the expected result is **14 test files / 75 tests
-passed** (Sprint 1, CR-04, F-05..F-09 suites) with a clean `npm run build`.
-Test files: `auth`, `health`, `requests`, `review`, `history`,
-`return-resubmit`, `multistage`, `attachments`, `search-filter` (server) plus the
-client page/component suites. AC-to-test mapping is in `docs/traceability.md`.
+On `v1.0.0-final` (`2cf8869`, CI run `48754035145`) the expected result is **19 test files / 98 tests passed** (11 server integration files / 73 tests + 8 client UI/component files / 25 tests; 0 failed, 0 skipped), a clean `npm run build`, and **3/3 Playwright final journeys passed** (`e2e/final-journeys.spec.ts`). AC-to-test mapping is in `docs/traceability.md`.
 
 ### Build Verification
 ```bash
@@ -193,7 +195,7 @@ environment.
 
 | Workflow | Trigger | What it does |
 | :--- | :--- | :--- |
-| `.github/workflows/ci-docker.yml` | Pull request or push to `lab5-staging` / `sprint-1-staging` / `sprint-2-staging` / `main` | Starts PostgreSQL, runs `prisma migrate deploy`, `npm test`, `npm run build`, builds the Docker image, and smoke-tests the running container. |
+| `.github/workflows/ci-docker.yml` | Pull request or push to `lab5-staging` / `sprint-1-staging` / `sprint-2-staging` / `sprint-3-staging` / `main` | Starts PostgreSQL, runs `prisma migrate deploy`, `npm test`, `npm run build`, builds the Docker image, and smoke-tests the running container. |
 | `.github/workflows/deploy.yml` | Push to `main` or manual dispatch | Builds and pushes an image tagged with the commit SHA, runs migrations as a Cloud Run job, deploys the image by digest, and verifies `/api/health` reports the release commit. |
 
 `CI quality gate` is the required status check configured for `main`.
@@ -205,22 +207,18 @@ GCP resources, release procedure, rollback, and evidence mapping.
 
 ## 6. Branching & Git Workflow Rules
 
-1. **Base Branch:** Sprint 1 work used `sprint-1-staging`; Sprint 2/3 work branches from and targets `sprint-2-staging`.
-2. **Never commit directly** to `main` or either staging branch.
-3. **Branch Naming:** `feature/<issue-no>-<slug>` or `chore/<issue-no>-<slug>`.
-4. **Peer Review:** Every PR into a staging branch must be substantively reviewed and approved by the teammate. **Authors never self-approve or self-merge.**
-5. **Release PR:** Once tests pass on staging, open a release PR to `main`, tag the release (`v0.1.0-sprint1` for Sprint 1; `v0.2.0-sprint2` for this candidate). `deploy.yml` deploys automatically on push to `main`.
+1. **Base Branch:** Sprint 1 used `sprint-1-staging`; Sprint 2 used `sprint-2-staging`; Sprint 3 used `sprint-3-staging`; post-release hotfixes and final docs target `main` via reviewed PRs.
+2. **Never commit directly** to `main` or any staging branch.
+3. **Branch Naming:** `feature/<issue-no>-<slug>`, `fix/<issue-no>-<slug>`, `docs/<slug>`, or `chore/<issue-no>-<slug>`.
+4. **Peer Review:** Every PR must be substantively reviewed and approved by the teammate. **Authors never self-approve or self-merge.**
+5. **Release PR:** Once tests pass on staging, open a release PR to `main`, tag the release (`v0.1.0-sprint1`, `v0.2.0-sprint2`, **`v1.0.0-final`** at `2cf8869`). `deploy.yml` deploys automatically on push to `main` or manual dispatch.
 
 ---
 
 ## 7. Project Documentation & Artifacts
 
 - **Authoritative Plan & Rules:** `AGENTS.md` / `MASTER_PLAN.md`
-- **Peer Review Audit Log:** `docs/reviewer.md`
-- **Sprint 1 Contracts & Specs:** `docs/sprints/sprint-1/`
-- **Lab 5 Deployment Guide:** `docs/labs/lab-05/deployment.md`
-- **Sprint 2 contracts & evidence:** `docs/sprints/sprint-2/`
-- **Sprint 3 contracts & progress:** `docs/sprints/sprint-3/`
-- **Current traceability matrix:** `docs/traceability.md` (v1.1)
-- **Deliverable 2 evidence:** `docs/deliverable-2/evidence/`
-- **Migration note:** `docs/sprints/sprint-2/migration-note.md`
+- **Final Delivery Package (Parts A–E):** `docs/final/` (`part-a-working-product.md`, `part-b-engineering-history.md`, `part-d-qa-dod-report.md`, `e2e-program-demonstrations.md`, `nfr-measurements.md`, `uat-103-execution-log.md`, `video-storyboard.md`)
+- **Final Specifications & Traceability (Part C):** `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/traceability.md` (v2.1)
+- **Sprint 1–3 Feature Contracts:** `docs/sprints/sprint-1/`, `docs/sprints/sprint-2/`, `docs/sprints/sprint-3/`
+- **Deployment Guide & Migration Notes:** `docs/labs/lab-05/deployment.md`, `docs/sprints/sprint-2/migration-note.md`
