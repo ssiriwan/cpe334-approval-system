@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow &amp; Approval System — Intro Slides (CPE 334 Final)</title>
+<style>
+  :root{
+    --bg:#070d1d; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+    --txt:#eef2ff; --muted:#a5b4fc; --dim:#8ea0c9;
+    --indigo:#6366f1; --teal:#14b8a6; --amber:#f59e0b; --rose:#fb7185; --green:#34d399;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI","Leelawadee UI",Tahoma,sans-serif;color:var(--txt);
+    background:radial-gradient(1200px 700px at 15% 0%,#1e2a52 0%,var(--bg) 55%),
+               radial-gradient(900px 600px at 100% 100%,#0d2f33 0%,var(--bg) 60%);
+    overflow:hidden;
+  }
+  .deck{position:relative;width:100vw;height:100vh}
+  .slide{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:5.5vh 7vw;opacity:0;pointer-events:none;transform:translateX(36px);
+    transition:opacity .45s ease,transform .45s ease;
+  }
+  .slide.active{opacity:1;pointer-events:auto;transform:none}
+  .kicker{font-size:15px;letter-spacing:.35em;color:var(--teal);font-weight:700;margin-bottom:14px;text-transform:uppercase}
+  h1{font-size:64px;line-height:1.08;font-weight:800}
+  h2{font-size:48px;line-height:1.12;font-weight:800;margin-bottom:10px}
+  .grad{background:linear-gradient(92deg,#818cf8,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:24px;color:var(--muted);line-height:1.5;margin-top:16px;max-width:1000px}
+  .team{display:flex;gap:18px;margin-top:38px;flex-wrap:wrap}
+  .member{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:20px 26px;min-width:340px;backdrop-filter:blur(6px);
+  }
+  .member .role{font-size:14px;letter-spacing:.25em;color:var(--teal);font-weight:700}
+  .member .name{font-size:30px;font-weight:800;margin:6px 0 2px}
+  .member .id{font-size:18px;color:var(--dim)}
+  .badge{
+    display:inline-block;margin-top:26px;padding:10px 18px;border-radius:999px;
+    background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.45);
+    color:#99f6e4;font-size:17px;font-weight:600;
+  }
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+  }
+  .card .num{font-size:44px;font-weight:800;color:var(--rose)}
+  .card:nth-child(2) .num{color:var(--amber)}
+  .card:nth-child(3) .num{color:var(--indigo)}
+  .card h3{font-size:25px;margin:8px 0}
+  .card p{font-size:18px;color:var(--muted);line-height:1.55}
+  .flow{display:flex;align-items:stretch;gap:14px;margin-top:40px}
+  .step{
+    flex:1;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:22px 16px;text-align:center;
+  }
+  .step .actor{font-size:13px;letter-spacing:.22em;font-weight:700;color:var(--teal)}
+  .step h3{font-size:22px;margin:8px 0 6px;line-height:1.3}
+  .step p{font-size:15.5px;color:var(--muted);line-height:1.5}
+  .chip{
+    display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;
+    background:rgba(99,102,241,.18);border:1px solid rgba(129,140,248,.5);color:#c7d2fe;
+  }
+  .chip.warn{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5);color:#fde68a}
+  .chip.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.5);color:#a7f3d0}
+  .arrow{display:flex;align-items:center;font-size:30px;color:var(--indigo);font-weight:800}
+  .arch{display:grid;grid-template-columns:1.25fr 90px 1.25fr 90px 1fr;align-items:center;margin-top:36px}
+  .node{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:center;
+  }
+  .node h3{font-size:25px;margin-bottom:6px}
+  .node p{font-size:16.5px;color:var(--muted);line-height:1.55}
+  .linkcol{text-align:center;color:var(--indigo)}
+  .linkcol .lab{font-size:12px;color:var(--dim);letter-spacing:.06em;margin-top:4px;line-height:1.45;padding:0 2px}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .note{background:rgba(99,102,241,.10);border:1px solid rgba(99,102,241,.35);border-radius:14px;padding:16px 20px}
+  .note b{display:block;font-size:17px;margin-bottom:4px}
+  .note span{font-size:15.5px;color:var(--muted);line-height:1.5}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .col h3{font-size:21px;margin-bottom:12px}
+  .col h3 .sp{color:var(--teal)}
+  .feat{display:block;font-size:17.5px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+  .feat:last-child{border-bottom:none}
+  .feat b{color:#c7d2fe}
+  .rules{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .rule{padding:8px 14px;border-radius:999px;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.4);font-size:15px;font-weight:600;color:#99f6e4}
+  .start{font-size:26px;color:var(--muted);margin-top:26px}
+  .start b{color:var(--txt)}
+  .foot{
+    position:fixed;left:7vw;right:7vw;bottom:26px;display:flex;justify-content:space-between;align-items:center;
+    color:var(--dim);font-size:14px;z-index:5;
+  }
+  .progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--indigo),var(--teal));z-index:6;transition:width .4s ease}
+  .navhint{position:fixed;right:7vw;bottom:56px;color:rgba(165,180,252,.55);font-size:13px;z-index:5}
+  @media (max-width:900px){ h1{font-size:42px} h2{font-size:34px} .cards,.cols,.notes{grid-template-columns:1fr} .flow{flex-direction:column} .arrow{transform:rotate(90deg);justify-content:center} }
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 TITLE -->
+  <section class="slide">
+    <div class="kicker">CPE 334 · Final Delivery · Theme 5</div>
+    <h1>Workflow &amp; Approval System<br><span class="grad">ระบบอนุมัติค่าใช้จ่ายและจัดซื้อ</span></h1>
+    <div class="team">
+      <div class="member"><div class="role">PRESENTER 1</div><div class="name">สิริวัณณ์ ยินดีโพธิ์ (Oum)</div><div class="id">67070501075</div></div>
+      <div class="member"><div class="role">PRESENTER 2</div><div class="name">ธนบูรณ์ ติเกียรติ (T)</div><div class="id">67070501021</div></div>
+    </div>
+    <div><span class="badge">🔗 sd3cdaba1-4d7hbszvwq-as.a.run.app · release v1.0.0-final</span></div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide">
+    <div class="kicker">The Problem</div>
+    <h2>อนุมัติด้วยกระดาษและแชต<br><span class="grad">เกิดปัญหา 3 อย่าง</span></h2>
+    <div class="cards">
+      <div class="card"><div class="num">01</div><h3>ตามสถานะไม่ได้</h3><p>ไม่รู้คำขอไปถึงใครแล้ว ต้องตามถามในแชต เอกสารหล่นหายกระทบปิดงบ</p></div>
+      <div class="card"><div class="num">02</div><h3>ตรวจสอบย้อนหลังไม่ได้</h3><p>ใครอนุมัติเมื่อไหร่ เหตุผลคืออะไร ไม่มีร่องรอยให้ตรวจสอบ (audit trail)</p></div>
+      <div class="card"><div class="num">03</div><h3>อนุมัติตัวเองได้</h3><p>ผู้ยื่นกดอนุมัติคำขอตัวเองได้ — ไม่มีกลไกป้องกันผลประโยชน์ทับซ้อน</p></div>
+    </div>
+  </section>
+
+  <!-- 3 FLOW -->
+  <section class="slide">
+    <div class="kicker">System Flow</div>
+    <h2>หนึ่งคำขอ เดินทาง<span class="grad">ครบวงจร</span>ตรวจสอบได้ทุกก้าว</h2>
+    <div class="flow">
+      <div class="step"><div class="actor">REQUESTER</div><h3>ยื่นคำขอ</h3><p>กรอกหัวข้อ จำนวนเงิน หมวดหมู่ + แนบใบเสร็จ</p><span class="chip">FR-02 · BR-04</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="actor">SYSTEM</div><h3>Assign ผู้ตรวจ</h3><p>เลือก reviewer ตามหมวด/ยอดเงิน/เวลาแบบอัตโนมัติ</p><span class="chip warn">BR-05 · CR-04</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="actor">REVIEWER</div><h3>อนุมัติ / ปฏิเสธ / ส่งกลับ</h3><p>เกิน 5,000 บาทต้องผ่าน 2 ขั้น พร้อมคอมเมนต์ทุกครั้ง</p><span class="chip">FR-04/06/08</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="actor">HISTORY</div><h3>บันทึกถาวร</h3><p>ทุก action เก็บใคร/เมื่อไหร่/เหตุผล แก้ไขลบไม่ได้</p><span class="chip ok">FR-05 · BR-06</span></div>
+    </div>
+    <p class="lead">และกฎเหล็ก <b style="color:#fda4af">BR-01</b> — ห้ามอนุมัติคำขอของตัวเองเด็ดขาด แม้จะมีสิทธิ์ reviewer ครับ/ค่ะ</p>
+  </section>
+
+  <!-- 4 ARCHITECTURE -->
+  <section class="slide">
+    <div class="kicker">Architecture</div>
+    <h2>สามชั้น <span class="grad">กฎธุรกิจอยู่ฝั่งเซิร์ฟเวอร์ทั้งหมด</span></h2>
+    <div class="arch">
+      <div class="node"><h3>Client</h3><p>React 19 + Vite + TypeScript<br>หน้าจอ Requester / Reviewer / Admin<br>แสดงสถานะ loading · empty · error</p></div>
+      <div class="linkcol"><div style="font-size:30px">⇄</div><div class="lab">HTTPS · JSON<br>JWT Cookie</div></div>
+      <div class="node"><h3>API Server</h3><p>Node.js + Express + TypeScript<br>ตรวจสิทธิ์ · validate · state machine<br>ทุกกฎ BR บังคับใช้ที่นี่</p></div>
+      <div class="linkcol"><div style="font-size:30px">⇄</div><div class="lab">Prisma ORM</div></div>
+      <div class="node"><h3>Database</h3><p>PostgreSQL 17 (Cloud SQL)<br>User · ApprovalRequest<br>ApprovalHistory · Attachment</p></div>
+    </div>
+    <div class="notes">
+      <div class="note"><b>🔐 Authentication</b><span>httpOnly JWT cookie อายุ 8 ชม. · รหัสผ่าน hash ด้วย bcrypt — ไม่เก็บรหัสจริงในระบบ</span></div>
+      <div class="note"><b>🛡️ Backend Enforcement</b><span>ซ่อนปุ่มไม่พอ — ทุก endpoint ตรวจ role, เจ้าของคำขอ และผู้ได้รับมอบหมายซ้ำอีกชั้น</span></div>
+      <div class="note"><b>☁️ Deployment</b><span>Docker → Artifact Registry → Cloud Run · migrate ด้วย Cloud Run Job ก่อน deploy ทุกครั้ง</span></div>
+    </div>
+  </section>
+
+  <!-- 5 FEATURES -->
+  <section class="slide">
+    <div class="kicker">Scope · F-01 ถึง F-11</div>
+    <h2>สร้างทีละ Sprint <span class="grad">ครบ 11 ฟีเจอร์</span></h2>
+    <div class="cols">
+      <div class="col"><h3><span class="sp">Sprint 1</span> — แกนหลัก</h3>
+        <span class="feat"><b>F-01</b> Login / Logout / Session</span>
+        <span class="feat"><b>F-02</b> สร้างคำขอ + assign ผู้ตรวจ</span>
+        <span class="feat"><b>F-03</b> My Requests + แยกข้อมูลส่วนตัว</span>
+        <span class="feat"><b>F-04</b> คิวรอตรวจ + อนุมัติ/ปฏิเสธ</span>
+        <span class="feat"><b>F-05</b> ประวัติการอนุมัติ (เขียน)</span></div>
+      <div class="col"><h3><span class="sp">Sprint 2</span> — ขยายวงจร</h3>
+        <span class="feat"><b>F-05</b> หน้าดู audit timeline</span>
+        <span class="feat"><b>F-06</b> ส่งกลับแก้ไข + ยื่นใหม่</span>
+        <span class="feat"><b>F-07</b> อนุมัติ 2 ขั้น (ยอดสูง)</span>
+        <span class="feat"><b>F-08</b> แนบไฟล์ประกอบคำขอ</span></div>
+      <div class="col"><h3><span class="sp">Sprint 3</span> — ปิดงาน</h3>
+        <span class="feat"><b>F-09</b> ค้นหา / กรอง / รายงานสรุป</span>
+        <span class="feat"><b>F-10</b> Admin จัดการผู้ใช้และมอบหมายงาน</span>
+        <span class="feat"><b>F-11</b> วัดผล NFR + Deploy จริง</span></div>
+    </div>
+    <div class="rules">
+      <span class="rule">BR-01 ห้ามอนุมัติตัวเอง</span><span class="rule">BR-02 สถานะเปลี่ยนครั้งเดียว</span>
+      <span class="rule">BR-03 เห็นเฉพาะของตัวเอง</span><span class="rule">BR-04 ตรวจข้อมูลนำเข้า</span>
+      <span class="rule">BR-05 ตรวจเฉพาะที่มอบหมาย</span><span class="rule">BR-06 ประวัติแก้ไม่ได้</span>
+      <span class="rule">BR-07 ปฏิเสธต้องมีเหตุผล</span>
+    </div>
+  </section>
+
+  <!-- 6 TRANSITION -->
+  <section class="slide">
+    <div class="kicker">Live Demo</div>
+    <h2>จากนี้เชิญชม<span class="grad">ระบบจริง</span>ครับ/ค่ะ</h2>
+    <p class="lead">เดี๋ยวเราจะ login เป็นผู้ยื่นคำขอ สร้างคำขอจริง เดินเรื่องผ่านผู้ตรวจ 2 ขั้นจนถึงอนุมัติ<br>และตอนท้ายพิสูจน์ให้ดูว่ากฎเหล็กถูกบังคับใช้ที่เซิร์ฟเวอร์จริงครับ/ค่ะ</p>
+    <p class="start">ทีมปลวกแดง · <b>98 automated tests</b> · E2E 3/3 · <b>UAT อิสระโดยทีม Pangtao 14/14 PASS</b></p>
+  </section>
+
+</div>
+<div class="navhint">← → หรือคลิก เพื่อเปลี่ยนสไลด์</div>
+<div class="foot"><span>ทีมปลวกแดง · CPE 334 Sec.1 · Workflow &amp; Approval System</span><span id="page">1 / 6</span></div>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const bar = document.getElementById('bar');
+  const page = document.getElementById('page');
+  let idx = 0;
+  function show(n){
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    bar.style.width = ((idx + 1) / slides.length * 100) + '%';
+    page.textContent = (idx + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (idx + 1));
+  }
+  function next(){ show(idx + 1); }
+  function prev(){ show(idx - 1); }
+  addEventListener('keydown', e => {
+    if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); next(); }
+    if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  addEventListener('click', e => { (e.clientX > innerWidth / 2) ? next() : prev(); });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, {passive:true});
+  addEventListener('touchend', e => {
+    if (tx === null) return;
+    const d = e.changedTouches[0].clientX - tx;
+    if (Math.abs(d) > 48) (d < 0 ? next() : prev());
+    tx = null;
+  }, {passive:true});
+  const start = parseInt((location.hash || '#1').slice(1), 10);
+  show(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>
