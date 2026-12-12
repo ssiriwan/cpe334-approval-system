@@ -593,6 +593,7 @@
       <span class="pill">Team Pluak Daeng &middot; Section 1</span>
       <span class="pill">sd3cdaba1-4d7hbszvwq-as.a.run.app</span>
       <span class="pill green">Release v1.0.0-final (2cf8869)</span>
+      <span class="pill">98 automated tests &middot; E2E 3/3 &middot; Independent UAT 14/14 PASS</span>
     </div>
   </section>
 
@@ -672,45 +673,17 @@
     <div class="eyebrow">03 &middot; Architecture</div>
     <h2>Three-Tier Design, <span class="accent-text">Server-Enforced</span> Rules</h2>
     <p class="subtitle">UI visibility never substitutes for authorization; every business and access rule runs inside the Express API and Prisma transactions.</p>
-    <div class="arch">
-      <div class="node">
-        <div class="node-tag">Frontend</div>
-        <h3>Web Client</h3>
-        <p>React 19, Vite, TypeScript<br>Requester, Reviewer &amp; Admin views<br>Loading, empty, error &amp; 360px states</p>
-      </div>
-      <div class="connector">
-        <div class="connector-line">&harr;</div>
-        <div class="connector-label">HTTPS &middot; JSON<br>JWT Cookie</div>
-      </div>
-      <div class="node">
-        <div class="node-tag">Backend</div>
-        <h3>API Server</h3>
-        <p>Node.js, Express, TypeScript<br>Zod validation &amp; RBAC middleware<br>All BR-01..07 guards &amp; state machine</p>
-      </div>
-      <div class="connector">
-        <div class="connector-line">&harr;</div>
-        <div class="connector-label">Prisma ORM<br>4 Migrations</div>
-      </div>
-      <div class="node">
-        <div class="node-tag">Persistence</div>
-        <h3>PostgreSQL 17</h3>
-        <p>Cloud SQL durable store<br>User, ApprovalRequest,<br>ApprovalHistory, Attachment</p>
-      </div>
+    <img src="architecture-diagram.png" alt="Interactive architecture diagram built with the architecture-diagram skill: browser, Cloud Run service, Cloud SQL, Secret Manager, Artifact Registry, GitHub Actions (WIF), and the migrate job, with Request Lifecycle and Deploy Pipeline flows" style="width:100%;max-height:330px;object-fit:contain;margin-top:14px;border:1px solid #e3ddd0;border-radius:14px;background:#fff;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+      <span class="chip">Cloud Run &middot; sd3cdaba1</span>
+      <span class="chip">Cloud SQL &middot; PostgreSQL 17</span>
+      <span class="chip">Artifact Registry</span>
+      <span class="chip">Secret Manager</span>
+      <span class="chip">Cloud Run Job &middot; migrate</span>
+      <span class="chip">GitHub Actions + WIF</span>
+      <span class="chip">Cloud Logging</span>
     </div>
-    <div class="pillars">
-      <div class="pillar">
-        <div class="pillar-title">Session Security</div>
-        <div class="pillar-desc">8-hour <code>httpOnly</code> JWT cookies, <code>bcrypt</code> cost 12 password hashing, zero secrets in repo or responses.</div>
-      </div>
-      <div class="pillar">
-        <div class="pillar-title">Backend Authorization</div>
-        <div class="pillar-desc">Every endpoint re-checks authentication, role, record ownership, and current reviewer assignment.</div>
-      </div>
-      <div class="pillar">
-        <div class="pillar-title">Automated Cloud Delivery</div>
-        <div class="pillar-desc">Single Docker image via Artifact Registry &rarr; Cloud Run migration job &rarr; digest deploy &amp; health smoke test.</div>
-      </div>
-    </div>
+    <p style="margin-top:10px;font-size:13.5px;color:#6b7280;">Interactive version: <code>architecture.html</code> — pick a flow tab and step through it (generated with the architecture-diagram skill; lint-clean).</p>
   </section>
 
   <!-- SLIDE 5: SCOPE -->
@@ -754,27 +727,6 @@
       <span class="strip-label">Approved CRs</span>
       <span class="chip amber">CR-04 Dynamic escalation (&gt; 5,000 THB / off-hours ICT)</span>
       <span class="chip amber">CR-05 Extended lifecycle (RETURNED / PENDING_STAGE2)</span>
-    </div>
-  </section>
-
-  <!-- SLIDE 6: TRANSITION TO LIVE DEMO -->
-  <section class="slide">
-    <div class="eyebrow">05 &middot; Live Product Demonstration</div>
-    <h2>Now Let&rsquo;s Walk Through the <span class="accent-text">Live System</span></h2>
-    <p class="subtitle">Next, we will execute one continuous workflow on the deployed Cloud Run release &mdash; from submission and return/resubmit to two-stage approval, admin reassignment, and reload persistence &mdash; followed by live DevTools backend rule proofs.</p>
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-val">11 / 11</div>
-        <div class="metric-label">Baseline features complete<br>(<code>F-01</code> through <code>F-11</code>)</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">98 / 98</div>
-        <div class="metric-label">Automated tests passing<br>+ 3/3 Playwright E2E</div>
-      </div>
-      <div class="metric">
-        <div class="metric-val">14 / 14</div>
-        <div class="metric-label">Independent UAT passed<br>(Pangtao Team sign-off)</div>
-      </div>
     </div>
   </section>
 
