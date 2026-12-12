@@ -29,8 +29,8 @@ Open `docs/final/intro-slides.html` fullscreen (F11), advance with `→` / Space
 
 | Slide | Time | Speaker | Say (key points) |
 | :--- | :--- | :--- | :--- |
-| 1 Title + team | 0:00–0:10 | Oum, then T (name each) | Team name, both names + student IDs, Theme 5, live URL + release `v1.0.0-final` |
-| 2 Problem | 0:10–0:20 | Oum | Paper/chat approvals: cannot track status, cannot audit, self-approval possible |
+| 1 Title + team | 0:00–0:08 | Oum, then T (name each) | Team name, both names + student IDs, Theme 5, live URL + release `v1.0.0-final` |
+| 2 Roles & Permissions | 0:08–0:20 | Oum | Three roles: Requester creates/tracks **only their own**; Reviewer decides **only the assigned queue** (and may submit own requests — BR-01 blocks self-decision); Admin manages users/assignments but can **never decide** a request. Then walk the **status-flow strip**: PENDING → RETURNED → PENDING → PENDING_STAGE2 → APPROVED / REJECTED at any decision (BR-02/CR-05 — Requester submits/resubmits, Reviewer moves it, Admin only reassigns). Boundaries enforced server-side (BR-01/BR-03/BR-05) |
 | 3 System Flow | 0:20–0:36 | Oum | Requester submits (FR-02/BR-04) → system assigns reviewer (BR-05/CR-04) → approve/reject/return (FR-04/07/08, CR-05 lifecycle) → append-only history (FR-05/BR-06); BR-01 no self-approval |
 | 4 Architecture | 0:36–0:52 | T | Skill-built interactive diagram (`architecture.html`, screenshot embedded): name the GCP services — **Cloud Run** `sd3cdaba1` (Express API + React static, Prisma ORM) ↔ **Cloud SQL** PostgreSQL 17, **Secret Manager**, **Artifact Registry**, **Cloud Run migrate job**, **GitHub Actions via WIF** (keyless), Cloud Logging; all BRs enforced server-side, httpOnly JWT 8h + bcrypt |
 | 5 Features F-01..F-11 | 0:52–1:00 | T → Both | One line per sprint (S1 core, S2 lifecycle/attachments, S3 reporting/admin/hardening) + BR-01..07 and CR-04/CR-05 chips; close: "จากนี้เชิญชมระบบจริงครับ/ค่ะ" + proof line (98 tests, E2E 3/3, Pangtao UAT 14/14 — also on Slide 1) |
