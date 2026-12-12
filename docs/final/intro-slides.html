@@ -597,27 +597,31 @@
     </div>
   </section>
 
-  <!-- SLIDE 2: PROBLEM -->
+  <!-- SLIDE 2: ROLES -->
   <section class="slide">
-    <div class="eyebrow">01 &middot; The Problem</div>
-    <h2>Why Paper &amp; Chat Approvals <span class="accent-text">Break Down</span></h2>
-    <p class="subtitle">Ad-hoc expense approvals in spreadsheets and chat threads create operational blind spots and compliance risks.</p>
+    <div class="eyebrow">01 &middot; Roles &amp; Permissions</div>
+    <h2>Three Roles, <span class="accent-text">Server-Enforced</span> Boundaries</h2>
+    <p class="subtitle">Every endpoint re-checks who you are, whose record it is, and whether it was assigned to you.</p>
     <div class="grid-3">
       <div class="card">
-        <div class="card-num">PROBLEM 01</div>
-        <h3>No Status Visibility</h3>
-        <p>Requesters cannot see who owns a pending request or why it is stalled. Receipts get lost in chat history and delay accounting close.</p>
+        <div class="card-num">ROLE 01 &middot; F-01..F-03</div>
+        <h3>Requester</h3>
+        <p>Creates, edits/resubmits and tracks <strong>only their own</strong> requests, uploads receipts, reads own status &amp; history. Cannot review anyone &mdash; <code>403 FORBIDDEN</code>.</p>
       </div>
       <div class="card">
-        <div class="card-num">PROBLEM 02</div>
-        <h3>No Audit Trail</h3>
-        <p>No reliable record of who approved, rejected, returned, or reassigned a request, when it happened, or the business justification.</p>
+        <div class="card-num">ROLE 02 &middot; F-04, F-06..F-08</div>
+        <h3>Reviewer</h3>
+        <p>Decides the queue <strong>assigned to them</strong> &mdash; approve / reject / return with reasons, two-stage for &gt; 5,000 THB. May also submit own requests, but BR-01 still blocks self-decision.</p>
       </div>
       <div class="card">
-        <div class="card-num">PROBLEM 03</div>
-        <h3>Conflict of Interest</h3>
-        <p>Without server-enforced rules, reviewers can approve their own requests or bypass high-value second-stage sign-off.</p>
+        <div class="card-num">ROLE 03 &middot; F-10</div>
+        <h3>Admin</h3>
+        <p>Manages users &amp; roles and reassigns active requests (stage-aware, audited). <strong>Barred from deciding any request</strong> &mdash; admin cannot bypass BR-01.</p>
       </div>
+    </div>
+    <div class="callout">
+      <strong>STATUS FLOW (BR-02 &middot; CR-05):</strong> <code>PENDING &rarr; RETURNED &rarr; PENDING &rarr; PENDING_STAGE2 &rarr; APPROVED</code> &middot; <code>REJECTED</code> at any decision &mdash; Requester submits/resubmits, Reviewer moves it, Admin only reassigns.<br>
+      <strong>SYSTEM (backend)</strong> enforces <code>BR-01</code> no self-approval &middot; <code>BR-03</code> data isolation &middot; <code>BR-05</code> assigned-only review on every request &mdash; proven live in Segment 3.
     </div>
   </section>
 
