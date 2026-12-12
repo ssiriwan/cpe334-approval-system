@@ -1,7 +1,7 @@
 # Demonstration Video Storyboard & Readiness Checklist (Part E Buffer) — v2
 
 > **CPE 334 Final Delivery — Part E (10 pts | Maximum 4 minutes)** · **Issues:** #113 (storyboard/rehearsal), #108 (recording & YouTube upload)
-> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeepot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T)
+> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeephot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T)
 > **Target Live System:** `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` · Tag **`v1.0.0-final`** · Commit **`2cf8869`** · Revision **`sd3cdaba1-00021-f4n`** (image digest of `2cf8869`)
 > **v2 change (12 Dec 2026):** Segment 1 is now a 1-minute slide intro (team, problem, system flow, architecture, features) using `docs/final/intro-slides.html`; the demo is one continuous live journey narrating the important FR/BR along the way. Supersedes the v1 storyboard in PR #129.
 
@@ -18,7 +18,7 @@
 
 - Browser: separate Chrome profiles per role (Requester / Reviewer / Admin), pre-logged-in, zoom 110–125%.
 - Desktop: `sample-receipt.png` ready for upload. Use titles prefixed `Video demo:` (DB has older demo/UAT rows).
-- Segment 4 only: DevTools (F12 → Network → Preserve log ✓) opened in the Reviewer profile.
+- Segment 3 only: DevTools (F12 → Network → Preserve log ✓; Console tab also used for Step 1) opened in the Reviewer profile.
 - Never show `.env`, Secret Manager, or typed passwords (password fields are masked; paste off-screen if needed).
 - Amounts > 5,000 THB are used for the demo request so CR-04 escalation to `manager.hybrid` triggers at any time of day (amount-based, clock-independent).
 
@@ -31,9 +31,9 @@ Open `docs/final/intro-slides.html` fullscreen (F11), advance with `→` / Space
 | :--- | :--- | :--- | :--- |
 | 1 Title + team | 0:00–0:10 | Oum, then T (name each) | Team name, both names + student IDs, Theme 5, live URL + release `v1.0.0-final` |
 | 2 Problem | 0:10–0:22 | Oum | Paper/chat approvals: cannot track status, cannot audit, self-approval possible |
-| 3 System Flow | 0:22–0:38 | Oum | Requester submits (FR-02/BR-04) → system assigns reviewer (BR-05/CR-04) → approve/reject/return (FR-04/06/08) → append-only history (FR-05/BR-06); BR-01 no self-approval |
+| 3 System Flow | 0:22–0:38 | Oum | Requester submits (FR-02/BR-04) → system assigns reviewer (BR-05/CR-04) → approve/reject/return (FR-04/07/08, CR-05 lifecycle) → append-only history (FR-05/BR-06); BR-01 no self-approval |
 | 4 Architecture | 0:38–0:52 | T | React client ↔ Express API (all BRs enforced server-side) ↔ Prisma ↔ PostgreSQL/Cloud SQL; httpOnly JWT 8h, bcrypt; Docker → Cloud Run with migrate job |
-| 5 Features F-01..F-11 | 0:52–0:58 | T | One line per sprint (S1 core, S2 lifecycle/attachments, S3 reporting/admin/hardening) + BR-01..07 chips |
+| 5 Features F-01..F-11 | 0:52–0:58 | T | One line per sprint (S1 core, S2 lifecycle/attachments, S3 reporting/admin/hardening) + BR-01..07 and CR-04/CR-05 chips |
 | 6 Transition | 0:58–1:00 | Both | "จากนี้เชิญชมระบบจริงครับ/ค่ะ" + proof line (98 tests, E2E 3/3, Pangtao UAT 14/14) |
 
 ### Segment 2 — Continuous Live Flow (1:00–3:05) · Oum leads, T interjects
@@ -41,9 +41,9 @@ One unbroken journey on the live app. Narrate the FR/BR at each click (cues in i
 
 1. **Login** as `oum.requester` → **New Request**: Title `Video demo: notebook purchase`, Amount `8500.00`, Category **Software**, Description `Video demonstration synthetic request` → **Submit Request**. *(FR-02, BR-04: title 3–150, amount > 0, category whitelist.)*
 2. Open the detail: point at `requestNo`, `PENDING`, assignee `manager.hybrid`. *(BR-05 + CR-04: > 5,000 THB escalates to manager.hybrid automatically.)*
-3. Switch profile `manager.hybrid` → **Pending Reviews** → **Review** → radio **Return for Revision**, Comment `Please attach vendor quotation` → **Return Request** → `RETURNED` + history row. *(FR-07/F-06; comment mandatory — BR-07.)*
+3. Switch profile `manager.hybrid` → **Pending Reviews** → **Review** → radio **Return for Revision**, Comment `Please attach vendor quotation` → **Return Request** → `RETURNED` + history row. *(FR-07/F-06; CR-05 added the RETURNED lifecycle; comment mandatory — BR-07.)*
 4. Back as requester → **Edit & Resubmit Request**: Amount `8600.00`, Description += `Revised after reviewer comment` → **Resubmit Request**; then **Attachments**: upload `sample-receipt.png` → **Upload Attachment**. *(F-06 cycle + F-08; amount/category change re-resolves assignment under CR-04.)*
-5. `manager.hybrid` → **Approve** (Comment `Approved stage 1`) → **Submit Decision** → `PENDING_STAGE2`, Stage 2/2 badge. *(F-07 two-stage: high-value never finalizes at stage 1 — BR-02 lifecycle.)*
+5. `manager.hybrid` → **Approve** (Comment `Approved stage 1`) → **Submit Decision** → `PENDING_STAGE2`, Stage 2/2 badge. *(F-07 two-stage (CR-05 added PENDING_STAGE2): high-value never finalizes at stage 1 — BR-02 lifecycle.)*
 6. `admin@cpe334.local` → `/admin` → **Request to reassign** = this request, **New reviewer** = `finance.reviewer@cpe334.local` → **Reassign**. *(FR-11/F-10; writes ADMIN_REASSIGNED audit — BR-05/BR-06.)*
 7. `finance.reviewer` → **Approve** (Comment `Approved stage 2`) → `APPROVED`; scroll the full timeline: SUBMITTED → RETURNED → RESUBMITTED → APPROVED st1 → ADMIN_REASSIGNED st2 → APPROVED st2. *(FR-05/BR-06 append-only audit.)*
 8. Requester → **My Requests** → Filter **Status = Approved**, **Category = Software** → point at **SummaryCard** count/total → **Ctrl+R** reload: filters + results persist. *(FR-03/F-09; BR-03 you only see your own — NFR-03 durable in PostgreSQL.)*
@@ -51,7 +51,7 @@ One unbroken journey on the live app. Narrate the FR/BR at each click (cues in i
 ### Segment 3 — Backend Rule Proof (3:05–3:35) · Oum (UI) + T (DevTools Network)
 DevTools Network open, Preserve log on, clear (⊘) before each shot:
 
-1. **400 state guard:** as `finance.reviewer` open the APPROVED request's review URL directly (`/reviewer/requests/<id>`) → Approve → **Submit Decision** → Network: `POST …/review` **400**, Response `INVALID_STATE_TRANSITION`. *(BR-02: decided requests never change again.)*
+1. **400 state guard (DevTools Console — the UI form is intentionally hidden on APPROVED requests, `canAttemptDecision` in ReviewDetailPage):** as `finance.reviewer` open the APPROVED request's review page (`/reviewer/requests/<id>`) and point out there is no decision form. Then DevTools → **Console** tab, paste this prepared line (replace `<REQUEST_ID>` with the id from the URL, keep it in clipboard before recording): `await fetch('/api/requests/<REQUEST_ID>/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({decision:'APPROVE'})})` → Enter → switch to **Network**: `POST …/review` **400** → click it → **Response** shows `INVALID_STATE_TRANSITION`. *(BR-02: decided requests never change again.)* Zero-console alternative: upload a synthetic `.txt` under Attachments on an active request → Network `POST …/attachments` **400** `INVALID_ATTACHMENT_TYPE`.
 2. **403 self-approval:** as `manager.hybrid` quickly create own request (Title `Video demo self check`, `900.00`, **Equipment** — jump cut allowed) → open its review URL → Approve → **Submit Decision** → Network **403**, Response `SELF_APPROVAL_NOT_ALLOWED`. *(BR-01 — UI warns, server blocks; checked before assignment.)*
 3. **403 role:** as requester open `/admin` → Forbidden page; open new tab `/api/admin/users` (still requester session) → JSON **403 FORBIDDEN** full-screen readable. *(FR-01/F-10: ADMIN also blocked from review — TEST-19.6.)*
 
