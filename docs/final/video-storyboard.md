@@ -9,7 +9,7 @@
 
 ## 1. Mandatory Spec Constraints
 
-- **Hard Length Cap:** **Maximum 4:00** (target runtime **3:50**, leave a 10 s safety margin).
+- **Hard Length Cap:** **Maximum 4:00** (target runtime **3:50**, leave a 10 s safety margin). *(TA adjustment 13 Dec 2026: ceiling raised to 10 minutes; the recorded video is 5:04 — see `part-e-video.md`.)*
 - **Co-Presentation:** Both students appear **together in the same recording** (side-by-side camera or PiP over the screen) — not split calls.
 - **Segment 1 uses slides** (`intro-slides.html`, open fullscreen in the browser and screen-record it); **all other segments are the live deployed app** — no mockups.
 - **Hosts:** YouTube **Unlisted** ("Anyone with the link can view"), verified in a logged-out Incognito window; link submitted separately on LEB2 and indexed in Final PDF Part E (`docs/final/part-e-video.md`, to be created after recording).

@@ -714,7 +714,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \midrule
 \textbf{Part A} & pp.~\pageref{part:a}--\pageref{part:a:end} & Final Working Product & 35 pts & \texttt{F-01}--\texttt{F-11} completion table, 9-step cross-sprint journey, negative/access matrices, 15 API transcripts \& 10 screenshots (\texttt{EV-F-01}--\texttt{10}) \\
 \textbf{Part B} & pp.~\pageref{part:b}--\pageref{part:b:end} & Engineering Process \& Team Evidence & 15 pts & 3-sprint release table, 2 verbatim PR chains (S1 \#5/PR \#16, S3 \#98/PR \#117), TDD RED/GREEN log, Contribution table, AI-use declaration \\
-\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--I \\
+\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--J \\
 \textbf{Part D} & pp.~\pageref{part:d}--\pageref{part:d:end} & Final QA \& Product DoD & 20 pts & CI \texttt{48754035145} output (19/98 PASS), 2 test excerpts (\texttt{TEST-16.5}, \texttt{TEST-19.1/19.6/19.9}), UAT summary, Defect/Debt register, DoD, Deploy/Setup \\
 \textbf{Part E} & pp.~\pageref{part:e}--\pageref{part:e:end} & Demonstration Video & 10 pts & Video title, Unlisted YouTube URL (\href{https://youtu.be/GrBKqlsTZ3M}{youtu.be/GrBKqlsTZ3M}), assessed release \texttt{v1.0.0-final} (\texttt{2cf8869}), 15-point timestamp index (5:04) \\
 \midrule
@@ -727,6 +727,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \textbf{App.~G} & pp.~\pageref{app:g}--\pageref{app:g:end} & Repository \& Deployment Pack & (Part D) & Full \texttt{README.md}, config/deployment files verbatim (\texttt{.env.example}, \texttt{Dockerfile}, \texttt{docker-compose.yml}, \texttt{deploy/release.sh}, workflows), architecture companion (\texttt{architecture.md}) \\
 \textbf{App.~H} & pp.~\pageref{app:h}--\pageref{app:h:end} & Sprint Plans, Completions \& Lab Evidence & (Part B/D) & Three-sprint plan, Sprint 1 verification record, Sprint 2/3 completion records, Lab 5 GCP setup/deployment, Lab 6 reciprocal UAT records \\
 \textbf{App.~I} & pp.~\pageref{app:i}--\pageref{app:i:end} & Verification Inventory & (Part C/D) & API endpoint inventory (20 endpoints), 98-test inventory by file, full Prisma schema \\
+\textbf{App.~J} & pp.~\pageref{app:j}--\pageref{app:j:end} & Complete Project Document Archive & (Part B/D) & Every remaining repository document verbatim: master plan, Lab 5-7 records, Deliverable 2 archive, review/process notes \\
 \midrule
 \textbf{Total} & \textbf{pp.~1--\pageref{LastPage}} & \textbf{Complete Self-Contained Package} & \textbf{100 pts} & \textbf{Single authoritative Contribution, AI-use \& Limitations sections cross-referenced by page} \\
 \bottomrule
@@ -936,6 +937,54 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
     parts.append(r"\subsection*{I.1 Endpoint, Test \& Schema Inventory (generated from released code)}")
     parts.append(parse_markdown_to_latex(read_doc("docs/final/appendix-i-verification-inventory.md"), section_offset=2))
     parts.append(r"\label{app:i:end}")
+
+    # ---------------- APPENDIX J: COMPLETE PROJECT DOCUMENT ARCHIVE ----------------
+    parts.append(r"\appendixheader{Appendix J: Complete Project Document Archive}{Every remaining repository MD, verbatim}\label{app:j}")
+    parts.append(
+        r"""\begin{quote}\small\textbf{Completeness note:} This appendix reproduces \textit{every remaining Markdown document in the repository} verbatim (historical lab records, Deliverable 2 archive, and process notes), so the submitted PDF is fully self-contained without opening separate files. Where a historical record was superseded by later final documents (Parts A-E and Appendices A-I), the final record governs; these texts are preserved as the engineering trail required by Part B. \texttt{MASTER\_PLAN.md} is byte-identical to \texttt{AGENTS.md} (same MD5) and is therefore printed once at J.1.
+\end{quote}"""
+    )
+    j_docs = [
+        ("J.1 Master Plan and Engineering Guide (AGENTS.md; MASTER\\_PLAN.md is an identical duplicate)", "AGENTS.md"),
+        ("J.2 Reviewer Assignment and Review Protocol Notes (docs/reviewer.md)", "docs/reviewer.md"),
+        ("J.3 GitHub Pull Request Template (.github/pull\\_request\\_template.md)", ".github/pull_request_template.md"),
+        ("J.4 Test Suite Guide (tests/README.md)", "tests/README.md"),
+        ("J.5 Sprint 1 Package README", "docs/sprints/sprint-1/README.md"),
+        ("J.6 Lab 5 Plan", "docs/labs/lab-05/plan.md"),
+        ("J.7 Lab 5 Evidence Index", "docs/labs/lab-05/evidence-index.md"),
+        ("J.8 Lab 5 Evidence README", "docs/labs/lab-05/evidence/README.md"),
+        ("J.9 Lab 5 Rulesets README", "docs/labs/lab-05/rulesets/README.md"),
+        ("J.10 Lab 6 README", "docs/labs/lab-06/README.md"),
+        ("J.11 Lab 6 Acceptance Record", "docs/labs/lab-06/acceptance.md"),
+        ("J.12 Lab 6 Controlled Exercise Report", "docs/labs/lab-06/controlled-exercise-report.md"),
+        ("J.13 Lab 6 Defect Chain", "docs/labs/lab-06/defect-chain.md"),
+        ("J.14 Lab 6 Findings Triage", "docs/labs/lab-06/findings-triage.md"),
+        ("J.15 Lab 6 Handoff Message to Partner Team", "docs/labs/lab-06/handoff-message.md"),
+        ("J.16 Lab 6 Partner-Cases Execution Summary", "docs/labs/lab-06/partner-cases-execution.md"),
+        ("J.17 Lab 6 Review of Partner Product", "docs/labs/lab-06/review-partner.md"),
+        ("J.18 Lab 7 README", "docs/labs/lab-07/README.md"),
+        ("J.19 Lab 7 Change Request (CR-04 Origin)", "docs/labs/lab-07/change-request.md"),
+        ("J.20 Lab 7 Impact Analysis", "docs/labs/lab-07/impact-analysis.md"),
+        ("J.21 Lab 7 Metrics", "docs/labs/lab-07/metrics.md"),
+        ("J.22 Lab 7 Readiness Retrospective", "docs/labs/lab-07/readiness-retro.md"),
+        ("J.23 Lab 7 Test Plan", "docs/labs/lab-07/test-plan.md"),
+        ("J.24 Deliverable 2 Part A Continuity Record (historical, superseded by final SRS)", "docs/deliverable-2/part-a-continuity.md"),
+        ("J.25 Deliverable 2 Program Demonstrations (evidence, historical)", "docs/deliverable-2/evidence/program-demonstrations.md"),
+        ("J.26 Deliverable 2 Issue/PR Chains (historical)", "docs/deliverable-2/issue-pr-chains.md"),
+        ("J.27 Deliverable 2 Part E Release Readiness (historical)", "docs/deliverable-2/part-e-release-readiness.md"),
+        ("J.28 Deliverable 2 Setup Summary (historical)", "docs/deliverable-2/setup-summary.md"),
+        ("J.29 Deliverable 2 Test Output Excerpts (historical)", "docs/deliverable-2/test-output-excerpts.md"),
+        ("J.30 Deliverable 2 Contribution and AI-Use Record (historical)", "docs/deliverable-2/contribution-ai-use.md"),
+        ("J.31 Deliverable 2 Evidence Supplement v2 Changelog (historical)", "docs/deliverable-2/SUPPLEMENT-v2-changelog.md"),
+        ("J.32 Deliverable 2 Evidence README (historical)", "docs/deliverable-2/evidence/README.md"),
+        ("J.33 Final UAT Request Letter to Pangtao Team (sent before execution)", "docs/final/pangtao-uat-request.md"),
+        ("J.34 Final UAT Message Draft to Pangtao Team (passwords out-of-band by design)", "docs/final/pangtao-uat-message.md"),
+    ]
+    for title, rel_path in j_docs:
+        parts.append(rf"\subsection*{{{title}}}")
+        parts.append(parse_markdown_to_latex(read_doc(rel_path), section_offset=2))
+        parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    parts.append(r"\label{app:j:end}")
 
     parts.append(r"\end{document}")
     return "\n\n".join(parts)
