@@ -517,7 +517,7 @@ def render_evidence_gallery() -> str:
             "EV-F-10",
             "docs/final/evidence/EV-F-10-mobile-360px.png",
             r"\#78 Responsive Layout | Role: \code{REQUESTER} | 360$\times$740 px mobile viewport on \code{/requests/my} verified with zero horizontal overflow (\code{scrollWidth <= clientWidth + 2}).",
-            r"height=0.36\textheight,keepaspectratio",
+            r"height=0.78\textheight,width=0.92\textwidth,keepaspectratio",
         ),
     ]
 
@@ -812,6 +812,10 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
 
     # ---------------- APPENDIX D: ALL FEATURE CONTRACTS ----------------
     parts.append(r"\appendixheader{Appendix D: Complete Feature Contracts with AC \& STS (Sprints 1--3)}{F-01..F-11 + CR-04/CR-05}\label{app:d}")
+    parts.append(
+        r"""\begin{quote}\small\textbf{Contract-First Status Note (\texttt{v1.0.0-final}):} Every feature contract below (\texttt{F-01}--\texttt{F-11}, \texttt{CR-04}, \texttt{CR-05}) was frozen \textit{prior} to implementation as required by the engineering workflow. Unchecked ($\square$) pre-implementation DoD boxes preserved inside these frozen contracts reflect their original pre-merge state; \textbf{all 11 features and 4 migrations are 100\% implemented, peer-reviewed, merged, and verified PASS on \texttt{v1.0.0-final} (\texttt{2cf8869})} --- see the final verified Product DoD in \textbf{Part~D \S{}5 (p.~\pageref{part:d})} and Feature Completion Table in \textbf{Part~A \S{}1 (p.~\pageref{part:a})}.
+\end{quote}"""
+    )
     contracts = [
         ("D.1 Contract F-01: Authentication \\& Session Foundation (Sprint 1)", "docs/sprints/sprint-1/feature-00-auth.md"),
         ("D.2 Contract F-02 / F-03: Requester Slice (Sprint 1)", "docs/sprints/sprint-1/feature-01.md"),
