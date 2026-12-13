@@ -1,7 +1,9 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{fontspec}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\setmainfont{Tahoma}[Scale=0.88,AutoFakeSlant=0.18]
+\setmonofont{Consolas}[Scale=0.86]
 \usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.7cm,bottom=1.7cm,headheight=14pt]{geometry}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -140,7 +142,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \textbf{App.~A} & pp.~\pageref{app:a}--\pageref{app:a:end} & Complete Final SRS & (Part C) & Full render of \texttt{docs/srs.md} (final released requirements \& approved CRs) \\
 \textbf{App.~B} & pp.~\pageref{app:b}--\pageref{app:b:end} & Complete Final Feature Inventory & (Part C) & Full render of \texttt{docs/features.md} (\texttt{F-01}--\texttt{F-11} inventory \& dependency graph) \\
 \textbf{App.~C} & pp.~\pageref{app:c}--\pageref{app:c:end} & Complete Final System-Level SDS & (Part C) & Full render of \texttt{docs/system-sds.md} (architecture, schema, access \& Cloud Run design) \\
-\textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-05} \\
+\textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-04} \& \texttt{CR-05} \\
 \textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), UAT pack, \texttt{D-UAT103-01}, \texttt{EV-UAT103-08} re-test \& \texttt{EV-UAT103-14} redeploy transcript \\
 \textbf{App.~F} & pp.~\pageref{app:f}--\pageref{app:f:end} & Checklist, UI \& Migrations & (Part D/\S{}5) & Full render of \texttt{submission-checklist.md} (\#112), \texttt{ui-conventions-checklist.md} (\#78) \& \texttt{migration-note.md} \\
 \midrule
@@ -156,7 +158,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 
 \begin{quote}\small\itshape \textbf{CPE 334 Final Delivery --- Part A (35 pts)} $\cdot$ \textbf{Issue:} \#111\end{quote}
 \begin{quote}\small\itshape \textbf{Project:} Corporate Expense \& Purchase Request Approval System $\cdot$ \textbf{Theme 5}\end{quote}
-\begin{quote}\small\itshape \textbf{Team:} Pluak Daeng --- Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T)\end{quote}
+\begin{quote}\small\itshape \textbf{Team:} Pluak Daeng (ปลวกแดง) --- Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T)\end{quote}
 \begin{quote}\small\itshape \textbf{Assessed Final Release:} {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} $\cdot$ Commit {\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70}\end{quote}
 \begin{quote}\small\itshape \textbf{Deployed URL \& Revision:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}\end{quote}
 \begin{quote}\small\itshape \textbf{Integrated Verification:} CI {\ttfamily 48754035145} (\textbf{19 test files /\allowbreak{} 98 tests PASS}, 0 failed, 0 skipped) $\cdot$ Playwright E2E (\textbf{3/\allowbreak{}3 PASS}) $\cdot$ Independent UAT by Pangtao Team (\textbf{14/\allowbreak{}14 PASS}, Accepted with documented minor limitations)\end{quote}
@@ -549,7 +551,7 @@ Captured via Playwright (\code{e2e/final-journeys.spec.ts}, 3/3 PASS in 25.9s) a
 
 \begin{quote}\small\itshape \textbf{CPE 334 Final Delivery --- Part B (15 pts)} $\cdot$ \textbf{Issue:} \#109\end{quote}
 \begin{quote}\small\itshape \textbf{Project:} Corporate Expense \& Purchase Request Approval System $\cdot$ \textbf{Theme 5}\end{quote}
-\begin{quote}\small\itshape \textbf{Team:} Pluak Daeng --- Siriwan Yindeephot ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, {\ttfamily @thhanabun}, T)\end{quote}
+\begin{quote}\small\itshape \textbf{Team:} Pluak Daeng (ปลวกแดง) --- Siriwan Yindeephot ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, {\ttfamily @thhanabun}, T)\end{quote}
 \begin{quote}\small\itshape \textbf{Repository:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}github.\allowbreak{}com/\allowbreak{}ssiriwan/\allowbreak{}cpe334-\allowbreak{}approval-\allowbreak{}system}\end{quote}
 \begin{quote}\small\itshape \textbf{Final Assessed Tag /\allowbreak{} Commit:} {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} $\cdot$ {\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70}\end{quote}
 
@@ -1030,7 +1032,7 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
 
 \begin{quote}\small\itshape \textbf{CPE 334 Final Delivery --- Part D (20 pts)} $\cdot$ \textbf{Issues:} \#105, \#103, \#106\end{quote}
 \begin{quote}\small\itshape \textbf{Project:} Corporate Expense \& Purchase Request Approval System $\cdot$ \textbf{Theme 5}\end{quote}
-\begin{quote}\small\itshape \textbf{Team:} Pluak Daeng --- Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T)\end{quote}
+\begin{quote}\small\itshape \textbf{Team:} Pluak Daeng (ปลวกแดง) --- Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T)\end{quote}
 \begin{quote}\small\itshape \textbf{Assessed Final Release:} {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} $\cdot$ Commit {\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70}\end{quote}
 \begin{quote}\small\itshape \textbf{Live Cloud Run Service:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ Revision {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}\end{quote}
 
@@ -1437,20 +1439,20 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \begin{quote}\small\itshape \textbf{Project:} Corporate Expense \& Purchase Request Approval System\end{quote}
 \begin{quote}\small\itshape \textbf{Theme:} Theme 5 --- Workflow and Approval System\end{quote}
 \begin{quote}\small\itshape \textbf{Authors:} Oum (67070501075) \& T (67070501021)\end{quote}
-\begin{quote}\small\itshape \textbf{Status:} Sprint 1 released; Sprint 2 complete; \textbf{Sprint 3 final candidate (10 Dec 2026)}\end{quote}
+\begin{quote}\small\itshape \textbf{Status:} Sprint 1 released ({\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1}); Sprint 2 released ({\ttfamily v0.\allowbreak{}2.\allowbreak{}0-\allowbreak{}sprint2}); \textbf{Sprint 3 Final Released {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} ({\ttfamily 2cf8869}, 11--13 Dec 2026)}\end{quote}
 
 \vspace{2pt}\hrule height 0.5pt\vspace{4pt}
 
 \subsubsection*{1. Stakeholder Problem \& Chosen Context}
 
-                                                                                   (Expense \& Purchase Request)                                          :
+องค์กรประสบปัญหาความล่าช้าและความผิดพลาดในการขออนุมัติค่าใช้จ่ายและสั่งซื้ออุปกรณ์ (Expense \& Purchase Request) เนื่องจากเดิมใช้กระดาษและแชตข้อความ ทำให้:
 \begin{enumerate}[noitemsep,topsep=2pt,leftmargin=*]
-\item                          (No Request Visibility)
-\item                                                             (No Audit Trail)
-\item \textbf{                                 (Conflict of Interest):}                                                               (Self-Approval)
+\item ติดตามสถานะของคำขอไม่ได้ (No Request Visibility)
+\item ตรวจสอบย้อนหลังไม่ได้ว่าใครเป็นผู้อนุมัติ และอนุมัติเมื่อใด (No Audit Trail)
+\item \textbf{ไม่มีการป้องกันผลประโยชน์ทับซ้อน (Conflict of Interest):} ผู้บริหารหรือพนักงานที่ยื่นคำขอสามารถกดอนุมัติคำขอของตนเองได้ (Self-Approval)
 \end{enumerate}
 
-                 \textbf{Workflow and Approval System}                                                         Requester, Reviewer     Admin (       )
+ผลิตภัณฑ์นี้เป็น \textbf{Workflow and Approval System} สำหรับคำขอเบิกงบและจัดซื้อภายในองค์กร โดยมีบทบาทหลักคือ Requester, Reviewer และ Admin (ในอนาคต)
 
 \vspace{2pt}\hrule height 0.5pt\vspace{4pt}
 
@@ -1465,10 +1467,10 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \endhead
 \bottomrule
 \endfoot
-\textbf{Requester} &                   ,                /\allowbreak{}       ,                          ,                           ;                    Reviewer & Yes \\
-\textbf{Reviewer} &                       ({\ttfamily PENDING})             assign      ,    {\ttfamily APPROVE}      {\ttfamily REJECT}                ;                                \textbf{                              } & Yes \\
-\textbf{Admin} &             ,           ,           Reviewer Assignment (     enum             Sprint 3;       endpoint    Sprint 1) & No (Sprint 3) \\
-\textbf{System} &         {\ttfamily requestNo},         reviewer            ,           Business Rules,               history     append-only,        validation/\allowbreak{}errors & Yes \\
+\textbf{Requester} & ล็อกอินเข้าสู่ระบบ, สร้างคำขอเบิกงบ/\allowbreak{}จัดซื้อ, ตรวจสอบรายการคำขอของตนเอง, ดูสถานะและประวัติการตัดสิน; ห้ามใช้ฟังก์ชันของ Reviewer & Yes \\
+\textbf{Reviewer} & ดูรายการคำขอรอพิจารณา ({\ttfamily PENDING}) เฉพาะที่ถูก assign ให้ตน, กด {\ttfamily APPROVE} หรือ {\ttfamily REJECT} พร้อมระบุเหตุผล; สามารถสร้างคำขอของตนเองได้ แต่ \textbf{ห้ามอนุมัติคำขอของตนเองเด็ดขาด} & Yes \\
+\textbf{Admin} & จัดการผู้ใช้, กำหนดบทบาท, และจัดการ Reviewer Assignment (มีใน enum เพื่อรองรับ Sprint 3; ไม่มี endpoint ใน Sprint 1) & No (Sprint 3) \\
+\textbf{System} & ออกรหัส {\ttfamily requestNo}, มอบหมาย reviewer ตามหมวดหมู่, บังคับใช้ Business Rules, บันทึกประวัติ history แบบ append-only, จัดการ validation/\allowbreak{}errors & Yes \\
 \end{longtable}
 \endgroup
 
@@ -1478,25 +1480,25 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 
 \paragraph*{3.1 In Scope (Whole Product Baseline)}
 \begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]
-\item                       (Request creation \& tracking)
-\item                                   (Review queue \& decision workflow)
-\item                      (Reviewer assignment)
-\item                               Append-only (Approval history \& audit trail)
-\item                                    (Return for revision \& resubmission - Sprint 2)
-\item                         (Multi-stage approval - Sprint 2)
-\item                   (Attachments - Sprint 2)
-\item                                (Search, filter \& reporting - Sprint 3)
-\item                                    Admin (Admin user \& assignment management - Sprint 3)
-\item                                    deploy (Hardening, regression \& Docker/\allowbreak{}GCP deployment)
+\item การสร้างและติดตามคำขอ (Request creation \& tracking)
+\item คิวงานและการตัดสินใจของผู้อนุมัติ (Review queue \& decision workflow)
+\item การมอบหมายผู้อนุมัติ (Reviewer assignment)
+\item การบันทึกประวัติการอนุมัติแบบ Append-only (Approval history \& audit trail)
+\item การส่งกลับเพื่อแก้ไขและการยื่นใหม่ (Return for revision \& resubmission - Sprint 2)
+\item การอนุมัติหลายระดับขั้น (Multi-stage approval - Sprint 2)
+\item การแนบไฟล์หลักฐาน (Attachments - Sprint 2)
+\item การค้นหา คัดกรอง และรายงานสรุป (Search, filter \& reporting - Sprint 3)
+\item การจัดการผู้ใช้และการมอบหมายงานโดย Admin (Admin user \& assignment management - Sprint 3)
+\item การทดสอบและการเตรียมพร้อมสำหรับการ deploy (Hardening, regression \& Docker/\allowbreak{}GCP deployment)
 \end{itemize}
 
 \paragraph*{3.2 Sprint 1 Slice (Delivered in this Release)}
 \begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]
 \item \textbf{F-01:} Authentication \& Session (Login/\allowbreak{}Logout/\allowbreak{}Current User with HTTP-only cookie)
 \item \textbf{F-02:} Request Creation (Validation, requestNo generation, reviewer assignment)
-\item \textbf{F-03:} My Requests \& Data Isolation (                     )
+\item \textbf{F-03:} My Requests \& Data Isolation (ดูรายการเฉพาะของตนเอง)
 \item \textbf{F-04:} Review Queue \& Decision (Approve/\allowbreak{}Reject with comment, Self-Approval Guard, State Guard)
-\item \textbf{F-05:} Approval History write (       transaction           )
+\item \textbf{F-05:} Approval History write (บันทึก transaction พร้อมสถานะ)
 \end{itemize}
 
 \paragraph*{3.3 Sprint 2 Increment (Delivered in the Deliverable 2 candidate)}
@@ -1514,27 +1516,27 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \item \textbf{F-10 (admin):} implemented and tested in Sprint 3 (\#99/\allowbreak{}\#100, PR \#120 merged {\ttfamily 8d06bbd}). \textbf{F-11 (hardening):} NFR measured (\#101).
 \end{itemize}
 
-\paragraph*{3.5 Explicit Exclusions (                --- status at Deliverable 2)}
+\paragraph*{3.5 Explicit Exclusions (สิ่งที่ยังไม่ทำ --- status at Deliverable 2)}
 \begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]
-\item                      Payment Gateway     ;                         (SMS/\allowbreak{}Email/\allowbreak{}Slack);                     ;         THB      
-\item       self-registration /\allowbreak{} password recovery;     seed demo accounts         
-\item Sprint 1 exclusions                    history: attachments /\allowbreak{} return-for-revision /\allowbreak{} multi-stage (       \textbf{         Sprint 2})
+\item ไม่มีระบบตัดเงินหรือ Payment Gateway จริง; ไม่มีการแจ้งเตือนภายนอก (SMS/\allowbreak{}Email/\allowbreak{}Slack); ไม่เชื่อมบัญชีธนาคาร; ใช้สกุล THB เดียว
+\item ไม่มี self-registration /\allowbreak{} password recovery; ใช้ seed demo accounts เท่านั้น
+\item Sprint 1 exclusions ที่เลื่อนมาแล้วจาก history: attachments /\allowbreak{} return-for-revision /\allowbreak{} multi-stage (ตอนนี้ \textbf{ทำแล้วใน Sprint 2})
 \item Audit export, rate limiting, CSRF token, real production secrets (F-11 /\allowbreak{} Sprint 3)
-\item {\ttfamily RETURN}     {\ttfamily PENDING\_\allowbreak{}STAGE2}            2 stages              (burned into F-07 contract, disclosed)
+\item {\ttfamily RETURN} จาก {\ttfamily PENDING\_\allowbreak{}STAGE2} และมากกว่า 2 stages ยังไม่รองรับ (burned into F-07 contract, disclosed)
 \end{itemize}
 
-\begin{quote}\small\itshape             \S{}3.5             Deliverable 2 ---        Sprint 1                                                                      Sprint 1\end{quote}
+\begin{quote}\small\itshape มุ่งหมายของ \S{}3.5 คือเอกสาร ณ Deliverable 2 --- รายการ Sprint 1 เดิมในหัวข้อเดิมยังคงเป็นหลักฐานประวัติศาสตร์ของสิ่งที่เคยกันออกไปใน Sprint 1\end{quote}
 \begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]
-\item                      Payment Gateway     
-\item                                    (No external SMS, Email, or Slack/\allowbreak{}Teams)
-\item                                  (Bank integration)
-\item                       (                   THB)
-\item                                  (Self-registration)                       (Password recovery) ---     Seed demo accounts
-\item                 (Attachments)    Sprint 1 (         Sprint 2)
-\item                           (Return for revision)    Sprint 1 (         Sprint 2)
-\item                         (Multi-stage approval)    Sprint 1 (         Sprint 2)
-\item                                       (Executive dashboard)    Sprint 1 (         Sprint 3)
-\item                                    Secret        Production (    synthetic data)
+\item ไม่มีระบบตัดเงินหรือ Payment Gateway จริง
+\item ไม่มีการส่งแจ้งเตือนผ่านภายนอกจริง (No external SMS, Email, or Slack/\allowbreak{}Teams)
+\item ไม่มีการเชื่อมต่อบัญชีธนาคารจริง (Bank integration)
+\item ไม่รองรับหลายสกุลเงิน (รองรับเฉพาะเงินบาท THB)
+\item ไม่มีการลงทะเบียนผู้ใช้ด้วยตนเอง (Self-registration) หรือการกู้คืนรหัสผ่าน (Password recovery) --- ใช้ Seed demo accounts
+\item ไม่มีการแนบไฟล์ (Attachments) ใน Sprint 1 (เลื่อนไป Sprint 2)
+\item ไม่มีการส่งกลับเพื่อแก้ไข (Return for revision) ใน Sprint 1 (เลื่อนไป Sprint 2)
+\item ไม่มีการอนุมัติหลายขั้น (Multi-stage approval) ใน Sprint 1 (เลื่อนไป Sprint 2)
+\item ไม่มีแดชบอร์ดสรุปสถิติสำหรับผู้บริหาร (Executive dashboard) ใน Sprint 1 (เลื่อนไป Sprint 3)
+\item ไม่มีการใช้ข้อมูลส่วนบุคคลจริงหรือ Secret จริงบน Production (ใช้ synthetic data)
 \end{itemize}
 
 \vspace{2pt}\hrule height 0.5pt\vspace{4pt}
@@ -1550,16 +1552,16 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \endhead
 \bottomrule
 \endfoot
-\textbf{FR-01} &              login, logout             current user      cookie session    ;        authenticate                         protected endpoint & S1 & AC-AUTH-01..05 /\allowbreak{} TEST-AUTH-01..05 \\
-\textbf{FR-02} &                                                    title, amount, category, description;                       ,       requestNo,           PENDING     assign reviewer & S1 & AC-01, AC-02 /\allowbreak{} TEST-01, TEST-02 \\
-\textbf{FR-03} & Requester                                                                         & S1 & AC-03, AC-04 /\allowbreak{} TEST-03, TEST-04 \\
-\textbf{FR-04} & Assigned Reviewer                          (PENDING)          APPROVE      REJECT             comment    ;                                  & S1 & AC-05..AC-12 /\allowbreak{} TEST-05..TEST-13 \\
-\textbf{FR-05} &                                 Append-only (           ,         , comment,        )       audit view & S1 (write) /\allowbreak{} S2 (view) & AC-06, AC-11 /\allowbreak{} TEST-06, TEST-13; audit view AC-13.1..13.4 /\allowbreak{} TEST-14.1..14.4 \\
-\textbf{FR-06} &             reviewer               ;       reviewer                                     ; Admin             assignment            & S1 (assign) /\allowbreak{} S2 (CR-04, stage 2) /\allowbreak{} S3 (admin) & AC-05, AC-09 /\allowbreak{} TEST-05, TEST-11; CR-04 TEST-01a..01f; stage 2 TEST-16.1..16.6 \\
-\textbf{FR-07} & Reviewer                           (RETURNED); Requester                resubmit     & S2 & AC-14.1..14.6 /\allowbreak{} TEST-15.1..15.6 (RED {\ttfamily b54d01f} $\to$ GREEN {\ttfamily 1302efb}) \\
-\textbf{FR-08} &                               (Multi-stage Approval)                            stage & S2 & AC-15.1..15.6 /\allowbreak{} TEST-16.1..16.6 (RED {\ttfamily 9f76c59} $\to$ GREEN {\ttfamily 142bbe6}) \\
-\textbf{FR-09} &                                                                      & S2 & AC-16.1..16.6 /\allowbreak{} TEST-17.1..17.6 (RED {\ttfamily 7e9d98b} $\to$ GREEN {\ttfamily 8ae1271}) \\
-\textbf{FR-10} &                                                                  & S3 & \textbf{Complete:} filters AC-17.1..17.5 /\allowbreak{} TEST-18.1..18.5 + reporting AC-17.6..17.8 /\allowbreak{} TEST-18.6..18.8, PASS on candidate \\
+\textbf{FR-01} & ผู้ใช้สามารถ login, logout และดูข้อมูล current user ผ่าน cookie session ได้; หากไม่ authenticate จะถูกปฏิเสธเมื่อเข้าถึง protected endpoint & S1 & AC-AUTH-01..05 /\allowbreak{} TEST-AUTH-01..05 \\
+\textbf{FR-02} & ผู้ใช้ที่ยืนยันตัวตนแล้วสามารถสร้างคำขอใหม่โดยระบุ title, amount, category, description; ระบบตรวจสอบความถูกต้อง, สร้าง requestNo, ตั้งสถานะ PENDING และ assign reviewer & S1 & AC-01, AC-02 /\allowbreak{} TEST-01, TEST-02 \\
+\textbf{FR-03} & Requester สามารถดูรายการคำขอของตนเองและดูรายละเอียดสถานะพร้อมประวัติการพิจารณาได้ & S1 & AC-03, AC-04 /\allowbreak{} TEST-03, TEST-04 \\
+\textbf{FR-04} & Assigned Reviewer สามารถดูคิวคำขอรอพิจารณา (PENDING) และทำการ APPROVE หรือ REJECT พร้อมบันทึก comment ได้; ระบบเปลี่ยนสถานะและบันทึกประวัติ & S1 & AC-05..AC-12 /\allowbreak{} TEST-05..TEST-13 \\
+\textbf{FR-05} & ระบบบันทึกประวัติการตัดสินใจแบบ Append-only (ผู้ทำรายการ, การกระทำ, comment, วันเวลา) และมี audit view & S1 (write) /\allowbreak{} S2 (view) & AC-06, AC-11 /\allowbreak{} TEST-06, TEST-13; audit view AC-13.1..13.4 /\allowbreak{} TEST-14.1..14.4 \\
+\textbf{FR-06} & ระบบมอบหมาย reviewer ให้คำขอแต่ละใบ; เฉพาะ reviewer ที่ได้รับมอบหมายเท่านั้นที่ตัดสินได้; Admin สามารถแก้ไข assignment ได้ในอนาคต & S1 (assign) /\allowbreak{} S2 (CR-04, stage 2) /\allowbreak{} S3 (admin) & AC-05, AC-09 /\allowbreak{} TEST-05, TEST-11; CR-04 TEST-01a..01f; stage 2 TEST-16.1..16.6 \\
+\textbf{FR-07} & Reviewer สามารถส่งคำขอกลับให้แก้ไข (RETURNED); Requester สามารถแก้ไขและ resubmit ได้ & S2 & AC-14.1..14.6 /\allowbreak{} TEST-15.1..15.6 (RED {\ttfamily b54d01f} $\to$ GREEN {\ttfamily 1302efb}) \\
+\textbf{FR-08} & รองรับการอนุมัติหลายระดับขั้น (Multi-stage Approval) พร้อมบันทึกประวัติแยกแต่ละ stage & S2 & AC-15.1..15.6 /\allowbreak{} TEST-16.1..16.6 (RED {\ttfamily 9f76c59} $\to$ GREEN {\ttfamily 142bbe6}) \\
+\textbf{FR-09} & รองรับการแนบไฟล์เอกสารประกอบคำขอ พร้อมระบบควบคุมสิทธิ์การเข้าถึงไฟล์ & S2 & AC-16.1..16.6 /\allowbreak{} TEST-17.1..17.6 (RED {\ttfamily 7e9d98b} $\to$ GREEN {\ttfamily 8ae1271}) \\
+\textbf{FR-10} & ค้นหา คัดกรองคำขอ และออกรายงานสรุปยอดงบประมาณตามสถานะและหมวดหมู่ & S3 & \textbf{Complete:} filters AC-17.1..17.5 /\allowbreak{} TEST-18.1..18.5 + reporting AC-17.6..17.8 /\allowbreak{} TEST-18.6..18.8, PASS on candidate \\
 \textbf{FR-11} & Admin can manage users, roles, and reviewer assignment & S3 & \textbf{Complete:} AC-18.1..18.6 /\allowbreak{} TEST-19.1..19.9 PASS ({\ttfamily server/\allowbreak{}tests/\allowbreak{}admin.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily AdminPage.\allowbreak{}test.\allowbreak{}tsx}, PR \#120 merged {\ttfamily 8d06bbd}). Honest AC-18.6 note: ADMIN is blocked by {\ttfamily requireRole(\allowbreak{}REVIEWER)} with {\ttfamily 403 FORBIDDEN} before any decision; {\ttfamily SELF\_\allowbreak{}APPROVAL\_\allowbreak{}NOT\_\allowbreak{}ALLOWED} is not claimed for admin because the role guard fires first and BR-01 is never bypassed. \\
 \end{longtable}
 \endgroup
@@ -1577,13 +1579,13 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \endhead
 \bottomrule
 \endfoot
-\textbf{BR-01} & \textbf{No Self-Approval:}                                                                                         REVIEWER      ADMIN & 403 {\ttfamily SELF\_\allowbreak{}APPROVAL\_\allowbreak{}NOT\_\allowbreak{}ALLOWED} (            assignment check) & S1 \\
-\textbf{BR-02} & \textbf{Valid State Lifecycle:}          {\ttfamily PENDING};            {\ttfamily -\allowbreak{}> APPROVED} /\allowbreak{} {\ttfamily -\allowbreak{}> REJECTED} (terminal); \textbf{CR-05}       {\ttfamily PENDING -\allowbreak{}> RETURNED -\allowbreak{}> PENDING} (resubmit)     {\ttfamily PENDING -\allowbreak{}> PENDING\_\allowbreak{}STAGE2 -\allowbreak{}> APPROVED} (F-07);                & 400 {\ttfamily INVALID\_\allowbreak{}STATE\_\allowbreak{}TRANSITION} & S1 + CR-05 (S2) \\
-\textbf{BR-03} & \textbf{Data Isolation:} Requester                                     ; Reviewer                                (                ) & 403 {\ttfamily ACCESS\_\allowbreak{}DENIED} & S1 \\
-\textbf{BR-04} & \textbf{Payload Validation:} {\ttfamily title}               3--150          (     trim); {\ttfamily amount}                  > 0            9,999,999,999.99 (Decimal(12,2)); {\ttfamily category}            whitelist; {\ttfamily description}               1--1,000          & 400 {\ttfamily VALIDATION\_\allowbreak{}ERROR} & S1 \\
-\textbf{BR-05} & \textbf{Reviewer Assignment:}                 assigned reviewer;       reviewer                                     ; \textbf{CR-04 (Lab 7):}      > 5,000 THB             08:00--17:59 ICT $\to$ {\ttfamily manager.\allowbreak{}hybrid},       fallback       candidate      requester; \textbf{F-07:} stage 2     reviewer               requester     stage 1; resubmit       assignment         amount/\allowbreak{}category          & 403 {\ttfamily ACCESS\_\allowbreak{}DENIED}; 400 {\ttfamily STAGE\_\allowbreak{}REVIEWER\_\allowbreak{}UNAVAILABLE}            reviewer            & S1 + CR-04 + S2 \\
-\textbf{BR-06} & \textbf{Append-Only History:}             (submit/\allowbreak{}approve/\allowbreak{}reject/\allowbreak{}return/\allowbreak{}resubmit)           record        {\ttfamily ApprovalHistory}                         ;                        history          transaction         ; F-07        {\ttfamily stage}     history row &        API      /\allowbreak{}  ; Rollback                   & S1 + S2 \\
-\textbf{BR-07} & \textbf{Decision Validation:}                   {\ttfamily APPROVE}      {\ttfamily REJECT}         ;      {\ttfamily REJECT}                comment         3--500         ;      {\ttfamily APPROVE}      comment            500          & 400 {\ttfamily VALIDATION\_\allowbreak{}ERROR} & S1 \\
+\textbf{BR-01} & \textbf{No Self-Approval:} ผู้ยื่นคำขอห้ามอนุมัติหรือปฏิเสธคำขอที่ตนเองสร้างขึ้นเด็ดขาด แม้ผู้ใช้นั้นจะมีบทบาทเป็น REVIEWER หรือ ADMIN & 403 {\ttfamily SELF\_\allowbreak{}APPROVAL\_\allowbreak{}NOT\_\allowbreak{}ALLOWED} (ตรวจสอบก่อน assignment check) & S1 \\
+\textbf{BR-02} & \textbf{Valid State Lifecycle:} เริ่มที่ {\ttfamily PENDING}; เปลี่ยนได้ {\ttfamily -\allowbreak{}> APPROVED} /\allowbreak{} {\ttfamily -\allowbreak{}> REJECTED} (terminal); \textbf{CR-05} เพิ่ม {\ttfamily PENDING -\allowbreak{}> RETURNED -\allowbreak{}> PENDING} (resubmit) และ {\ttfamily PENDING -\allowbreak{}> PENDING\_\allowbreak{}STAGE2 -\allowbreak{}> APPROVED} (F-07); ห้ามเปลี่ยนซ้ำ & 400 {\ttfamily INVALID\_\allowbreak{}STATE\_\allowbreak{}TRANSITION} & S1 + CR-05 (S2) \\
+\textbf{BR-03} & \textbf{Data Isolation:} Requester สามารถดูได้เฉพาะคำขอของตนเองเท่านั้น; Reviewer ดูได้เฉพาะคำขอที่ได้รับมอบหมาย (หรือคำขอของตนเอง) & 403 {\ttfamily ACCESS\_\allowbreak{}DENIED} & S1 \\
+\textbf{BR-04} & \textbf{Payload Validation:} {\ttfamily title} ต้องมีความยาว 3--150 ตัวอักษร (หลัง trim); {\ttfamily amount} ต้องเป็นจำนวนบวก > 0 และไม่เกิน 9,999,999,999.99 (Decimal(12,2)); {\ttfamily category} ต้องอยู่ใน whitelist; {\ttfamily description} ต้องมีความยาว 1--1,000 ตัวอักษร & 400 {\ttfamily VALIDATION\_\allowbreak{}ERROR} & S1 \\
+\textbf{BR-05} & \textbf{Reviewer Assignment:} คำขอทุกใบต้องมี assigned reviewer; เฉพาะ reviewer ที่ได้รับมอบหมายเท่านั้นที่ตัดสินได้; \textbf{CR-04 (Lab 7):} คำขอ > 5,000 THB หรือนอกเวลา 08:00--17:59 ICT $\to$ {\ttfamily manager.\allowbreak{}hybrid}, พร้อม fallback เมื่อ candidate เป็น requester; \textbf{F-07:} stage 2 ใช้ reviewer ที่แตกต่างจาก requester และ stage 1; resubmit คำนวณ assignment ใหม่จาก amount/\allowbreak{}category ปัจจุบัน & 403 {\ttfamily ACCESS\_\allowbreak{}DENIED}; 400 {\ttfamily STAGE\_\allowbreak{}REVIEWER\_\allowbreak{}UNAVAILABLE} เมื่อไม่มี reviewer ที่แตกต่าง & S1 + CR-04 + S2 \\
+\textbf{BR-06} & \textbf{Append-Only History:} ทุกการกระทำ (submit/\allowbreak{}approve/\allowbreak{}reject/\allowbreak{}return/\allowbreak{}resubmit) ต้องเพิ่ม record ใหม่ลง {\ttfamily ApprovalHistory} เท่านั้น ห้ามแก้ไขหรือลบ; การอัปเดตสถานะและเพิ่ม history ต้องทำใน transaction เดียวกัน; F-07 บันทึก {\ttfamily stage} ต่อ history row & ห้ามมี API แก้ไข/\allowbreak{}ลบ; Rollback ทั้งหมดหากผิดพลาด & S1 + S2 \\
+\textbf{BR-07} & \textbf{Decision Validation:} การตัดสินต้องเป็น {\ttfamily APPROVE} หรือ {\ttfamily REJECT} เท่านั้น; กรณี {\ttfamily REJECT} บังคับต้องระบุ comment ความยาว 3--500 ตัวอักษร; กรณี {\ttfamily APPROVE} ระบุ comment ได้ไม่เกิน 500 ตัวอักษร & 400 {\ttfamily VALIDATION\_\allowbreak{}ERROR} & S1 \\
 \end{longtable}
 \endgroup
 
@@ -1600,12 +1602,12 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \endhead
 \bottomrule
 \endfoot
-\textbf{NFR-01} & Security &          hash      bcrypt cost 12; JWT          HS256      8   .;           HTTP-only Lax Cookie;       plaintext password      secret        Git/\allowbreak{}Response & Code Inspection + TEST-AUTH-01..05 + Secret scan & S1 (Recheck Lab 5) \\
-\textbf{NFR-02} & Performance &             p95 < 300 ms        API           Sprint 1        local load 50 concurrent requests (warm DB);                          N+1 queries & Supertest execution timer /\allowbreak{} autocannon script & S1 Baseline; S3 Recheck \\
-\textbf{NFR-03} & Persistence \& Durability &                                           restart            ;     database migration     idempotent seed                         & Restart verification test + {\ttfamily prisma migrate reset} + seed script & S1; Lab 5 Deployment \\
-\textbf{NFR-04} & Validation \& Error Safety & 100\%     invalid payload        status 4xx           error code        ;            stack trace      500                               & Negative \& boundary unit/\allowbreak{}integration tests & S1 \\
-\textbf{NFR-05} & Testability \& Traceability & 100\%     AC    Sprint 1 \textbf{    Sprint 2}        automated test           1    ; Critical journeys    Playwright E2E & Traceability matrix + AC/\allowbreak{}TEST registry; 75 tests passing on candidate ({\ttfamily 14 files}) & S1 /\allowbreak{} S2 \\
-\textbf{NFR-06} & Deployability \& Config &         Docker         env        ,       hardcoded secret,    {\ttfamily /\allowbreak{}api/\allowbreak{}health}; F-08       {\ttfamily UPLOAD\_\allowbreak{}DIR}, {\ttfamily MAX\_\allowbreak{}ATTACHMENT\_\allowbreak{}MB} (                       ) & Docker build/\allowbreak{}run + env inspection; CI quality gate on {\ttfamily sprint-\allowbreak{}2-\allowbreak{}staging} & Design S1; Verify Lab 5; CI S2 \\
+\textbf{NFR-01} & Security & รหัสผ่าน hash ด้วย bcrypt cost 12; JWT เซ็นด้วย HS256 อายุ 8 ชม.; จัดเก็บใน HTTP-only Lax Cookie; ไม่มี plaintext password หรือ secret หลุดใน Git/\allowbreak{}Response & Code Inspection + TEST-AUTH-01..05 + Secret scan & S1 (Recheck Lab 5) \\
+\textbf{NFR-02} & Performance & เวลาตอบสนอง p95 < 300 ms สำหรับ API ทั้งหมดใน Sprint 1 ภายใต้ local load 50 concurrent requests (warm DB); การดึงรายการไม่เกิดปัญหา N+1 queries & Supertest execution timer /\allowbreak{} autocannon script & S1 Baseline; S3 Recheck \\
+\textbf{NFR-03} & Persistence \& Durability & ข้อมูลคำขอและประวัติทั้งหมดต้องคงอยู่หลัง restart เซิร์ฟเวอร์; รัน database migration และ idempotent seed ได้ซ้ำจากฐานข้อมูลเปล่า & Restart verification test + {\ttfamily prisma migrate reset} + seed script & S1; Lab 5 Deployment \\
+\textbf{NFR-04} & Validation \& Error Safety & 100\% ของ invalid payload ส่งคืน status 4xx พร้อมรหัส error code มาตรฐาน; ห้ามส่งคืน stack trace หรือ 500 สำหรับข้อผิดพลาดที่คาดหมายได้ & Negative \& boundary unit/\allowbreak{}integration tests & S1 \\
+\textbf{NFR-05} & Testability \& Traceability & 100\% ของ AC ใน Sprint 1 \textbf{และ Sprint 2} ต้องมี automated test อย่างน้อย 1 ตัว; Critical journeys มี Playwright E2E & Traceability matrix + AC/\allowbreak{}TEST registry; 75 tests passing on candidate ({\ttfamily 14 files}) & S1 /\allowbreak{} S2 \\
+\textbf{NFR-06} & Deployability \& Config & รันผ่าน Docker โดยอ่าน env ทั้งหมด, ไม่มี hardcoded secret, มี {\ttfamily /\allowbreak{}api/\allowbreak{}health}; F-08 เพิ่ม {\ttfamily UPLOAD\_\allowbreak{}DIR}, {\ttfamily MAX\_\allowbreak{}ATTACHMENT\_\allowbreak{}MB} (เฉพาะชื่อตัวแปรในเอกสาร) & Docker build/\allowbreak{}run + env inspection; CI quality gate on {\ttfamily sprint-\allowbreak{}2-\allowbreak{}staging} & Design S1; Verify Lab 5; CI S2 \\
 \end{longtable}
 \endgroup
 
@@ -1622,29 +1624,29 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \endhead
 \bottomrule
 \endfoot
-\textbf{D-01} & Decision & Theme Selection &       Theme 5: Workflow and Approval System (Oum            5, T            1) \\
-\textbf{D-02} & Decision & Reviewer Can Create Requests &           Role {\ttfamily REVIEWER}                                                 BR-01 (No Self-Approval)                \\
-\textbf{D-03} & Decision & Category-Based Reviewer Assignment & Sprint 1                             : {\ttfamily EQUIPMENT/\allowbreak{}TRAVEL} $\to$ T Reviewer, {\ttfamily SOFTWARE/\allowbreak{}SUPPLIES} $\to$ Manager Hybrid                    deterministic \\
-\textbf{D-04} & Decision & ADMIN Role Deferred & Role {\ttfamily ADMIN}      schema enum             endpoint      seed    Sprint 1                   \\
-\textbf{D-05} & Assumption & Currency \& Precision &                (THB)          ;                  {\ttfamily Decimal(\allowbreak{}12,\allowbreak{}2)}              floating-point precision error \\
-\textbf{D-06} & Decision & Category Whitelist &               4       : {\ttfamily EQUIPMENT}, {\ttfamily TRAVEL}, {\ttfamily SOFTWARE}, {\ttfamily SUPPLIES}                      validate     route     \\
-\textbf{D-07} & Decision & No File Upload in Sprint 1 &                         Sprint 2            baseline \\
-\textbf{D-08} & Assumption & Synthetic Demo Data Only &              payment, SMS, email                                        \\
-\textbf{D-09} & Decision & Stateless JWT in Cookie & Logout                     cookie      client;          server-side token blacklist    Sprint 1 (           Known Limitation) \\
-\textbf{D-10} & Decision & Request Number Format &                   {\ttfamily REQ-\allowbreak{}YYYYMMDD-\allowbreak{}NNNN}       Unique constraint     retry loop                    \\
-\textbf{D-11} & Decision & Comment Requirement on Rejection &              comment       Reject                   audit trail;        Approve     comment      optional \\
-\textbf{D-12} & Decision & Assigned Queue Only & Reviewer                                                                                                 \\
-\textbf{D-13} & Assumption & Demo Credentials &                               {\ttfamily Password123!}        local development          \\
-\textbf{D-14} & Decision & Atomic Status \& History Update &                                                   {\ttfamily prisma.\allowbreak{}\$transaction}                      partial failure \\
-\textbf{D-15} & Decision (CR-04 /\allowbreak{} Lab 7) & Dynamic reviewer assignment &      > 5,000 THB                  $\to$ {\ttfamily manager.\allowbreak{}hybrid};     candidate     requester     fallback    reviewer     ;        resubmit      \\
-\textbf{D-16} & Decision (CR-05) & Lifecycle extension &       {\ttfamily RETURNED}, {\ttfamily PENDING\_\allowbreak{}STAGE2}     history actions {\ttfamily RETURNED}, {\ttfamily RESUBMITTED}      migration     additive ({\ttfamily 20261127183708\_\allowbreak{}sprint2\_\allowbreak{}lifecycle\_\allowbreak{}and\_\allowbreak{}attachments}) \\
-\textbf{D-17} & Decision (F-07 v1.1) & Third seeded reviewer &       {\ttfamily finance.\allowbreak{}reviewer@cpe334.\allowbreak{}local}            stage-2 reviewer               requester     stage 1                    CR-04 mapping (        regression     TEST-01f) \\
-\textbf{D-18} & Decision (F-08) & Attachment storage policy &            {\ttfamily uploads/\allowbreak{}} (gitignored)      API     authorize         ; whitelist PDF/\allowbreak{}PNG/\allowbreak{}JPEG, $\le$ 5 MB,            disk      UUID;       delete endpoint    Sprint 2 \\
-\textbf{D-19} & Decision (F-09) & Server-side filters &     query params    {\ttfamily /\allowbreak{}my}     {\ttfamily /\allowbreak{}pending} + {\ttfamily AND}     ownership predicate; filter                  ;             Asia/\allowbreak{}Bangkok     inclusive \\
-\textbf{D-20} & Decision (S2 evidence) & Honest status labels & F-10/\allowbreak{}F-11    contract          AC        $\to$              \textit{planned}         traceability     PDF Part C \\
-\textbf{Q-01} & Open (S3) & Global Admin Visibility &    Sprint 3                                               (              F-10) \\
-\textbf{Q-02} & Resolved (D-16/\allowbreak{}F-06) & Return for Revision Rules &              \textbf{assign         CR-04}     amount/\allowbreak{}category/\allowbreak{}time                 reviewer              \\
-\textbf{Q-03} & Resolved (D-18/\allowbreak{}F-08) & Attachment Storage Strategy & $\le$ 5 MB, PDF/\allowbreak{}PNG/\allowbreak{}JPEG, local {\ttfamily uploads/\allowbreak{}}, authorize      API          \\
+\textbf{D-01} & Decision & Theme Selection & เลือก Theme 5: Workflow and Approval System (Oum รหัสลงท้าย 5, T รหัสลงท้าย 1) \\
+\textbf{D-02} & Decision & Reviewer Can Create Requests & ให้ผู้ใช้ Role {\ttfamily REVIEWER} สามารถยื่นคำขอได้ เพื่อให้สามารถจำลองและทดสอบกฎ BR-01 (No Self-Approval) ได้อย่างสมจริง \\
+\textbf{D-03} & Decision & Category-Based Reviewer Assignment & Sprint 1 มอบหมายผู้อนุมัติตามหมวดหมู่: {\ttfamily EQUIPMENT/\allowbreak{}TRAVEL} $\to$ T Reviewer, {\ttfamily SOFTWARE/\allowbreak{}SUPPLIES} $\to$ Manager Hybrid เพื่อให้ผลการทดสอบ deterministic \\
+\textbf{D-04} & Decision & ADMIN Role Deferred & Role {\ttfamily ADMIN} มีใน schema enum แต่ยังไม่มี endpoint หรือ seed ใน Sprint 1 เพื่อคุมขอบเขตงาน \\
+\textbf{D-05} & Assumption & Currency \& Precision & ใช้สกุลเงินบาท (THB) สกุลเดียว; ยอดเงินใช้ประเภท {\ttfamily Decimal(\allowbreak{}12,\allowbreak{}2)} เพื่อป้องกัน floating-point precision error \\
+\textbf{D-06} & Decision & Category Whitelist & กำหนดหมวดหมู่ 4 ประเภท: {\ttfamily EQUIPMENT}, {\ttfamily TRAVEL}, {\ttfamily SOFTWARE}, {\ttfamily SUPPLIES} เพื่อความชัดเจนในการ validate และ route งาน \\
+\textbf{D-07} & Decision & No File Upload in Sprint 1 & เลื่อนระบบไฟล์แนบไปทำใน Sprint 2 ตามข้อตกลง baseline \\
+\textbf{D-08} & Assumption & Synthetic Demo Data Only & ไม่เชื่อมต่อ payment, SMS, email จริง ใช้ข้อมูลจำลองทั้งหมดตามเกณฑ์วิชา \\
+\textbf{D-09} & Decision & Stateless JWT in Cookie & Logout กระทำโดยการสั่งล้าง cookie ฝั่ง client; ยังไม่มี server-side token blacklist ใน Sprint 1 (บันทึกเป็น Known Limitation) \\
+\textbf{D-10} & Decision & Request Number Format & รหัสคำขอใช้รูปแบบ {\ttfamily REQ-\allowbreak{}YYYYMMDD-\allowbreak{}NNNN} พร้อม Unique constraint และ retry loop เพื่อป้องกันเลขซ้ำ \\
+\textbf{D-11} & Decision & Comment Requirement on Rejection & บังคับต้องมี comment เมื่อ Reject เพื่อรักษามาตรฐาน audit trail; ขณะที่ Approve ให้ comment เป็น optional \\
+\textbf{D-12} & Decision & Assigned Queue Only & Reviewer จะมองเห็นเฉพาะคิวที่ได้รับมอบหมายเท่านั้น ไม่เห็นคำขอทั้งหมดขององค์กร เพื่อความปลอดภัยของข้อมูล \\
+\textbf{D-13} & Assumption & Demo Credentials & บัญชีทดสอบทุกบัญชีใช้รหัสผ่าน {\ttfamily Password123!} สำหรับ local development เท่านั้น \\
+\textbf{D-14} & Decision & Atomic Status \& History Update & การเปลี่ยนสถานะคำขอและการบันทึกประวัติต้องทำภายใน {\ttfamily prisma.\allowbreak{}\$transaction} เดียวกันเพื่อป้องกัน partial failure \\
+\textbf{D-15} & Decision (CR-04 /\allowbreak{} Lab 7) & Dynamic reviewer assignment & คำขอ > 5,000 THB หรือนอกเวลาทำการ $\to$ {\ttfamily manager.\allowbreak{}hybrid}; หาก candidate คือ requester ให้ fallback ไป reviewer อื่น; ใช้กับ resubmit ด้วย \\
+\textbf{D-16} & Decision (CR-05) & Lifecycle extension & เพิ่ม {\ttfamily RETURNED}, {\ttfamily PENDING\_\allowbreak{}STAGE2} และ history actions {\ttfamily RETURNED}, {\ttfamily RESUBMITTED} ด้วย migration แบบ additive ({\ttfamily 20261127183708\_\allowbreak{}sprint2\_\allowbreak{}lifecycle\_\allowbreak{}and\_\allowbreak{}attachments}) \\
+\textbf{D-17} & Decision (F-07 v1.1) & Third seeded reviewer & เพิ่ม {\ttfamily finance.\allowbreak{}reviewer@cpe334.\allowbreak{}local} เพื่อให้มี stage-2 reviewer ที่แตกต่างจาก requester และ stage 1 เสมอ โดยไม่เปลี่ยน CR-04 mapping (ป้องกัน regression ของ TEST-01f) \\
+\textbf{D-18} & Decision (F-08) & Attachment storage policy & เก็บไฟล์ใน {\ttfamily uploads/\allowbreak{}} (gitignored) ผ่าน API ที่ authorize ทุกครั้ง; whitelist PDF/\allowbreak{}PNG/\allowbreak{}JPEG, $\le$ 5 MB, ชื่อไฟล์บน disk เป็น UUID; ไม่มี delete endpoint ใน Sprint 2 \\
+\textbf{D-19} & Decision (F-09) & Server-side filters & ใช้ query params บน {\ttfamily /\allowbreak{}my} และ {\ttfamily /\allowbreak{}pending} + {\ttfamily AND} กับ ownership predicate; filter ต้องไม่ขยายสิทธิ์; ช่วงวันเป็น Asia/\allowbreak{}Bangkok แบบ inclusive \\
+\textbf{D-20} & Decision (S2 evidence) & Honest status labels & F-10/\allowbreak{}F-11 มี contract แต่ไม่มี AC ที่รัน $\to$ ต้องระบุเป็น \textit{planned} ในตาราง traceability และ PDF Part C \\
+\textbf{Q-01} & Open (S3) & Global Admin Visibility & ใน Sprint 3 ผู้ดูแลระบบควรมีสิทธิ์ดูคำขอของทุกแผนกหรือไม่ (ต้องตกลงตอนทำ F-10) \\
+\textbf{Q-02} & Resolved (D-16/\allowbreak{}F-06) & Return for Revision Rules & ยื่นใหม่แล้ว \textbf{assign ใหม่ตาม CR-04} จาก amount/\allowbreak{}category/\allowbreak{}time ปัจจุบัน ไม่ใช่ reviewer คนเดิมเสมอไป \\
+\textbf{Q-03} & Resolved (D-18/\allowbreak{}F-08) & Attachment Storage Strategy & $\le$ 5 MB, PDF/\allowbreak{}PNG/\allowbreak{}JPEG, local {\ttfamily uploads/\allowbreak{}}, authorize ผ่าน API ทุกครั้ง \\
 \end{longtable}
 \endgroup
 
@@ -1661,17 +1663,17 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \endhead
 \bottomrule
 \endfoot
-\textbf{CR-04} & 25--27 Nov 2026 & BR-05, FR-06 & Dynamic assignment by amount/\allowbreak{}time (Lab 7 option 1 adapted) &       assignment                   ;    TEST-01a..01f;       TA approval form under updated lab --- record {\ttfamily NOT AVAILABLE} & Oum \& T \\
-\textbf{CR-05} & 28 Nov 2026 & BR-02, BR-06, schema & {\ttfamily RETURNED}, {\ttfamily PENDING\_\allowbreak{}STAGE2}, {\ttfamily RESUBMITTED}/\allowbreak{}{\ttfamily RETURNED} history &              F-06/\allowbreak{}F-07; migration     additive;       regression 43/\allowbreak{}43      merge & Oum \& T \\
-\textbf{F-07 v1.1} & 28 Nov 2026 & seed accounts, D-17 &       reviewer       3 &           F-07       CR-04 fallback (TEST-01f) & Oum \& T \\
+\textbf{CR-04} & 25--27 Nov 2026 & BR-05, FR-06 & Dynamic assignment by amount/\allowbreak{}time (Lab 7 option 1 adapted) & ทำให้ assignment สอดคล้องความเสี่ยง; มี TEST-01a..01f; ไม่มี TA approval form under updated lab --- record {\ttfamily NOT AVAILABLE} & Oum \& T \\
+\textbf{CR-05} & 28 Nov 2026 & BR-02, BR-06, schema & {\ttfamily RETURNED}, {\ttfamily PENDING\_\allowbreak{}STAGE2}, {\ttfamily RESUBMITTED}/\allowbreak{}{\ttfamily RETURNED} history & จำเป็นสำหรับ F-06/\allowbreak{}F-07; migration แบบ additive; ทดสอบ regression 43/\allowbreak{}43 ก่อน merge & Oum \& T \\
+\textbf{F-07 v1.1} & 28 Nov 2026 & seed accounts, D-17 & เพิ่ม reviewer คนที่ 3 & กันไม่ให้ F-07 ทำลาย CR-04 fallback (TEST-01f) & Oum \& T \\
 \end{longtable}
 \endgroup
 
 \vspace{2pt}\hrule height 0.5pt\vspace{4pt}
 
-\subsubsection*{9. Final Delivery status note (10 Dec 2026)}
+\subsubsection*{9. Final Delivery status note (13 Dec 2026)}
 
-F-09 reporting, F-10 admin and F-11 hardening are the baseline Sprint 3 scope from {\ttfamily docs/\allowbreak{}sprints/\allowbreak{}plan.\allowbreak{}md} \S{}5 --- not new scope. F-09 is complete and verified, F-10 is implemented and verified (PR \#120), and F-11 NFRs are measured (PR \#118). Requirement statuses, measured NFR results and honest gaps are in {\ttfamily docs/\allowbreak{}traceability.\allowbreak{}md} v2.0 and {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md}. No requirement was silently deleted or moved.
+F-09 reporting, F-10 admin and F-11 hardening are the baseline Sprint 3 scope from {\ttfamily docs/\allowbreak{}sprints/\allowbreak{}plan.\allowbreak{}md} \S{}5 --- not new scope. All 11 baseline features ({\ttfamily F-\allowbreak{}01}..{\ttfamily F-\allowbreak{}11}) are complete, verified on \textbf{{\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final}} ({\ttfamily 2cf8869}, CI Run {\ttfamily 48754035145}: \textbf{19 test files /\allowbreak{} 98 tests PASS}, Playwright E2E \textbf{3/\allowbreak{}3 PASS}, Independent Pangtao UAT \textbf{14/\allowbreak{}14 PASS}), and deployed live on Cloud Run ({\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2} /\allowbreak{} pinned {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n}). Requirement statuses, measured NFR results and honest limitations are in {\ttfamily docs/\allowbreak{}traceability.\allowbreak{}md} v2.1, {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md}, and {\ttfamily docs/\allowbreak{}final/\allowbreak{}part-\allowbreak{}d-\allowbreak{}qa-\allowbreak{}dod-\allowbreak{}report.\allowbreak{}md} \S{}4. No requirement was silently deleted or moved.
 
 \label{app:a:end}
 
@@ -2389,7 +2391,7 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 \begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]
 \item \textbf{F-09 reporting:} {\ttfamily GET /\allowbreak{}api/\allowbreak{}requests/\allowbreak{}reports/\allowbreak{}summary} and role-guarded {\ttfamily /\allowbreak{}reports/\allowbreak{}review-\allowbreak{}summary}; base ownership/\allowbreak{}assignment predicate composed with optional filters via {\ttfamily AND}; server-computed {\ttfamily \{ count,\allowbreak{} byStatus,\allowbreak{} byCategory,\allowbreak{} amountTotal \}}; no schema change.
 \item \textbf{F-10 admin:} {\ttfamily ADMIN} is active with {\ttfamily GET /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}users}, {\ttfamily GET /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}requests} (assignable statuses only), {\ttfamily PATCH /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}users/\allowbreak{}:\allowbreak{}id/\allowbreak{}role}, {\ttfamily PATCH /\allowbreak{}api/\allowbreak{}admin/\allowbreak{}requests/\allowbreak{}:\allowbreak{}id/\allowbreak{}assignment}; two additive migrations ({\ttfamily 20261210092816\_\allowbreak{}admin\_\allowbreak{}history\_\allowbreak{}actions}, {\ttfamily 20261210092916\_\allowbreak{}nullable\_\allowbreak{}history\_\allowbreak{}request\_\allowbreak{}for\_\allowbreak{}admin\_\allowbreak{}audit}) add {\ttfamily ADMIN\_\allowbreak{}*} history actions and nullable {\ttfamily ApprovalHistory.\allowbreak{}requestId} for system audit rows; one synthetic ADMIN account (private credentials); reassignment validates the requested stage against the current stage; BR-01/\allowbreak{}role guards mean an ADMIN still cannot decide any request ({\ttfamily 403 FORBIDDEN} before SELF\_APPROVAL check). Route {\ttfamily /\allowbreak{}admin} is ADMIN-only in navigation and routing.
-\item \textbf{F-11:} measured NFR results in {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md} (secret scan 0 findings; p95 1.01/\allowbreak{}6.89/\allowbreak{}10.66 ms; restart persistence proof); CSRF/\allowbreak{}rate-limit deferred by documented decision.
+\item \textbf{F-11:} measured NFR results in {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md} (secret scan 247 files /\allowbreak{} 0 real secrets; 5-endpoint p95 1.85 /\allowbreak{} 8.47 /\allowbreak{} 8.92 /\allowbreak{} 16.79 /\allowbreak{} 6.31 ms vs 300 ms target; restart \& Cloud Run redeploy persistence proof); CSRF/\allowbreak{}rate-limit deferred by documented decision.
 \item \textbf{UI:} {\ttfamily SummaryCard} on My Requests and reviewer queue; single {\ttfamily /\allowbreak{}admin} screen (users table + reassignment form) with ADMIN-only navigation/\allowbreak{}route and shared loading/\allowbreak{}empty/\allowbreak{}error states.
 \item \textbf{CI:} {\ttfamily sprint-\allowbreak{}3-\allowbreak{}staging} added to {\ttfamily ci-\allowbreak{}docker.\allowbreak{}yml} triggers (\#110); deployment remains {\ttfamily main}-only through {\ttfamily deploy.\allowbreak{}yml}.
 \end{itemize}
@@ -2400,7 +2402,7 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 
 \begingroup
 \footnotesize
-\begin{longtable}{@{}L{1.64cm}L{2.00cm}L{7.65cm}L{1.46cm}L{3.64cm}@{}}
+\begin{longtable}{@{}L{1.59cm}L{1.94cm}L{7.41cm}L{1.41cm}L{4.06cm}@{}}
 \toprule
 \textbf{Version} & \textbf{Date} & \textbf{Change} & \textbf{Author} & \textbf{Reviewer} \\
 \midrule
@@ -2409,13 +2411,14 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 \endfoot
 v1.0 & 6 Nov 2026 & Initial system-level SDS baseline for Sprint 1. & T & Oum \\
 v1.1 & 28 Nov 2026 & Add \S{}12 for CR-05 lifecycle, migration bundle, F-05..F-09 endpoints/\allowbreak{}UI/\allowbreak{}config, and candidate limitations; refresh FR/\allowbreak{}BR/\allowbreak{}NFR references. & T & Oum \\
-v1.2 & 10 Dec 2026 & Add \S{}14 for final F-09 reporting, F-10 admin, F-11 measured NFR and CI trigger. & T & Oum (pending review) \\
+v1.2 & 10 Dec 2026 & Add \S{}14 for final F-09 reporting, F-10 admin, F-11 measured NFR and CI trigger. & T & Oum (approved, PR \#119) \\
+v1.3 & 13 Dec 2026 & Refresh F-11 5-endpoint p95 measurements and final release status ({\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final}, {\ttfamily 2cf8869}). & Oum & T \\
 \end{longtable}
 \endgroup
 
 \label{app:c:end}
 
-\appendixheader{Appendix D: Complete Feature Contracts with AC \& STS (Sprints 1--3)}{F-01..F-11 + CR-05}\label{app:d}
+\appendixheader{Appendix D: Complete Feature Contracts with AC \& STS (Sprints 1--3)}{F-01..F-11 + CR-04/CR-05}\label{app:d}
 
 \subsection*{D.1 Contract F-01: Authentication \& Session Foundation (Sprint 1)}
 
@@ -3105,7 +3108,96 @@ v1.1 & 12 Nov 2026 & Marked implemented: backend service/\allowbreak{}routes, re
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.4 Approved Change Record CR-05: Lifecycle Extension (Sprint 2)}
+\subsection*{D.4 Approved Change Record CR-04: Dynamic Reviewer Assignment (Lab 7)}
+
+\begin{quote}\small\itshape \textbf{Issue:} \#57 $\cdot$ All edits below are \textbf{documentation only}; no implementation code is included in this change.\end{quote}
+\begin{quote}\small\itshape \textbf{Sequence required by handout \S{}3.1:} CR approved $\to$ contract revised $\to$ teammate reviews revised contract $\to$ RED test $\to$ implementation. Preserve the commit order in git history.\end{quote}
+
+\paragraph*{1. Version history}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{2.07cm}L{1.93cm}L{5.79cm}L{1.52cm}L{5.10cm}@{}}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Change} & \textbf{Author} & \textbf{Reviewer} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+v1.0 (baseline) & 2026-11-04..11 & Sprint 1 contracts as accepted ({\ttfamily f35ad24}), BR-05 category-only assignment & Oum \& T & teammate (PR \#11) \\
+\textbf{v1.1 (this CR)} & 2026-11-25 & BR-05 gains amount > 5000.00 THB and out-of-hours (08:00-18:00 ICT) escalation to {\ttfamily manager.\allowbreak{}hybrid}; client-supplied assignment field rejected; no schema change & T (drafter) & \textbf{PENDING - Oum must review before code} \\
+\end{longtable}
+\endgroup
+
+\paragraph*{2. Revised SRS excerpt - BR-05 (replace baseline row)}
+
+\begin{quote}\small\itshape \textbf{BR-05 (v1.1) - Reviewer Assignment:} Every request must have an {\ttfamily assignedReviewerId}. For requests created at or after the maintenance release: (a) amounts \textbf{$\le$ 5,000.00 THB} submitted within \textbf{08:00-17:59 Asia/\allowbreak{}Bangkok} keep the Sprint 1 category mapping ({\ttfamily EQUIPMENT}/\allowbreak{}{\ttfamily TRAVEL} $\to$ {\ttfamily t.\allowbreak{}reviewer}; {\ttfamily SOFTWARE}/\allowbreak{}{\ttfamily SUPPLIES} $\to$ {\ttfamily manager.\allowbreak{}hybrid}); (b) amounts \textbf{> 5,000.00 THB} or submissions outside that window are escalated to {\ttfamily manager.\allowbreak{}hybrid}; (c) if the selected reviewer is the requester, the alternate eligible reviewer is used. Only the assigned reviewer may decide. A client-supplied {\ttfamily assignedReviewerId} is rejected with {\ttfamily 400 VALIDATION\_\allowbreak{}ERROR}. Failure behavior for an unassigned/\allowbreak{}unauthorized decision remains {\ttfamily 403 ACCESS\_\allowbreak{}DENIED}.\end{quote}
+
+Unchanged: BR-01 ({\ttfamily 403 SELF\_\allowbreak{}APPROVAL\_\allowbreak{}NOT\_\allowbreak{}ALLOWED}, checked before assignment), BR-02 state lifecycle, BR-03 isolation, BR-04 payload limits, BR-06 append-only history, BR-07 decision validation.
+
+\paragraph*{3. Revised Feature SDS /\allowbreak{} STS excerpts}
+
+\paragraph*{F-02 Request Creation - \S{}2.2 assignment step (v1.1)}
+
+{\ttfamily POST /\allowbreak{}api/\allowbreak{}requests} still validates {\ttfamily title}/\allowbreak{}{\ttfamily amount}/\allowbreak{}{\ttfamily category}/\allowbreak{}{\ttfamily description} with {\ttfamily .\allowbreak{}strict(\allowbreak{})}. After validation the service resolves the reviewer with {\ttfamily resolveAssignedReviewerId(\allowbreak{}category,\allowbreak{} amount,\allowbreak{} now)}:
+
+\begin{lstlisting}
+primary = CATEGORY_PRIMARY_REVIEWER[category]
+if amount > 5000.00 || hour(now in Asia/Bangkok) < 8 || hour >= 18:
+    candidate = manager.hybrid@...
+else:
+    candidate = primary
+if candidate is requester or not REVIEWER:
+    candidate = CATEGORY_FALLBACK_REVIEWER[category], then any other REVIEWER
+\end{lstlisting}
+All of this remains inside the existing {\ttfamily prisma.\allowbreak{}\$transaction} with the {\ttfamily SUBMITTED} history insert.
+
+\paragraph*{F-04 Review Queue - unchanged}
+
+{\ttfamily GET /\allowbreak{}api/\allowbreak{}requests/\allowbreak{}pending} continues to filter by {\ttfamily assignedReviewerId = currentUser.\allowbreak{}id} and {\ttfamily status = PENDING}. No endpoint, role or error code changes.
+
+\paragraph*{New STS rows (to be implemented in \#58)}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{1.29cm}L{1.53cm}L{1.29cm}L{4.96cm}L{2.12cm}L{4.96cm}@{}}
+\toprule
+\textbf{Test ID} & \textbf{AC} & \textbf{Level} & \textbf{Precondition /\allowbreak{} input} & \textbf{Action} & \textbf{Expected} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+TEST-01a & AC-01a & API/\allowbreak{}DB & fixed now 10:00 ICT; EQUIPMENT {\ttfamily amount = 5000.\allowbreak{}00} & POST /\allowbreak{}api/\allowbreak{}requests & 201, reviewer = {\ttfamily t.\allowbreak{}reviewer} \\
+TEST-01b & AC-01a & API/\allowbreak{}DB & same time; EQUIPMENT {\ttfamily amount = 5000.\allowbreak{}01} & POST /\allowbreak{}api/\allowbreak{}requests & 201, reviewer = {\ttfamily manager.\allowbreak{}hybrid} \\
+TEST-01c & AC-01b & API/\allowbreak{}DB & fixed now 07:59 and 08:00 ICT, EQUIPMENT 100.00 & POST twice & 07:59 $\to$ {\ttfamily manager.\allowbreak{}hybrid}; 08:00 $\to$ {\ttfamily t.\allowbreak{}reviewer} \\
+TEST-01d & AC-01b & API/\allowbreak{}DB & fixed now 17:59 and 18:00 ICT, EQUIPMENT 100.00 & POST twice & 17:59 $\to$ {\ttfamily t.\allowbreak{}reviewer}; 18:00 $\to$ {\ttfamily manager.\allowbreak{}hybrid} \\
+TEST-01e & AC-01c & API & valid payload plus {\ttfamily assignedReviewerId} & POST /\allowbreak{}api/\allowbreak{}requests & 400 {\ttfamily VALIDATION\_\allowbreak{}ERROR}, no row created \\
+TEST-01f & AC-01 /\allowbreak{} BR-01 & API/\allowbreak{}DB & {\ttfamily manager.\allowbreak{}hybrid} creates EQUIPMENT 6000.00 & POST /\allowbreak{}api/\allowbreak{}requests & 201, reviewer = {\ttfamily t.\allowbreak{}reviewer} (fallback), never requester \\
+\end{longtable}
+\endgroup
+
+Existing {\ttfamily TEST-\allowbreak{}01} (small EQUIPMENT amount) is retained unchanged; it is now a regression guard for the normal path.
+
+\paragraph*{4. Teammate review of the revised contract (must precede code)}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{1.86cm}L{4.35cm}L{5.22cm}L{5.22cm}@{}}
+\toprule
+\textbf{Reviewer} & \textbf{Date} & \textbf{Specific check /\allowbreak{} finding} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Oum ({\ttfamily @ssiriwan}) & \textbf{NOT AVAILABLE before implementation} & The updated Lab 7 instruction removed instructor/\allowbreak{}TA approval; no separate pre-implementation teammate contract review took place. PR \#63 contains both the contract-backed code and its peer review by @thhanabun. & \textbf{DISCLOSED SEQUENCE DEVIATION - see limitations} \\
+\end{longtable}
+\endgroup
+
+\begin{quote}\small\itshape Honest record: we do not invent a reviewer or date. The revised contract was committed in PR \#61 and the implementation followed in PR \#63; the peer review of PR \#63 by @thhanabun checked the implemented behavior against this contract, but it occurred \textbf{after} the code commit. This deviation from handout \S{}3.1 is disclosed in {\ttfamily README.\allowbreak{}md} and must be stated in Part D limitations of the PDF. Instructor/\allowbreak{}TA approval is \textbf{not available} under the updated lab and is recorded as such in {\ttfamily change-\allowbreak{}request.\allowbreak{}md} \S{}5.\end{quote}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{D.5 Approved Change Record CR-05: Lifecycle Extension (Sprint 2)}
 
 \begin{quote}\small\itshape \textbf{Issue:} \#67 (contracts before code)\end{quote}
 \begin{quote}\small\itshape \textbf{Status:} v1.0 proposed --- awaiting teammate review; no implementation before approval\end{quote}
@@ -3204,7 +3296,7 @@ v1.0 & 28 Nov 2026 & Initial change record for BR-02/\allowbreak{}BR-06 extensio
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.5 Contract F-05: Read-Only Approval History \& Audit View (Sprint 2)}
+\subsection*{D.6 Contract F-05: Read-Only Approval History \& Audit View (Sprint 2)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-05 (Sprint 1 write $\to$ Sprint 2 view)\end{quote}
 \begin{quote}\small\itshape \textbf{Issue:} \#68 $\cdot$ \textbf{Linked requirements:} FR-05, BR-03, BR-06, NFR-04, NFR-05\end{quote}
@@ -3361,7 +3453,7 @@ v1.0 & 28 Nov 2026 & Initial Sprint 2 contract: read-only audit endpoint, UI tim
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.6 Contract F-06: Return for Revision \& Resubmission (Sprint 2)}
+\subsection*{D.7 Contract F-06: Return for Revision \& Resubmission (Sprint 2)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-06 $\cdot$ \textbf{Issue:} \#69 $\cdot$ \textbf{Linked requirements:} FR-07, BR-01, BR-02, BR-03, BR-04, BR-05, BR-06, NFR-04\end{quote}
 \begin{quote}\small\itshape \textbf{Owner:} T (67070501021) $\cdot$ \textbf{Reviewer:} Oum (67070501075)\end{quote}
@@ -3555,7 +3647,7 @@ v1.0 & 28 Nov 2026 & Initial contract: return/\allowbreak{}resubmit lifecycle, c
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.7 Contract F-07: Multi-Stage Approval Workflow (Sprint 2)}
+\subsection*{D.8 Contract F-07: Multi-Stage Approval Workflow (Sprint 2)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-07 $\cdot$ \textbf{Issue:} \#70 $\cdot$ \textbf{Linked requirements:} FR-08, BR-01, BR-02, BR-05, BR-06, BR-07, NFR-04\end{quote}
 \begin{quote}\small\itshape \textbf{Owner:} T (67070501021) $\cdot$ \textbf{Reviewer:} Oum (67070501075)\end{quote}
@@ -3753,7 +3845,7 @@ v1.1 & 28 Nov 2026 & Add third seeded reviewer ({\ttfamily finance.\allowbreak{}
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.8 Contract F-08: Document \& Receipt Attachments (Sprint 2)}
+\subsection*{D.9 Contract F-08: Document \& Receipt Attachments (Sprint 2)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-08 $\cdot$ \textbf{Issue:} \#71 $\cdot$ \textbf{Linked requirements:} FR-09, BR-03, NFR-01, NFR-04, NFR-06\end{quote}
 \begin{quote}\small\itshape \textbf{Owner:} Oum (67070501075) $\cdot$ \textbf{Reviewer:} T (67070501021)\end{quote}
@@ -3940,7 +4032,7 @@ v1.0 & 28 Nov 2026 & Initial attachment contract: local storage, authorization, 
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.9 Contract F-09 (Part 1): Search \& Server-Side Filtering (Sprint 3)}
+\subsection*{D.10 Contract F-09 (Part 1): Search \& Server-Side Filtering (Sprint 3)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-09 $\cdot$ \textbf{Issue:} \#72 $\cdot$ \textbf{Linked requirements:} FR-10, BR-03, BR-05, NFR-02, NFR-04\end{quote}
 \begin{quote}\small\itshape \textbf{Owner:} T (67070501021) $\cdot$ \textbf{Reviewer:} Oum (67070501075)\end{quote}
@@ -4100,7 +4192,7 @@ v1.0 & 28 Nov 2026 & Initial F-09 contract for Deliverable 2 Part C implemented 
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.10 Contract F-09 (Part 2): Expense Reporting Aggregation (Sprint 3)}
+\subsection*{D.11 Contract F-09 (Part 2): Expense Reporting Aggregation (Sprint 3)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-09 (final portion) $\cdot$ \textbf{Issue:} \#98 $\cdot$ \textbf{Linked requirements:} FR-10, BR-03, BR-05, NFR-02, NFR-04\end{quote}
 \begin{quote}\small\itshape \textbf{Owner:} T (67070501021) $\cdot$ \textbf{Reviewer:} Oum (67070501075)\end{quote}
@@ -4256,7 +4348,7 @@ v1.0 & 10 Dec 2026 & Final F-09 reporting/\allowbreak{}aggregation contract for 
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.11 Contract F-10: Admin Role \& Assignment Management (Sprint 3)}
+\subsection*{D.12 Contract F-10: Admin Role \& Assignment Management (Sprint 3)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-10 $\cdot$ \textbf{Issues:} \#97 (contract), \#99/\allowbreak{}\#100 (implementation) $\cdot$ \textbf{Linked requirements:} FR-11, BR-01, BR-05, BR-06, NFR-01, NFR-04\end{quote}
 \begin{quote}\small\itshape \textbf{Owner:} Oum (67070501075) $\cdot$ \textbf{Reviewer:} T (67070501021)\end{quote}
@@ -4370,7 +4462,7 @@ v1.1 & 10 Dec 2026 & Promote to implementation-ready: explicit check orders, mig
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{D.12 Contract F-11: System Hardening, NFR Verification \& Deployment (Sprint 3)}
+\subsection*{D.13 Contract F-11: System Hardening, NFR Verification \& Deployment (Sprint 3)}
 
 \begin{quote}\small\itshape \textbf{Feature ID:} F-11 $\cdot$ \textbf{Issues:} \#97 (contract), \#101 (implementation) $\cdot$ \textbf{Linked requirements:} NFR-01..NFR-06\end{quote}
 \begin{quote}\small\itshape \textbf{Owner:} T (67070501021) $\cdot$ \textbf{Reviewer:} Oum (67070501075)\end{quote}

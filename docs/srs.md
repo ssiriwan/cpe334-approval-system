@@ -4,7 +4,7 @@
 > **Project:** Corporate Expense & Purchase Request Approval System  
 > **Theme:** Theme 5 — Workflow and Approval System  
 > **Authors:** Oum (67070501075) & T (67070501021)  
-> **Status:** Sprint 1 released; Sprint 2 complete; **Sprint 3 final candidate (10 Dec 2026)**
+> **Status:** Sprint 1 released (`v0.1.0-sprint1`); Sprint 2 released (`v0.2.0-sprint2`); **Sprint 3 Final Released `v1.0.0-final` (`2cf8869`, 11–13 Dec 2026)**
 
 ---
 
@@ -168,6 +168,6 @@
 
 ---
 
-## 9. Final Delivery status note (10 Dec 2026)
+## 9. Final Delivery status note (13 Dec 2026)
 
-F-09 reporting, F-10 admin and F-11 hardening are the baseline Sprint 3 scope from `docs/sprints/plan.md` §5 — not new scope. F-09 is complete and verified, F-10 is implemented and verified (PR #120), and F-11 NFRs are measured (PR #118). Requirement statuses, measured NFR results and honest gaps are in `docs/traceability.md` v2.0 and `docs/final/nfr-measurements.md`. No requirement was silently deleted or moved.
+F-09 reporting, F-10 admin and F-11 hardening are the baseline Sprint 3 scope from `docs/sprints/plan.md` §5 — not new scope. All 11 baseline features (`F-01`..`F-11`) are complete, verified on **`v1.0.0-final`** (`2cf8869`, CI Run `48754035145`: **19 test files / 98 tests PASS**, Playwright E2E **3/3 PASS**, Independent Pangtao UAT **14/14 PASS**), and deployed live on Cloud Run (`sd3cdaba1-00018-nm2` / pinned `sd3cdaba1-00021-f4n`). Requirement statuses, measured NFR results and honest limitations are in `docs/traceability.md` v2.1, `docs/final/nfr-measurements.md`, and `docs/final/part-d-qa-dod-report.md` §4. No requirement was silently deleted or moved.

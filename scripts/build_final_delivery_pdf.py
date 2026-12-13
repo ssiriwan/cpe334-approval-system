@@ -66,11 +66,8 @@ CODE_UNICODE_MAP = {
     "ทีมปลวกแดง": "Team Pluak Daeng",
 }
 
-# Map Unicode characters to safe LaTeX for prose / tables
+# Map Unicode characters to safe LaTeX for prose / tables (XeLaTeX preserves native Thai!)
 PROSE_UNICODE_MAP = {
-    "Pluak Daeng (ปลวกแดง)": "Pluak Daeng",
-    "ปลวกแดง": "Pluak Daeng",
-    "ทีมปลวกแดง": "Team Pluak Daeng",
     "§": r"\S{}",
     "✓": r"\checkmark{}",
     "✔": r"\checkmark{}",
@@ -113,13 +110,9 @@ def sanitize_code_line(line: str) -> str:
 
 
 def escape_latex_text(text: str) -> str:
-    """Escape LaTeX special characters and normalize Unicode in prose."""
+    """Escape LaTeX special characters while preserving native Thai for XeLaTeX."""
     if not text:
         return ""
-    # Handle Thai / special phrases before character escaping
-    text = text.replace("Pluak Daeng (ปลวกแดง)", "Pluak Daeng")
-    text = text.replace("ทีมปลวกแดง", "Team Pluak Daeng")
-    text = text.replace("ปลวกแดง", "Pluak Daeng")
     text = text.replace("\\", r"\textbackslash{}")
 
     specials = [
@@ -138,14 +131,13 @@ def escape_latex_text(text: str) -> str:
         text = text.replace(orig, rep)
 
     for orig, rep in PROSE_UNICODE_MAP.items():
-        if orig in ("Pluak Daeng (ปลวกแดง)", "ปลวกแดง", "ทีมปลวกแดง"):
-            continue
         text = text.replace(orig, rep)
 
-    # Final safety guard against stray non-ASCII symbols
+    # Keep ASCII + Thai block (U+0E00..U+0E7F) natively for XeLaTeX
     cleaned = []
     for ch in text:
-        if ord(ch) < 128:
+        cp = ord(ch)
+        if cp < 128 or (0x0E00 <= cp <= 0x0E7F):
             cleaned.append(ch)
         else:
             cleaned.append(" ")
@@ -585,9 +577,11 @@ Duration & \textit{[Pending --- Target 3:45, strictly $\le$ 4:00]} \\
 
 def build_final_latex() -> str:
     preamble = r"""\documentclass[10pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{fontspec}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\setmainfont{Tahoma}[Scale=0.88,AutoFakeSlant=0.18]
+\setmonofont{Consolas}[Scale=0.86]
 \usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.7cm,bottom=1.7cm,headheight=14pt]{geometry}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -726,7 +720,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \textbf{App.~A} & pp.~\pageref{app:a}--\pageref{app:a:end} & Complete Final SRS & (Part C) & Full render of \texttt{docs/srs.md} (final released requirements \& approved CRs) \\
 \textbf{App.~B} & pp.~\pageref{app:b}--\pageref{app:b:end} & Complete Final Feature Inventory & (Part C) & Full render of \texttt{docs/features.md} (\texttt{F-01}--\texttt{F-11} inventory \& dependency graph) \\
 \textbf{App.~C} & pp.~\pageref{app:c}--\pageref{app:c:end} & Complete Final System-Level SDS & (Part C) & Full render of \texttt{docs/system-sds.md} (architecture, schema, access \& Cloud Run design) \\
-\textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-05} \\
+\textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-04} \& \texttt{CR-05} \\
 \textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), UAT pack, \texttt{D-UAT103-01}, \texttt{EV-UAT103-08} re-test \& \texttt{EV-UAT103-14} redeploy transcript \\
 \textbf{App.~F} & pp.~\pageref{app:f}--\pageref{app:f:end} & Checklist, UI \& Migrations & (Part D/\S{}5) & Full render of \texttt{submission-checklist.md} (\#112), \texttt{ui-conventions-checklist.md} (\#78) \& \texttt{migration-note.md} \\
 \midrule
@@ -817,20 +811,21 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
     parts.append(r"\label{app:c:end}")
 
     # ---------------- APPENDIX D: ALL FEATURE CONTRACTS ----------------
-    parts.append(r"\appendixheader{Appendix D: Complete Feature Contracts with AC \& STS (Sprints 1--3)}{F-01..F-11 + CR-05}\label{app:d}")
+    parts.append(r"\appendixheader{Appendix D: Complete Feature Contracts with AC \& STS (Sprints 1--3)}{F-01..F-11 + CR-04/CR-05}\label{app:d}")
     contracts = [
         ("D.1 Contract F-01: Authentication \\& Session Foundation (Sprint 1)", "docs/sprints/sprint-1/feature-00-auth.md"),
         ("D.2 Contract F-02 / F-03: Requester Slice (Sprint 1)", "docs/sprints/sprint-1/feature-01.md"),
         ("D.3 Contract F-04 / F-05 Write: Reviewer Slice (Sprint 1)", "docs/sprints/sprint-1/feature-02.md"),
-        ("D.4 Approved Change Record CR-05: Lifecycle Extension (Sprint 2)", "docs/sprints/sprint-2/cr-05-lifecycle-change.md"),
-        ("D.5 Contract F-05: Read-Only Approval History \\& Audit View (Sprint 2)", "docs/sprints/sprint-2/f-05-audit-view.md"),
-        ("D.6 Contract F-06: Return for Revision \\& Resubmission (Sprint 2)", "docs/sprints/sprint-2/f-06-return-resubmit.md"),
-        ("D.7 Contract F-07: Multi-Stage Approval Workflow (Sprint 2)", "docs/sprints/sprint-2/f-07-multistage.md"),
-        ("D.8 Contract F-08: Document \\& Receipt Attachments (Sprint 2)", "docs/sprints/sprint-2/f-08-attachments.md"),
-        ("D.9 Contract F-09 (Part 1): Search \\& Server-Side Filtering (Sprint 3)", "docs/sprints/sprint-3/f-09-search-filter.md"),
-        ("D.10 Contract F-09 (Part 2): Expense Reporting Aggregation (Sprint 3)", "docs/sprints/sprint-3/f-09-reporting.md"),
-        ("D.11 Contract F-10: Admin Role \\& Assignment Management (Sprint 3)", "docs/sprints/sprint-3/f-10-admin-management.md"),
-        ("D.12 Contract F-11: System Hardening, NFR Verification \\& Deployment (Sprint 3)", "docs/sprints/sprint-3/f-11-hardening-deployment.md"),
+        ("D.4 Approved Change Record CR-04: Dynamic Reviewer Assignment (Lab 7)", "docs/labs/lab-07/contract-revision.md"),
+        ("D.5 Approved Change Record CR-05: Lifecycle Extension (Sprint 2)", "docs/sprints/sprint-2/cr-05-lifecycle-change.md"),
+        ("D.6 Contract F-05: Read-Only Approval History \\& Audit View (Sprint 2)", "docs/sprints/sprint-2/f-05-audit-view.md"),
+        ("D.7 Contract F-06: Return for Revision \\& Resubmission (Sprint 2)", "docs/sprints/sprint-2/f-06-return-resubmit.md"),
+        ("D.8 Contract F-07: Multi-Stage Approval Workflow (Sprint 2)", "docs/sprints/sprint-2/f-07-multistage.md"),
+        ("D.9 Contract F-08: Document \\& Receipt Attachments (Sprint 2)", "docs/sprints/sprint-2/f-08-attachments.md"),
+        ("D.10 Contract F-09 (Part 1): Search \\& Server-Side Filtering (Sprint 3)", "docs/sprints/sprint-3/f-09-search-filter.md"),
+        ("D.11 Contract F-09 (Part 2): Expense Reporting Aggregation (Sprint 3)", "docs/sprints/sprint-3/f-09-reporting.md"),
+        ("D.12 Contract F-10: Admin Role \\& Assignment Management (Sprint 3)", "docs/sprints/sprint-3/f-10-admin-management.md"),
+        ("D.13 Contract F-11: System Hardening, NFR Verification \\& Deployment (Sprint 3)", "docs/sprints/sprint-3/f-11-hardening-deployment.md"),
     ]
     for title, rel_path in contracts:
         parts.append(rf"\subsection*{{{title}}}")
@@ -877,7 +872,7 @@ def compile_pdf() -> None:
     print(f"Wrote {TEX_PATH} ({len(tex):,} chars)")
 
     cmd = [
-        "pdflatex",
+        "xelatex",
         "-interaction=nonstopmode",
         "-halt-on-error",
         "-jobname",
@@ -887,10 +882,10 @@ def compile_pdf() -> None:
         TEX_PATH,
     ]
     for run_idx in (1, 2):
-        print(f"Running pdflatex pass {run_idx}/2...")
+        print(f"Running xelatex pass {run_idx}/2...")
         proc = subprocess.run(cmd, cwd=OUT_DIR, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if proc.returncode != 0:
-            print("pdflatex FAILED! Tail of stdout:")
+            print("xelatex FAILED! Tail of stdout:")
             print("\n".join(proc.stdout.splitlines()[-60:]))
             sys.exit(proc.returncode)
 
