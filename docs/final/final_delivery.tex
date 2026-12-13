@@ -135,7 +135,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \midrule
 \textbf{Part A} & pp.~\pageref{part:a}--\pageref{part:a:end} & Final Working Product & 35 pts & \texttt{F-01}--\texttt{F-11} completion table, 9-step cross-sprint journey, negative/access matrices, 15 API transcripts \& 10 screenshots (\texttt{EV-F-01}--\texttt{10}) \\
 \textbf{Part B} & pp.~\pageref{part:b}--\pageref{part:b:end} & Engineering Process \& Team Evidence & 15 pts & 3-sprint release table, 2 verbatim PR chains (S1 \#5/PR \#16, S3 \#98/PR \#117), TDD RED/GREEN log, Contribution table, AI-use declaration \\
-\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--D \\
+\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--F \\
 \textbf{Part D} & pp.~\pageref{part:d}--\pageref{part:d:end} & Final QA \& Product DoD & 20 pts & CI \texttt{48754035145} output (19/98 PASS), 2 test excerpts (\texttt{TEST-16.5}, \texttt{TEST-19.1/19.6/19.9}), UAT summary, Defect/Debt register, DoD, Deploy/Setup \\
 \textbf{Part E} & pp.~\pageref{part:e}--\pageref{part:e:end} & Demonstration Video & 10 pts & Video title, Unlisted YouTube URL (\href{https://youtu.be/GrBKqlsTZ3M}{youtu.be/GrBKqlsTZ3M}), assessed release \texttt{v1.0.0-final} (\texttt{2cf8869}), 15-point timestamp index (5:04) \\
 \midrule
@@ -143,7 +143,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \textbf{App.~B} & pp.~\pageref{app:b}--\pageref{app:b:end} & Complete Final Feature Inventory & (Part C) & Full render of \texttt{docs/features.md} (\texttt{F-01}--\texttt{F-11} inventory \& dependency graph) \\
 \textbf{App.~C} & pp.~\pageref{app:c}--\pageref{app:c:end} & Complete Final System-Level SDS & (Part C) & Full render of \texttt{docs/system-sds.md} (architecture, schema, access \& Cloud Run design) \\
 \textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-04} \& \texttt{CR-05} \\
-\textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), UAT pack, \texttt{D-UAT103-01}, \texttt{EV-UAT103-08} re-test \& \texttt{EV-UAT103-14} redeploy transcript \\
+\textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), defect report \texttt{D-UAT103-01}, all 15 verbatim API transcripts (incl.\ \texttt{EV-UAT103-08} re-test), UAT pack \\
 \textbf{App.~F} & pp.~\pageref{app:f}--\pageref{app:f:end} & Checklist, UI \& Migrations & (Part D/\S{}5) & Full render of \texttt{submission-checklist.md} (\#112), \texttt{ui-conventions-checklist.md} (\#78) \& \texttt{migration-note.md} \\
 \midrule
 \textbf{Total} & \textbf{pp.~1--\pageref{LastPage}} & \textbf{Complete Self-Contained Package} & \textbf{100 pts} & \textbf{Single authoritative Contribution, AI-use \& Limitations sections cross-referenced by page} \\
@@ -485,61 +485,61 @@ Captured via Playwright (\code{e2e/final-journeys.spec.ts}, 3/3 PASS in 25.9s) a
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-01-returned-stage1.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-01-returned-stage1.png}}
   \caption{\textbf{EV-F-01:} F-06 (\code{AC-14.1}) | Role: \code{REVIEWER} (\code{manager.hybrid}) | Stage-1 reviewer returns high-value request (\code{REQ-20261210-0008}, 8,500 THB) with mandatory comment; status transitions to \code{RETURNED}.}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-02-resubmitted-attachment.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-02-resubmitted-attachment.png}}
   \caption{\textbf{EV-F-02:} F-06 (\code{AC-14.2}, \code{14.4}), F-08 (\code{AC-16.1}, \code{16.3}) | Role: \code{REQUESTER} (\code{oum.requester}) | Owner edits amount to 8,600.00 THB, resubmits to \code{PENDING}, and uploads synthetic PNG receipt \code{vendor-receipt-e2e.png}.}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-03-stage1-pending-stage2.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-03-stage1-pending-stage2.png}}
   \caption{\textbf{EV-F-03:} F-07 (\code{AC-15.1}, \code{15.2}) | Role: \code{REVIEWER} (\code{manager.hybrid}) | Stage-1 approval of high-value request (> 5,000 THB) transitions status to \code{PENDING\_STAGE2} with \code{Stage 2 / 2} badge.}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-04-admin-reassign-stage2.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-04-admin-reassign-stage2.png}}
   \caption{\textbf{EV-F-04:} F-10 (\code{AC-18.2}, \code{18.4}), \#78 | Role: \code{ADMIN} (\code{admin@cpe334.local}) | Admin lists users (no \code{passwordHash}) and reassigns Stage-2 active request to \code{finance.reviewer} with confirmation banner.}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-05-stage2-approved-audit.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-05-stage2-approved-audit.png}}
   \caption{\textbf{EV-F-05:} F-07 (\code{AC-15.3}), F-05 (\code{AC-13.1}, \code{13.2}), F-10 | Role: \code{REVIEWER} (\code{finance.reviewer}) | Stage-2 final approval yields \code{APPROVED}; chronological timeline displays \code{SUBMITTED}, \code{RETURNED}, \code{RESUBMITTED}, \code{APPROVED} (st1), \code{ADMIN\_REASSIGNED}, and \code{APPROVED} (st2).}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-06-filter-summary-persisted.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-06-filter-summary-persisted.png}}
   \caption{\textbf{EV-F-06:} F-03, F-09 (\code{AC-17.1}..17.7), NFR-03 | Role: \code{REQUESTER} (\code{oum.requester}) | Filtered URL (\code{?status=APPROVED\&category=SOFTWARE}) and server-aggregated \code{SummaryCard} survive full browser reload.}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-07-validation-rejection.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-07-validation-rejection.png}}
   \caption{\textbf{EV-F-07:} F-02 (\code{AC-02}), BR-04, NFR-04 | Role: \code{REQUESTER} | Boundary validation rejects amount \code{0} near field in UI, backed by API \code{400 VALIDATION\_ERROR} (\code{API-E2E05-01}).}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-08-access-403-forbidden.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-08-access-403-forbidden.png}}
   \caption{\textbf{EV-F-08:} F-10 (\code{AC-18.1}), BR-05, \#78 | Role: \code{REQUESTER} | Non-admin navigating to \code{/admin} receives role-aware \code{403 --- Forbidden} UI, backed by API \code{403 FORBIDDEN} (\code{API-E2E06-03}).}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-09-self-approval-blocked.png}}
+  \fbox{\includegraphics[width=0.90\textwidth,height=0.35\textheight,keepaspectratio]{evidence/EV-F-09-self-approval-blocked.png}}
   \caption{\textbf{EV-F-09:} F-04 (\code{AC-07}), BR-01 | Role: \code{REVIEWER} (\code{manager.hybrid}, owner) | Reviewer attempting to approve own request is blocked by backend \code{403 SELF\_APPROVAL\_NOT\_ALLOWED} (\code{API-E2E06-06}).}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[height=0.78\textheight,width=0.92\textwidth,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/evidence/EV-F-10-mobile-360px.png}}
+  \fbox{\includegraphics[height=0.78\textheight,width=0.92\textwidth,keepaspectratio]{evidence/EV-F-10-mobile-360px.png}}
   \caption{\textbf{EV-F-10:} \#78 Responsive Layout | Role: \code{REQUESTER} | 360$\times$740 px mobile viewport on \code{/requests/my} verified with zero horizontal overflow (\code{scrollWidth <= clientWidth + 2}).}
 \end{figure}
 
@@ -1764,8 +1764,8 @@ F-01 (Auth & Session)
 
 \begin{figure}[H]
   \centering
-  \fbox{\includegraphics[width=0.94\textwidth,height=0.38\textheight,keepaspectratio]{C:/Users/HP/Desktop/Uni code/CPE334/cpe334-approval-system/docs/final/architecture-diagram.png}}
-  \caption{\textbf{System Architecture Diagram:} Three-tier deployment across React 19 client, Express/TypeScript API on Google Cloud Run (\texttt{sd3cdaba1}), Prisma ORM, and Cloud SQL PostgreSQL 17 with Secret Manager, Artifact Registry, Cloud Run migration job, and keyless GitHub Actions WIF.}
+  \fbox{\includegraphics[width=0.94\textwidth,height=0.38\textheight,keepaspectratio]{architecture-diagram.png}}
+  \caption{\textbf{System Architecture Diagram:} Three-tier deployment across React 19 client, Express/TypeScript API on Google Cloud Run (\texttt{sd3cdaba1}), Prisma ORM, and Cloud SQL PostgreSQL 17 with Secret Manager, Artifact Registry, Cloud Run migration job, and keyless GitHub Actions WIF. Interactive companion: \texttt{docs/final/architecture.html} (open in a browser --- pick a flow tab and step through the Request Lifecycle / Deploy Pipeline flows; text companion \texttt{architecture.md} with Mermaid sequence flows).}
 \end{figure}
 
 \begin{quote}\small\itshape \textbf{Project:} CPE 334 - Workflow and Approval System (Theme 5)\end{quote}
@@ -4790,7 +4790,377 @@ Step 2 $\to$ {\ttfamily 200} {\ttfamily \{"data":\allowbreak{}\{"attachments":\a
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{E.3 Verbatim Re-Test Transcript: EV-UAT103-08 (Attachment Fix Verified on 2cf8869)}
+\subsection*{E.3 Case UAT103-01 API Transcript: Session Lifecycle}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-01 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:38:30--14:41:39 \\
+Result & PASS (API); browser sub-steps pending \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+[14:38:30 ICT] anon GET /api/health -> 200
+{"status":"ok","commit":"a20677822c2efa341a97e5fca2db2c81d6a89a0d","timestamp":"2026-12-11T07:38:30.455Z"}
+
+# step 1 -- logged out
+[14:41:28 ICT] anon GET /api/requests/my -> 401
+{"error":{"code":"UNAUTHORIZED","message":"Authentication is required."}}
+[14:41:28 ICT] anon GET /api/auth/me -> 401
+{"error":{"code":"UNAUTHORIZED","message":"Authentication is required."}}
+
+# step 2 -- login Requester
+[14:41:30 ICT] req POST /api/auth/login email=oum.requester@cpe334.local -> 200
+{"data":{"user":{"id":"f967243b-5527-4378-b45a-99532f5152f5","email":"oum.requester@cpe334.local","name":"Oum Requester","role":"REQUESTER"}}}
+
+# step 3/4 -- same session, /me has no passwordHash (grep count = 0)
+[14:41:30 ICT] req GET /api/auth/me -> 200
+{"data":{"user":{"id":"f967243b-5527-4378-b45a-99532f5152f5","email":"oum.requester@cpe334.local","name":"Oum Requester","role":"REQUESTER"}}}
+passwordHash occurrences: 0
+[14:41:31 ICT] req GET /api/requests/my -> 200   (list returned; body omitted)
+
+# step 5 -- logout
+[14:41:39 ICT] req POST /api/auth/logout -> 200
+{"data":{"message":"Logged out."}}
+session cookie present in jar after logout: 0
+[14:41:39 ICT] req GET /api/auth/me -> 401
+{"error":{"code":"UNAUTHORIZED","message":"Authentication is required."}}
+[14:41:39 ICT] req GET /api/requests/my -> 401
+{"error":{"code":"UNAUTHORIZED","message":"Authentication is required."}}
+\end{lstlisting}
+
+Pending in a browser: logged-out {\ttfamily /\allowbreak{}requests/\allowbreak{}my} shows login; login lands on My Requests; reload keeps the session.
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.4 Case UAT103-02 API Transcript: Request Creation}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-02 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:41:52--14:42:02 \\
+Result & PASS \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# My Requests count before create: not captured (tester-side query error); count after create: 20 (below)
+[14:41:52 ICT] req POST /api/requests body={"title":"UAT103 laptop for finance team","amount":"1500.00","category":"EQUIPMENT","description":"UAT103 case 02 synthetic"} -> 201
+{"data":{"request":{"id":"15b3cf73-c3a4-47ab-b145-30eb6860c376","requestNo":"REQ-20261211-0001","title":"UAT103 laptop for finance team","amount":"1500.00","category":"EQUIPMENT","description":"UAT103 case 02 synthetic","status":"PENDING","stage":1,"requesterId":"f967243b-5527-4378-b45a-99532f5152f5","assignedReviewerId":"7e47dab2-eaef-43d7-ba89-885251be0234","createdAt":"2026-12-11T07:41:52.643Z","updatedAt":"2026-12-11T07:41:52.643Z","requester":{"id":"f967243b-5527-4378-b45a-99532f5152f5","email":"oum.requester@cpe334.local","name":"Oum Requester","role":"REQUESTER"},"assignedReviewer":{"id":"7e47dab2-eaef-43d7-ba89-885251be0234","email":"t.reviewer@cpe334.local","name":"T Reviewer","role":"REVIEWER"}}}}
+
+[14:41:52 ICT] req GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376 -> 200   (fields)
+{"requestNo":"REQ-20261211-0001","status":"PENDING","assignee":{"id":"7e47dab2-eaef-43d7-ba89-885251be0234","email":"t.reviewer@cpe334.local","name":"T Reviewer","role":"REVIEWER"}}
+
+[14:41:52 ICT] req GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/history -> 200
+{"requestId":"15b3cf73-c3a4-47ab-b145-30eb6860c376","histories":[{"id":"8fccc481-92db-4f48-8729-1e0f9ba2a99b","requestId":"15b3cf73-c3a4-47ab-b145-30eb6860c376","actorId":"f967243b-5527-4378-b45a-99532f5152f5","action":"SUBMITTED","stage":1,"comment":null,"createdAt":"2026-12-11T07:41:52.643Z","actor":{"id":"f967243b-5527-4378-b45a-99532f5152f5","email":"oum.requester@cpe334.local","name":"Oum Requester","role":"REQUESTER"}}]}
+
+[14:42:02 ICT] req GET /api/requests/my -> 200   (fields)
+{"count":20,"top":{"requestNo":"REQ-20261211-0001","title":"UAT103 laptop for finance team","status":"PENDING","amount":"1500.00"}}
+\end{lstlisting}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.5 Case UAT103-03 API Transcript: Boundary Rejection}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-03 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:42:03 \\
+Result & PASS (API); browser sub-step pending \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# My Requests count before: 20
+[14:42:03 ICT] req POST /api/requests body={"title":"UAT103 zero amount","amount":"0","category":"EQUIPMENT","description":"UAT103 case 03"} -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Request payload is invalid.","details":[{"path":"amount","message":"Amount must be greater than 0 and at most 9,999,999,999.99."}]}}
+[14:42:03 ICT] req POST /api/requests body={"title":"AB","amount":"100.00","category":"EQUIPMENT","description":"UAT103 case 03"} -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Request payload is invalid.","details":[{"path":"title","message":"Title must contain at least 3 characters."}]}}
+[14:42:03 ICT] req POST /api/requests body={"title":"UAT103 empty desc","amount":"100.00","category":"EQUIPMENT","description":""} -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Request payload is invalid.","details":[{"path":"description","message":"Description is required."}]}}
+[14:42:03 ICT] req POST /api/requests body={"title":"UAT103 bad category","amount":"100.00","category":"FOOD","description":"UAT103 case 03"} -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Request payload is invalid.","details":[{"path":"category","message":"Invalid enum value. Expected 'EQUIPMENT' | 'TRAVEL' | 'SOFTWARE' | 'SUPPLIES', received 'FOOD'"}]}}
+[14:42:03 ICT] req GET /api/requests/my -> 200   (fields)
+{"count":20}
+\end{lstlisting}
+
+Pending in a browser: the New Request form blocks an empty description.
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.6 Case UAT103-04 API Transcript: Data Isolation}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-04 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:42:11--14:42:18 \\
+Result & PASS (API) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+[14:42:11 ICT] revB POST /api/requests body={"title":"UAT103 owner only check","amount":"500.00","category":"TRAVEL","description":"UAT103 case 04 synthetic"} -> 201   (fields)
+{"id":"239d0e7d-f53d-4cc9-be27-60fbaa8c5f96","requestNo":"REQ-20261211-0002","status":"PENDING","assignee":"t.reviewer@cpe334.local"}
+
+# Requester (not owner, not assignee)
+[14:42:12 ICT] req GET /api/requests/239d0e7d-f53d-4cc9-be27-60fbaa8c5f96 -> 403
+{"error":{"code":"ACCESS_DENIED","message":"You do not have permission to view this request."}}
+[14:42:12 ICT] req GET /api/requests/239d0e7d-f53d-4cc9-be27-60fbaa8c5f96/history -> 403
+{"error":{"code":"ACCESS_DENIED","message":"You do not have permission to view this request."}}
+[14:42:12 ICT] req GET /api/requests/239d0e7d-f53d-4cc9-be27-60fbaa8c5f96/attachments -> 403
+{"error":{"code":"ACCESS_DENIED","message":"You do not have permission to view attachments for this request."}}
+
+# Owner afterwards
+[14:42:18 ICT] revB GET /api/requests/239d0e7d-f53d-4cc9-be27-60fbaa8c5f96 -> 200   (fields)
+{"requestNo":"REQ-20261211-0002","status":"PENDING","title":"UAT103 owner only check","amount":"500.00","assignee":"t.reviewer@cpe334.local"}
+\end{lstlisting}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.7 Case UAT103-05 API Transcript: Assigned-Only Queue}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-05 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:42:12--14:42:13 \\
+Result & PASS (API) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# Case-02 request id 15b3cf73-... (REQ-20261211-0001), assignee t.reviewer
+[14:42:12 ICT] revB GET /api/requests/pending -> 200   (fields)
+{"count":1,"hasCase02":0,"case02":[]}
+[14:42:13 ICT] revC GET /api/requests/pending -> 200   (fields)
+{"count":0,"hasCase02":0,"case02":[]}
+[14:42:13 ICT] revA GET /api/requests/pending -> 200   (fields)
+{"count":17,"hasCase02":1,"case02":[{"requestNo":"REQ-20261211-0001","status":"PENDING","stage":1}]}
+\end{lstlisting}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.8 Case UAT103-06 API Transcript: Return \& Resubmit}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-06 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:42:26--14:42:27 \\
+Result & PASS (API) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# step 1 -- assignee returns
+[14:42:26 ICT] revA POST /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/return body={"comment":"UAT103 please revise description"} -> 200   (fields)
+{"status":"RETURNED","stage":1}
+[14:42:26 ICT] req GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376 -> 200   (fields)
+{"status":"RETURNED","history":[{"action":"SUBMITTED","by":"oum.requester@cpe334.local","comment":null},{"action":"RETURNED","by":"t.reviewer@cpe334.local","comment":"UAT103 please revise description"}]}
+
+# step 2 -- requester edits and resubmits
+[14:42:26 ICT] req POST /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/resubmit body={"title":"UAT103 laptop for finance team","amount":"1600.00","category":"EQUIPMENT","description":"UAT103 revised"} -> 200   (fields)
+{"status":"PENDING","stage":1,"amount":"1600.00","description":"UAT103 revised"}
+[14:42:27 ICT] req GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376 -> 200   (fields)
+{"r":{"requestNo":"REQ-20261211-0001","status":"PENDING","amount":"1600.00","description":"UAT103 revised","assignee":"t.reviewer@cpe334.local"},"history":[{"action":"SUBMITTED","by":"oum.requester@cpe334.local","comment":null},{"action":"RETURNED","by":"t.reviewer@cpe334.local","comment":"UAT103 please revise description"},{"action":"RESUBMITTED","by":"oum.requester@cpe334.local","comment":null}]}
+[14:42:27 ICT] revA GET /api/requests/pending -> 200   (fields: this request only)
+[{"requestNo":"REQ-20261211-0001","status":"PENDING","amount":"1600.00"}]
+\end{lstlisting}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.9 Case UAT103-07 API Transcript: Multi-Stage Approval}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-07 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:42:35--14:42:44 \\
+Result & PASS (API) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# step 1
+[14:42:35 ICT] req POST /api/requests body={"title":"UAT103 stage2 equipment","amount":"8600.00","category":"SOFTWARE","description":"UAT103 case 07 synthetic"} -> 201   (fields)
+{"id":"1c8129a6-b1fa-4aea-af9b-536592c8a559","requestNo":"REQ-20261211-0003","status":"PENDING","stage":1,"assignee":"manager.hybrid@cpe334.local"}
+
+# step 2 -- stage-1 assignee approves
+[14:42:35 ICT] revB POST /api/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559/review body={"decision":"APPROVE","comment":"UAT103 stage1 ok"} -> 200   (fields)
+{"status":"PENDING_STAGE2","stage":2}
+[14:42:35 ICT] req GET /api/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559 -> 200   (fields)
+{"status":"PENDING_STAGE2","stage":2,"assignee":"t.reviewer@cpe334.local"}
+
+# step 3 -- admin reassigns stage 2 to finance.reviewer (id eadf53b0-...)
+[14:42:43 ICT] admin GET /api/admin/requests -> 200   (fields: this request only)
+[{"requestNo":"REQ-20261211-0003","status":"PENDING_STAGE2","stage":2}]
+# tester mistake: wrong path, no effect
+[14:42:43 ICT] admin PATCH /api/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559/assignment body={"reviewerId":"eadf53b0-e1d2-4545-baa1-b9de225a17f2","stage":2} -> 404
+{"error":{"code":"NOT_FOUND","message":"Route PATCH /api/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559/assignment was not found."}}
+# clean re-run on the admin route
+[14:42:43 ICT] admin PATCH /api/admin/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559/assignment body={"reviewerId":"eadf53b0-e1d2-4545-baa1-b9de225a17f2","stage":2} -> 200   (fields)
+{"status":"PENDING_STAGE2","stage":2,"assignee":"finance.reviewer@cpe334.local"}
+[14:42:44 ICT] req GET /api/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559 -> 200   (fields)
+{"r":{"status":"PENDING_STAGE2","stage":2,"assignee":"finance.reviewer@cpe334.local"},"last":{"action":"ADMIN_REASSIGNED","by":"admin@cpe334.local","comment":"Admin reassigned to stage 2"}}
+
+# step 4 -- stage-2 reviewer approves
+[14:42:44 ICT] revC POST /api/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559/review body={"decision":"APPROVE","comment":"UAT103 stage2 ok"} -> 200   (fields)
+{"status":"APPROVED","stage":2}
+[14:42:44 ICT] req GET /api/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559 -> 200   (fields)
+{"r":{"requestNo":"REQ-20261211-0003","status":"APPROVED","stage":2},"history":[{"action":"SUBMITTED","stage":1,"by":"oum.requester@cpe334.local","comment":null},{"action":"APPROVED","stage":1,"by":"manager.hybrid@cpe334.local","comment":"UAT103 stage1 ok"},{"action":"ADMIN_REASSIGNED","stage":2,"by":"admin@cpe334.local","comment":"Admin reassigned to stage 2"},{"action":"APPROVED","stage":2,"by":"finance.reviewer@cpe334.local","comment":"UAT103 stage2 ok"}]}
+\end{lstlisting}
+
+Baseline for UAT103-14: REQ-20261211-0003, APPROVED, stage 2, 4 history entries as above.
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.10 Case UAT103-08 API Transcript: Attachment Upload Failure (Round 1)}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-08 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:42:57--14:43:15 \\
+Result & \textbf{FAIL} --- D-UAT103-01 (upload returns 500) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# synthetic file (attached as EV-UAT103-08-synthetic.png)
+EV-UAT103-08-synthetic.png: PNG image data, 1 x 1, 8-bit/color RGBA, non-interlaced, 70 bytes
+sha256 4ff6ab670a58c14270e034e2090d9a432caa263a14e0a25785386b0c12f880b5
+
+# step 1 -- owner (Requester) uploads to own PENDING request REQ-20261211-0001
+[14:42:57 ICT] req POST /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/attachments  multipart file=EV-UAT103-08-synthetic.png;type=image/png -> 500
+{"error":{"code":"INTERNAL_ERROR","message":"An unexpected error occurred."}}
+
+# step 2 -- list (empty) / download not possible (no attachment id)
+[14:42:57 ICT] req GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/attachments -> 200
+{"data":{"attachments":[]}}
+
+# step 3 -- unrelated user: file fetch not possible; request-level checks
+[14:42:57 ICT] revB GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/attachments -> 403
+{"error":{"code":"ACCESS_DENIED","message":"You do not have permission to view attachments for this request."}}
+[14:42:57 ICT] revB GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376 -> 403
+{"error":{"code":"ACCESS_DENIED","message":"You do not have permission to view this request."}}
+
+# retry once with the same PNG under another name
+[14:43:14 ICT] req POST /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/attachments  multipart file=uat103-receipt.png;type=image/png -> 500
+{"error":{"code":"INTERNAL_ERROR","message":"An unexpected error occurred."}}
+
+# control -- wrong type is rejected by validation (so auth, ownership, file, MIME and size checks run normally)
+[14:43:15 ICT] req POST /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/attachments  multipart file=uat103.txt;type=text/plain -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Invalid file type. Allowed formats: PDF, PNG, JPEG.","details":[{"field":"file","code":"INVALID_ATTACHMENT_TYPE"}]}}
+[14:43:15 ICT] req GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/attachments -> 200
+{"data":{"attachments":[]}}
+\end{lstlisting}
+
+Steps 2 (download returns same file) and 3 (unrelated user fetching the file $\to$ 403) could not be executed because no attachment could be created.
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.11 Verbatim Re-Test Transcript: EV-UAT103-08 (Attachment Fix Verified on 2cf8869)}
 
 \begingroup
 \footnotesize
@@ -4848,7 +5218,253 @@ Known limitation disclosed by the Product Team (\#103): attachments are stored o
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{E.4 Verbatim Redeploy Persistence Transcript: EV-UAT103-14 (Cloud Run sd3cdaba1-00018-nm2)}
+\subsection*{E.12 Case UAT103-09 API Transcript: Reject + State Guard}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-09 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:43:35--14:43:36 \\
+Result & PASS (API) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+[14:43:35 ICT] req POST /api/requests body={"title":"UAT103 reject me","amount":"1200.00","category":"SUPPLIES","description":"UAT103 case 09 synthetic"} -> 201   (fields)
+{"id":"acaa540e-8152-4bbf-8f3f-fe4b910f1a6b","requestNo":"REQ-20261211-0005","status":"PENDING","assignee":"manager.hybrid@cpe334.local"}
+[14:43:36 ICT] revB POST /api/requests/acaa540e-8152-4bbf-8f3f-fe4b910f1a6b/review body={"decision":"REJECT","comment":"UAT103 reject-check"} -> 200   (fields)
+{"status":"REJECTED"}
+[14:43:36 ICT] req GET /api/requests/acaa540e-8152-4bbf-8f3f-fe4b910f1a6b -> 200   (fields)
+{"status":"REJECTED","n":2,"history":[{"action":"SUBMITTED","comment":null},{"action":"REJECTED","comment":"UAT103 reject-check"}]}
+# second decision attempts
+[14:43:36 ICT] revB POST /api/requests/acaa540e-8152-4bbf-8f3f-fe4b910f1a6b/review body={"decision":"APPROVE","comment":"UAT103 second decision"} -> 400
+{"error":{"code":"INVALID_STATE_TRANSITION","message":"Request is already REJECTED."}}
+[14:43:36 ICT] revB POST /api/requests/acaa540e-8152-4bbf-8f3f-fe4b910f1a6b/return body={"comment":"UAT103 second decision"} -> 400
+{"error":{"code":"INVALID_STATE_TRANSITION","message":"Request is already REJECTED."}}
+[14:43:36 ICT] req GET /api/requests/acaa540e-8152-4bbf-8f3f-fe4b910f1a6b -> 200   (fields)
+{"status":"REJECTED","n":2}
+\end{lstlisting}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.13 Case UAT103-10 API Transcript: Forbidden Decisions}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-10 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:43:45--14:43:46 \\
+Result & PASS (API) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# (a) Requester attempts review
+[14:43:45 ICT] req POST /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/review body={"decision":"APPROVE","comment":"UAT103 requester attempt"} -> 403
+{"error":{"code":"FORBIDDEN","message":"You do not have permission to perform this action."}}
+
+# (b) Reviewer-B creates own request, then tries to approve it (assigned to t.reviewer)
+[14:43:45 ICT] revB POST /api/requests body={"title":"UAT103 self check","amount":"900.00","category":"EQUIPMENT","description":"UAT103 case 10b synthetic"} -> 201   (fields)
+{"id":"f924f9e9-42fb-4543-b7b0-a0cfb0c5cff7","requestNo":"REQ-20261211-0006","status":"PENDING","assignee":"t.reviewer@cpe334.local"}
+[14:43:46 ICT] revB POST /api/requests/f924f9e9-42fb-4543-b7b0-a0cfb0c5cff7/review body={"decision":"APPROVE","comment":"UAT103 self approve attempt"} -> 403
+{"error":{"code":"SELF_APPROVAL_NOT_ALLOWED","message":"You cannot approve or reject your own request."}}
+
+# (c) Reviewer-C (unrelated) attempts case-02 decision
+[14:43:46 ICT] revC POST /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376/review body={"decision":"APPROVE","comment":"UAT103 unrelated attempt"} -> 403
+{"error":{"code":"ACCESS_DENIED","message":"This request is not assigned to you."}}
+
+# statuses afterwards
+[14:43:46 ICT] req GET /api/requests/15b3cf73-c3a4-47ab-b145-30eb6860c376 -> 200   (fields)
+{"case02":"PENDING","n":3}
+[14:43:46 ICT] revB GET /api/requests/f924f9e9-42fb-4543-b7b0-a0cfb0c5cff7 -> 200   (fields)
+{"case10b":"PENDING","n":1}
+\end{lstlisting}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.14 Case UAT103-11 API Transcript: Filter \& Reporting}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-11 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:43:53--14:43:54 \\
+Result & PASS (API); browser sub-steps pending \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+[14:43:53 ICT] req GET /api/requests/my?category=EQUIPMENT&status=PENDING -> 200   (fields; sum computed in satang from the listed amounts)
+{"count":14,"rows":14,"allMatch":true,"sum":1704663069,"rowsNo":[{"requestNo":"REQ-20261211-0001","amount":"1600.00"},{"requestNo":"REQ-20261127-0002","amount":"1500.00"},{"requestNo":"REQ-20261127-0001","amount":"6000.00"},{"requestNo":"REQ-20261123-0005","amount":"1234567.89"},{"requestNo":"REQ-20261123-0004","amount":"10.00"},{"requestNo":"REQ-20261123-0003","amount":"2097190.01"},{"requestNo":"REQ-20261123-0002","amount":"1234567.89"},{"requestNo":"REQ-20261123-0001","amount":"1234567.89"},{"requestNo":"REQ-20261122-0013","amount":"60.00"},{"requestNo":"REQ-20261122-0009","amount":"1234567.01"},{"requestNo":"REQ-20261122-0006","amount":"250.00"},{"requestNo":"REQ-20261122-0003","amount":"250.00"},{"requestNo":"REQ-20261122-0002","amount":"10000000.00"},{"requestNo":"REQ-20261121-0001","amount":"1500.00"}]}
+[14:43:54 ICT] req GET /api/requests/reports/summary?category=EQUIPMENT&status=PENDING -> 200
+{"count":14,"byStatus":{"PENDING":14},"byCategory":{"EQUIPMENT":14},"amountTotal":"17046630.69"}
+# 1704663069 satang = 17,046,630.69 THB = amountTotal; 14 rows = count
+
+# clear filters
+[14:43:54 ICT] req GET /api/requests/my -> 200   (fields)
+{"count":23}
+[14:43:54 ICT] req GET /api/requests/reports/summary -> 200
+{"count":23,"byStatus":{"PENDING":15,"APPROVED":6,"REJECTED":2},"byCategory":{"EQUIPMENT":20,"SOFTWARE":1,"SUPPLIES":2},"amountTotal":"17064780.69"}
+\end{lstlisting}
+
+Pending in a browser: SummaryCard shows these numbers; filtered URL and results survive a reload; clearing filters restores the full list.
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.15 Case UAT103-12 API Transcript: Admin Management}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-12 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:44:20--14:44:35 \\
+Result & PASS (API); browser sub-step pending; audit visibility needs clarification \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+# (1) users list
+[14:44:20 ICT] admin GET /api/admin/users -> 200   (fields)
+[{"email":"oum.requester@cpe334.local","role":"REQUESTER"},{"email":"t.reviewer@cpe334.local","role":"REVIEWER"},{"email":"manager.hybrid@cpe334.local","role":"REVIEWER"},{"email":"finance.reviewer@cpe334.local","role":"REVIEWER"},{"email":"admin@cpe334.local","role":"ADMIN"}]
+
+# (2) role change and immediate revert (Reviewer-C id eadf53b0-...)
+[14:44:21 ICT] admin PATCH /api/admin/users/eadf53b0-e1d2-4545-baa1-b9de225a17f2/role body={"role":"REQUESTER"} -> 200   (fields)
+{"email":"finance.reviewer@cpe334.local","role":"REQUESTER"}
+[14:44:21 ICT] admin GET /api/admin/users -> 200   (fields: Reviewer-C)
+[{"email":"finance.reviewer@cpe334.local","role":"REQUESTER"}]
+[14:44:21 ICT] revC GET /api/requests/pending -> 403
+{"error":{"code":"FORBIDDEN","message":"You do not have permission to perform this action."}}
+[14:44:21 ICT] admin PATCH /api/admin/users/eadf53b0-e1d2-4545-baa1-b9de225a17f2/role body={"role":"REVIEWER"} -> 200   (fields)
+{"email":"finance.reviewer@cpe334.local","role":"REVIEWER"}
+[14:44:21 ICT] admin GET /api/admin/users -> 200   (fields: Reviewer-C)
+[{"email":"finance.reviewer@cpe334.local","role":"REVIEWER"}]
+[14:44:22 ICT] revC GET /api/requests/pending -> 200   (fields)
+{"count":0}
+
+# (3) reassign pending REQ-20261211-0004 manager.hybrid -> t.reviewer, then revert
+[14:44:33 ICT] req GET /api/requests/024fd642-c09a-48d9-b270-7274441f3c49 -> 200   (fields)
+{"requestNo":"REQ-20261211-0004","status":"PENDING","assignee":"manager.hybrid@cpe334.local"}
+[14:44:33 ICT] admin PATCH /api/admin/requests/024fd642-c09a-48d9-b270-7274441f3c49/assignment body={"reviewerId":"7e47dab2-eaef-43d7-ba89-885251be0234"} -> 200   (fields)
+{"status":"PENDING","assignee":"t.reviewer@cpe334.local"}
+[14:44:33 ICT] revA GET /api/requests/pending -> 200   (fields)
+{"inRevAQueue":1}
+[14:44:34 ICT] revB GET /api/requests/pending -> 200   (fields)
+{"inRevBQueue":0}
+[14:44:34 ICT] admin PATCH /api/admin/requests/024fd642-c09a-48d9-b270-7274441f3c49/assignment body={"reviewerId":"1b4cd52d-a70f-4f23-82f7-bdb0cc27d643"} -> 200   (fields)
+{"status":"PENDING","assignee":"manager.hybrid@cpe334.local"}
+[14:44:34 ICT] req GET /api/requests/024fd642-c09a-48d9-b270-7274441f3c49 -> 200   (fields)
+{"r":{"status":"PENDING","assignee":"manager.hybrid@cpe334.local"},"history":[{"action":"SUBMITTED","by":"oum.requester@cpe334.local"},{"action":"ADMIN_REASSIGNED","by":"admin@cpe334.local"},{"action":"ADMIN_REASSIGNED","by":"admin@cpe334.local"}]}
+
+# (4) reassign terminal (APPROVED) REQ-20261211-0003
+[14:44:34 ICT] admin PATCH /api/admin/requests/1c8129a6-b1fa-4aea-af9b-536592c8a559/assignment body={"reviewerId":"7e47dab2-eaef-43d7-ba89-885251be0234"} -> 400
+{"error":{"code":"INVALID_STATE_TRANSITION","message":"Request is already APPROVED."}}
+
+# (5) admin attempts a decision
+[14:44:34 ICT] admin POST /api/requests/024fd642-c09a-48d9-b270-7274441f3c49/review body={"decision":"APPROVE","comment":"UAT103 admin attempt"} -> 403
+{"error":{"code":"FORBIDDEN","message":"You do not have permission to perform this action."}}
+[14:44:35 ICT] req GET /api/requests/024fd642-c09a-48d9-b270-7274441f3c49 -> 200   (fields)
+{"status":"PENDING","n":3}
+
+# (6) non-admins on the admin API
+[14:44:35 ICT] req GET /api/admin/users -> 403
+{"error":{"code":"FORBIDDEN","message":"You do not have permission to perform this action."}}
+[14:44:35 ICT] revA GET /api/admin/users -> 403
+{"error":{"code":"FORBIDDEN","message":"You do not have permission to perform this action."}}
+\end{lstlisting}
+
+All changes reverted: Reviewer-C is {\ttfamily REVIEWER}; REQ-20261211-0004 is assigned to {\ttfamily manager.\allowbreak{}hybrid}.
+Step 2 "audit entries appear": no page or endpoint shows role-change audit entries. Product Team clarification 4 (https:/\allowbreak{}/\allowbreak{}github.com/\allowbreak{}ssiriwan/\allowbreak{}cpe334-approval-system/\allowbreak{}issues/\allowbreak{}103\#issuecomment-7614135645): the final release has no audit view for role changes; verify via the users list (done above) and record this as the actual, not a failure.
+Pending in a browser: non-admin opening {\ttfamily /\allowbreak{}admin} sees the forbidden page.
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.16 Case UAT103-13 API Transcript: Decision Validation}
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{4.93cm}L{12.19cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Value} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Case & UAT103-13 \\
+Tested release & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} = {\ttfamily a20677822c2efa34\allowbreak{}1a97e5fca2db2c81d6a89a0d} ({\ttfamily /\allowbreak{}api/\allowbreak{}health}) \\
+URL & https:/\allowbreak{}/\allowbreak{}sd3cdaba1-4d7hbszvwq-as.a.run.app \\
+Testers & Chawin, Supichaya (Pangtao team) \\
+Method & Scripted API calls (curl), one cookie session per account; cookies and passwords not recorded \\
+Date /\allowbreak{} time (ICT) & 2026-12-11 14:43:34--14:43:35 \\
+Result & PASS (API) \\
+\end{longtable}
+\endgroup
+
+Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP status}, then the response body. Bodies marked \textit{(fields)} show only the listed fields of the response.
+
+\begin{lstlisting}
+[14:43:34 ICT] req POST /api/requests body={"title":"UAT103 decision check","amount":"800.00","category":"SUPPLIES","description":"UAT103 case 13 synthetic"} -> 201   (fields)
+{"id":"024fd642-c09a-48d9-b270-7274441f3c49","requestNo":"REQ-20261211-0004","status":"PENDING","assignee":"manager.hybrid@cpe334.local"}
+[14:43:35 ICT] revB POST /api/requests/024fd642-c09a-48d9-b270-7274441f3c49/review body={"decision":"REJECT","comment":""} -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Request payload is invalid.","details":[{"path":"comment","message":"A rejection comment of at least 3 characters is required."}]}}
+[14:43:35 ICT] revB POST /api/requests/024fd642-c09a-48d9-b270-7274441f3c49/review body={"decision":"REJECT"} -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Request payload is invalid.","details":[{"path":"comment","message":"A rejection comment of at least 3 characters is required."}]}}
+[14:43:35 ICT] revB POST /api/requests/024fd642-c09a-48d9-b270-7274441f3c49/review body={"decision":"REJECT","comment":"no"} -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Request payload is invalid.","details":[{"path":"comment","message":"A rejection comment of at least 3 characters is required."}]}}
+[14:43:35 ICT] req GET /api/requests/024fd642-c09a-48d9-b270-7274441f3c49 -> 200   (fields)
+{"status":"PENDING","history":["SUBMITTED"]}
+\end{lstlisting}
+
+\vspace{4pt}\hrule height 0.6pt\vspace{4pt}
+
+\subsection*{E.17 Verbatim Redeploy Persistence Transcript: EV-UAT103-14 (Cloud Run sd3cdaba1-00018-nm2)}
 
 \begingroup
 \footnotesize
@@ -4892,7 +5508,7 @@ Each call: {\ttfamily [time ICT] account METHOD path [body] -\allowbreak{}> HTTP
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{E.5 Independent UAT Tester Pack (Case Specifications UAT103-01..14)}
+\subsection*{E.18 Independent UAT Tester Pack (Case Specifications UAT103-01..14)}
 
 \begin{quote}\small\itshape \textbf{Product Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{UAT Team (executing these cases):} Pangtao team ({\ttfamily yakginmomo/\allowbreak{}pangtao}) --- independent tester for the final release\end{quote}

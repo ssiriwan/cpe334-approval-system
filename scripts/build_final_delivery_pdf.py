@@ -527,13 +527,14 @@ def render_evidence_gallery() -> str:
     ]
 
     for ev_id, rel_img, caption, opts in figures:
-        abs_img = os.path.join(BASE_DIR, rel_img).replace("\\", "/")
+        abs_img = os.path.join(BASE_DIR, rel_img)
         if not os.path.exists(abs_img):
             raise FileNotFoundError(f"Missing evidence image: {abs_img}")
+        tex_img = os.path.relpath(abs_img, OUT_DIR).replace("\\", "/")
         blocks.append(
             f"""\\begin{{figure}}[H]
   \\centering
-  \\fbox{{\\includegraphics[{opts}]{{{abs_img}}}}}
+  \\fbox{{\\includegraphics[{opts}]{{{tex_img}}}}}
   \\caption{{\\textbf{{{ev_id}:}} {caption}}}
 \\end{{figure}}"""
         )
@@ -713,7 +714,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \midrule
 \textbf{Part A} & pp.~\pageref{part:a}--\pageref{part:a:end} & Final Working Product & 35 pts & \texttt{F-01}--\texttt{F-11} completion table, 9-step cross-sprint journey, negative/access matrices, 15 API transcripts \& 10 screenshots (\texttt{EV-F-01}--\texttt{10}) \\
 \textbf{Part B} & pp.~\pageref{part:b}--\pageref{part:b:end} & Engineering Process \& Team Evidence & 15 pts & 3-sprint release table, 2 verbatim PR chains (S1 \#5/PR \#16, S3 \#98/PR \#117), TDD RED/GREEN log, Contribution table, AI-use declaration \\
-\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--D \\
+\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--F \\
 \textbf{Part D} & pp.~\pageref{part:d}--\pageref{part:d:end} & Final QA \& Product DoD & 20 pts & CI \texttt{48754035145} output (19/98 PASS), 2 test excerpts (\texttt{TEST-16.5}, \texttt{TEST-19.1/19.6/19.9}), UAT summary, Defect/Debt register, DoD, Deploy/Setup \\
 \textbf{Part E} & pp.~\pageref{part:e}--\pageref{part:e:end} & Demonstration Video & 10 pts & Video title, Unlisted YouTube URL (\href{https://youtu.be/GrBKqlsTZ3M}{youtu.be/GrBKqlsTZ3M}), assessed release \texttt{v1.0.0-final} (\texttt{2cf8869}), 15-point timestamp index (5:04) \\
 \midrule
@@ -721,7 +722,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \textbf{App.~B} & pp.~\pageref{app:b}--\pageref{app:b:end} & Complete Final Feature Inventory & (Part C) & Full render of \texttt{docs/features.md} (\texttt{F-01}--\texttt{F-11} inventory \& dependency graph) \\
 \textbf{App.~C} & pp.~\pageref{app:c}--\pageref{app:c:end} & Complete Final System-Level SDS & (Part C) & Full render of \texttt{docs/system-sds.md} (architecture, schema, access \& Cloud Run design) \\
 \textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-04} \& \texttt{CR-05} \\
-\textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), UAT pack, \texttt{D-UAT103-01}, \texttt{EV-UAT103-08} re-test \& \texttt{EV-UAT103-14} redeploy transcript \\
+\textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), defect report \texttt{D-UAT103-01}, all 15 verbatim API transcripts (incl.\ \texttt{EV-UAT103-08} re-test), UAT pack \\
 \textbf{App.~F} & pp.~\pageref{app:f}--\pageref{app:f:end} & Checklist, UI \& Migrations & (Part D/\S{}5) & Full render of \texttt{submission-checklist.md} (\#112), \texttt{ui-conventions-checklist.md} (\#78) \& \texttt{migration-note.md} \\
 \midrule
 \textbf{Total} & \textbf{pp.~1--\pageref{LastPage}} & \textbf{Complete Self-Contained Package} & \textbf{100 pts} & \textbf{Single authoritative Contribution, AI-use \& Limitations sections cross-referenced by page} \\
@@ -798,13 +799,14 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
 
     # ---------------- APPENDIX C: SYSTEM SDS ----------------
     parts.append(r"\appendixheader{Appendix C: Complete Final System-Level SDS}{docs/system-sds.md}\label{app:c}")
-    arch_png = os.path.join(BASE_DIR, "docs", "final", "architecture-diagram.png").replace("\\", "/")
+    arch_png = os.path.join(BASE_DIR, "docs", "final", "architecture-diagram.png")
     if os.path.exists(arch_png):
+        tex_arch = os.path.relpath(arch_png, OUT_DIR).replace("\\", "/")
         parts.append(
             f"""\\begin{{figure}}[H]
   \\centering
-  \\fbox{{\\includegraphics[width=0.94\\textwidth,height=0.38\\textheight,keepaspectratio]{{{arch_png}}}}}
-  \\caption{{\\textbf{{System Architecture Diagram:}} Three-tier deployment across React 19 client, Express/TypeScript API on Google Cloud Run (\\texttt{{sd3cdaba1}}), Prisma ORM, and Cloud SQL PostgreSQL 17 with Secret Manager, Artifact Registry, Cloud Run migration job, and keyless GitHub Actions WIF.}}
+  \\fbox{{\\includegraphics[width=0.94\\textwidth,height=0.38\\textheight,keepaspectratio]{{{tex_arch}}}}}
+  \\caption{{\\textbf{{System Architecture Diagram:}} Three-tier deployment across React 19 client, Express/TypeScript API on Google Cloud Run (\\texttt{{sd3cdaba1}}), Prisma ORM, and Cloud SQL PostgreSQL 17 with Secret Manager, Artifact Registry, Cloud Run migration job, and keyless GitHub Actions WIF. Interactive companion: \\texttt{{docs/final/architecture.html}} (open in a browser --- pick a flow tab and step through the Request Lifecycle / Deploy Pipeline flows; text companion \\texttt{{architecture.md}} with Mermaid sequence flows).}}
 \\end{{figure}}"""
         )
     parts.append(parse_markdown_to_latex(read_doc("docs/system-sds.md"), section_offset=1))
@@ -842,9 +844,22 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
     uat_docs = [
         ("E.1 Signed Independent UAT Execution Log (Chawin \\& Supichaya, 11 Dec 2026)", "docs/final/uat-103-execution-log.md"),
         ("E.2 Independent UAT Defect Report D-UAT103-01 (Issue \\#127 --- Fixed in PR \\#128)", "docs/final/evidence/uat103/D-UAT103-01-issue.md"),
-        ("E.3 Verbatim Re-Test Transcript: EV-UAT103-08 (Attachment Fix Verified on 2cf8869)", "docs/final/evidence/uat103/EV-UAT103-08-retest-api.md"),
-        ("E.4 Verbatim Redeploy Persistence Transcript: EV-UAT103-14 (Cloud Run sd3cdaba1-00018-nm2)", "docs/final/evidence/uat103/EV-UAT103-14-api.md"),
-        ("E.5 Independent UAT Tester Pack (Case Specifications UAT103-01..14)", "docs/final/uat-103-tester-pack.md"),
+        ("E.3 Case UAT103-01 API Transcript: Session Lifecycle", "docs/final/evidence/uat103/EV-UAT103-01-api.md"),
+        ("E.4 Case UAT103-02 API Transcript: Request Creation", "docs/final/evidence/uat103/EV-UAT103-02-api.md"),
+        ("E.5 Case UAT103-03 API Transcript: Boundary Rejection", "docs/final/evidence/uat103/EV-UAT103-03-api.md"),
+        ("E.6 Case UAT103-04 API Transcript: Data Isolation", "docs/final/evidence/uat103/EV-UAT103-04-api.md"),
+        ("E.7 Case UAT103-05 API Transcript: Assigned-Only Queue", "docs/final/evidence/uat103/EV-UAT103-05-api.md"),
+        ("E.8 Case UAT103-06 API Transcript: Return \\& Resubmit", "docs/final/evidence/uat103/EV-UAT103-06-api.md"),
+        ("E.9 Case UAT103-07 API Transcript: Multi-Stage Approval", "docs/final/evidence/uat103/EV-UAT103-07-api.md"),
+        ("E.10 Case UAT103-08 API Transcript: Attachment Upload Failure (Round 1)", "docs/final/evidence/uat103/EV-UAT103-08-api.md"),
+        ("E.11 Verbatim Re-Test Transcript: EV-UAT103-08 (Attachment Fix Verified on 2cf8869)", "docs/final/evidence/uat103/EV-UAT103-08-retest-api.md"),
+        ("E.12 Case UAT103-09 API Transcript: Reject + State Guard", "docs/final/evidence/uat103/EV-UAT103-09-api.md"),
+        ("E.13 Case UAT103-10 API Transcript: Forbidden Decisions", "docs/final/evidence/uat103/EV-UAT103-10-api.md"),
+        ("E.14 Case UAT103-11 API Transcript: Filter \\& Reporting", "docs/final/evidence/uat103/EV-UAT103-11-api.md"),
+        ("E.15 Case UAT103-12 API Transcript: Admin Management", "docs/final/evidence/uat103/EV-UAT103-12-api.md"),
+        ("E.16 Case UAT103-13 API Transcript: Decision Validation", "docs/final/evidence/uat103/EV-UAT103-13-api.md"),
+        ("E.17 Verbatim Redeploy Persistence Transcript: EV-UAT103-14 (Cloud Run sd3cdaba1-00018-nm2)", "docs/final/evidence/uat103/EV-UAT103-14-api.md"),
+        ("E.18 Independent UAT Tester Pack (Case Specifications UAT103-01..14)", "docs/final/uat-103-tester-pack.md"),
     ]
     for title, rel_path in uat_docs:
         parts.append(rf"\subsection*{{{title}}}")
