@@ -1,0 +1,903 @@
+r"""
+CPE 334 Final Project Delivery — Self-Contained LaTeX PDF Builder (Issue #107)
+
+Assembles Parts A–E and Appendices A–F directly from repository Markdown
+sources and PNG evidence screenshots into a clean, publication-grade LaTeX
+document with automatic internal page references (\pageref) and compiles via
+pdflatex (2 passes for exact page numbers).
+
+Usage:
+    python scripts/build_final_delivery_pdf.py
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT_DIR = os.path.join(BASE_DIR, "docs", "final")
+TEX_PATH = os.path.join(OUT_DIR, "final_delivery.tex")
+PDF_NAME = "final_sec1_pluakdaeng.pdf"
+
+# Map Unicode characters to safe ASCII for lstlisting code blocks
+CODE_UNICODE_MAP = {
+    "├": "|--",
+    "│": "|",
+    "─": "-",
+    "└": "+--",
+    "┌": "+",
+    "┐": "+",
+    "┘": "+",
+    "┬": "+",
+    "┴": "+",
+    "┼": "+",
+    "►": ">",
+    "◄": "<",
+    "▼": "v",
+    "▲": "^",
+    "→": "->",
+    "←": "<-",
+    "↔": "<->",
+    "⇒": "=>",
+    "✓": "[PASS]",
+    "✔": "[PASS]",
+    "✅": "[PASS]",
+    "❌": "[FAIL]",
+    "≥": ">=",
+    "≤": "<=",
+    "≠": "!=",
+    "·": "*",
+    "•": "*",
+    "—": "--",
+    "–": "-",
+    "…": "...",
+    "’": "'",
+    "‘": "'",
+    "“": '"',
+    "”": '"',
+    "☑": "[x]",
+    "☐": "[ ]",
+    "\u00a0": " ",
+    "\u200b": "",
+    "ปลวกแดง": "Pluak Daeng",
+    "ทีมปลวกแดง": "Team Pluak Daeng",
+}
+
+# Map Unicode characters to safe LaTeX for prose / tables
+PROSE_UNICODE_MAP = {
+    "Pluak Daeng (ปลวกแดง)": "Pluak Daeng",
+    "ปลวกแดง": "Pluak Daeng",
+    "ทีมปลวกแดง": "Team Pluak Daeng",
+    "§": r"\S{}",
+    "✓": r"\checkmark{}",
+    "✔": r"\checkmark{}",
+    "✅": r"\checkmark{}",
+    "❌": r"$\times$",
+    "☑": r"$\boxtimes$",
+    "☐": r"$\square$",
+    "→": r"$\to$",
+    "←": r"$\leftarrow$",
+    "↔": r"$\leftrightarrow$",
+    "⇒": r"$\Rightarrow$",
+    "≥": r"$\ge$",
+    "≤": r"$\le$",
+    "≠": r"$\ne$",
+    "·": r"$\cdot$",
+    "•": r"$\bullet$",
+    "—": "---",
+    "–": "--",
+    "…": r"\ldots{}",
+    "’": "'",
+    "‘": "`",
+    "“": "``",
+    "”": "''",
+    "\u00a0": " ",
+    "\u200b": "",
+    "├": "|--",
+    "│": "|",
+    "─": "-",
+    "└": "+--",
+    "►": "$>$",
+}
+
+
+def sanitize_code_line(line: str) -> str:
+    """Convert non-ASCII characters in verbatim code blocks to clean ASCII."""
+    for src, dst in CODE_UNICODE_MAP.items():
+        line = line.replace(src, dst)
+    # Strip any remaining non-ASCII safely so pdflatex never errors
+    return "".join(ch if ord(ch) < 128 else "?" for ch in line)
+
+
+def escape_latex_text(text: str) -> str:
+    """Escape LaTeX special characters and normalize Unicode in prose."""
+    if not text:
+        return ""
+    # Handle Thai / special phrases before character escaping
+    text = text.replace("Pluak Daeng (ปลวกแดง)", "Pluak Daeng")
+    text = text.replace("ทีมปลวกแดง", "Team Pluak Daeng")
+    text = text.replace("ปลวกแดง", "Pluak Daeng")
+    text = text.replace("\\", r"\textbackslash{}")
+
+    specials = [
+        ("&", r"\&"),
+        ("%", r"\%"),
+        ("$", r"\$"),
+        ("#", r"\#"),
+        ("_", r"\_"),
+        ("{", r"\{"),
+        ("}", r"\}"),
+        ("~", r"\textasciitilde{}"),
+        ("^", r"\textasciicircum{}"),
+        ("/", r"/\allowbreak{}"),
+    ]
+    for orig, rep in specials:
+        text = text.replace(orig, rep)
+
+    for orig, rep in PROSE_UNICODE_MAP.items():
+        if orig in ("Pluak Daeng (ปลวกแดง)", "ปลวกแดง", "ทีมปลวกแดง"):
+            continue
+        text = text.replace(orig, rep)
+
+    # Final safety guard against stray non-ASCII symbols
+    cleaned = []
+    for ch in text:
+        if ord(ch) < 128:
+            cleaned.append(ch)
+        else:
+            cleaned.append(" ")
+    return "".join(cleaned)
+
+
+def format_inline_code(code_str: str) -> str:
+    """Render inline code inheriting ambient font size with breakable punctuation."""
+    s = sanitize_code_line(code_str)
+    # Break long 40-char hex SHAs/digests every 16 chars so narrow table cells never overflow
+    s = re.sub(r"([0-9a-f]{16})(?=[0-9a-f]{12,})", r"\1XYZBRKXYZ", s)
+    s = s.replace("\\", r"\textbackslash{}")
+    for orig, rep in [
+        ("{", r"\{"),
+        ("}", r"\}"),
+        ("%", r"\%"),
+        ("#", r"\#"),
+        ("&", r"\&"),
+        ("$", r"\$"),
+        ("~", r"\textasciitilde{}"),
+        ("^", r"\textasciicircum{}"),
+        ("_", r"\_\allowbreak{}"),
+        ("/", r"/\allowbreak{}"),
+        ("-", r"-\allowbreak{}"),
+        (".", r".\allowbreak{}"),
+        (":", r":\allowbreak{}"),
+        (",", r",\allowbreak{}"),
+        ("(", r"(\allowbreak{}"),
+    ]:
+        s = s.replace(orig, rep)
+    s = s.replace("XYZBRKXYZ", r"\allowbreak{}")
+    return rf"{{\ttfamily {s}}}"
+
+
+def escape_href_url(url: str) -> str:
+    """Escape characters that break LaTeX \\href first argument."""
+    return url.replace("%", r"\%").replace("#", r"\#").replace("_", r"\_")
+
+
+def convert_inline(line: str) -> str:
+    """Convert Markdown inline syntax (code, links, bold, italic, br) to LaTeX."""
+    # Protect inline code first
+    code_spans: list[str] = []
+
+    def save_code(m: re.Match[str]) -> str:
+        idx = len(code_spans)
+        code_spans.append(m.group(1))
+        return f"XYZCODE{idx}XYZ"
+
+    line = re.sub(r"`([^`]+)`", save_code, line)
+
+    # Convert HTML <br> / <br/> tags inside Markdown tables
+    line = re.sub(r"<br\s*/?>", "XYZBRXYZ", line, flags=re.IGNORECASE)
+
+    # Protect Markdown links [text](url)
+    links: list[tuple[str, str]] = []
+
+    def save_link(m: re.Match[str]) -> str:
+        idx = len(links)
+        links.append((m.group(1), m.group(2)))
+        return f"XYZLINK{idx}XYZ"
+
+    line = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", save_link, line)
+
+    # Protect angle-bracket bare URLs <https://...>
+    bare_urls: list[str] = []
+
+    def save_bare_url(m: re.Match[str]) -> str:
+        idx = len(bare_urls)
+        bare_urls.append(m.group(1))
+        return f"XYZBAREURL{idx}XYZ"
+
+    line = re.sub(r"<(https?://[^>]+)>", save_bare_url, line)
+
+    # Escape plain prose
+    line = escape_latex_text(line)
+
+    # Bold & italic (non-greedy)
+    line = re.sub(r"\*\*([^*]+?)\*\*", r"\\textbf{\1}", line)
+    line = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"\\textit{\1}", line)
+
+    # Restore line breaks
+    line = line.replace("XYZBRXYZ", r"\newline ")
+
+    # Restore Markdown links
+    for idx, (text, url) in enumerate(links):
+        esc_text = escape_latex_text(text)
+        placeholder = f"XYZLINK{idx}XYZ"
+        if url.startswith(("http://", "https://")):
+            safe_url = escape_href_url(url)
+            line = line.replace(placeholder, rf"\href{{{safe_url}}}{{{esc_text}}}")
+        else:
+            line = line.replace(placeholder, rf"\textit{{{esc_text}}}")
+
+    # Restore angle-bracket URLs
+    for idx, url in enumerate(bare_urls):
+        safe_url = escape_href_url(url)
+        line = line.replace(f"XYZBAREURL{idx}XYZ", rf"\url{{{safe_url}}}")
+
+    # Restore inline code spans
+    for idx, code_content in enumerate(code_spans):
+        line = line.replace(f"XYZCODE{idx}XYZ", format_inline_code(code_content))
+
+    return line
+
+
+def split_md_table_row(line: str) -> list[str]:
+    """Split a Markdown table row while ignoring escaped pipes."""
+    t = line.strip()
+    if t.startswith("|"):
+        t = t[1:]
+    if t.endswith("|"):
+        t = t[:-1]
+    parts = re.split(r"(?<!\\)\|", t)
+    return [p.replace(r"\|", "|").strip() for p in parts]
+
+
+def parse_markdown_to_latex(md_content: str, section_offset: int = 0) -> str:
+    """Convert Markdown text to clean, breakable LaTeX."""
+    lines = md_content.splitlines()
+    output: list[str] = []
+
+    in_code_block = False
+    code_lines: list[str] = []
+
+    in_table = False
+    table_lines: list[str] = []
+
+    in_list = False
+    list_type: str | None = None
+
+    def flush_list() -> None:
+        nonlocal in_list, list_type
+        if in_list:
+            output.append(f"\\end{{{list_type}}}")
+            in_list = False
+            list_type = None
+
+    def flush_table() -> None:
+        nonlocal in_table, table_lines
+        if not in_table or not table_lines:
+            in_table = False
+            table_lines = []
+            return
+
+        rows = [split_md_table_row(tl) for tl in table_lines]
+        if len(rows) < 2:
+            in_table = False
+            table_lines = []
+            return
+
+        header = rows[0]
+        is_sep = all(re.match(r"^:?-{2,}:?$", c.replace(" ", "")) for c in rows[1] if c)
+        data_rows = rows[2:] if is_sep else rows[1:]
+        num_cols = len(header)
+        if num_cols == 0:
+            in_table = False
+            table_lines = []
+            return
+
+        # Compute balanced column widths using capped average/max content lengths
+        col_scores = [max(4, min(28, len(h) + 2)) for h in header]
+        for row in data_rows:
+            for ci, cell in enumerate(row[:num_cols]):
+                plain = re.sub(r"`|\*\*|\*|<br\s*/?>", "", cell)
+                col_scores[ci] = max(col_scores[ci], min(42, len(plain)))
+
+        # Keep table comfortably inside A4 18.0 cm text width (left/right 1.5 cm)
+        usable_cm = max(14.5, 17.6 - (num_cols * 0.24))
+        total_score = sum(col_scores) or 1
+        min_w = 1.05 if num_cols >= 7 else 1.35
+        raw_widths = [max(min_w, usable_cm * (s / total_score)) for s in col_scores]
+        scale = usable_cm / sum(raw_widths)
+        norm_widths = [w * scale for w in raw_widths]
+
+        col_spec = "@{}" + "".join(f"L{{{w:.2f}cm}}" for w in norm_widths) + "@{}"
+        font_cmd = r"\scriptsize" if num_cols >= 7 else r"\footnotesize"
+
+        output.append(r"\begingroup")
+        output.append(font_cmd)
+        output.append(rf"\begin{{longtable}}{{{col_spec}}}")
+        output.append(r"\toprule")
+        header_tex = [rf"\textbf{{{convert_inline(h)}}}" for h in header]
+        output.append(" & ".join(header_tex) + r" \\")
+        output.append(r"\midrule")
+        output.append(r"\endhead")
+        output.append(r"\bottomrule")
+        output.append(r"\endfoot")
+
+        for row in data_rows:
+            padded = row[:num_cols] + [""] * max(0, num_cols - len(row))
+            row_tex = [convert_inline(c) for c in padded]
+            output.append(" & ".join(row_tex) + r" \\")
+
+        output.append(r"\end{longtable}")
+        output.append(r"\endgroup")
+
+        in_table = False
+        table_lines = []
+
+    for line in lines:
+        stripped = line.strip()
+
+        # Fenced code blocks
+        if stripped.startswith("```"):
+            if in_code_block:
+                output.append(r"\begin{lstlisting}")
+                output.extend(sanitize_code_line(cl) for cl in code_lines)
+                output.append(r"\end{lstlisting}")
+                code_lines = []
+                in_code_block = False
+            else:
+                flush_list()
+                flush_table()
+                in_code_block = True
+                code_lines = []
+            continue
+
+        if in_code_block:
+            code_lines.append(line)
+            continue
+
+        # Tables
+        if stripped.startswith("|") and "|" in stripped[1:]:
+            flush_list()
+            in_table = True
+            table_lines.append(stripped)
+            continue
+        elif in_table:
+            flush_table()
+
+        if not stripped:
+            flush_list()
+            output.append("")
+            continue
+
+        # Horizontal rule
+        if stripped in ("---", "***", "___"):
+            flush_list()
+            output.append(r"\vspace{2pt}\hrule height 0.5pt\vspace{4pt}")
+            continue
+
+        # Headings
+        if stripped.startswith("#"):
+            flush_list()
+            m = re.match(r"^(#+)\s+(.*)", stripped)
+            if m:
+                level = len(m.group(1)) + section_offset
+                title = convert_inline(m.group(2).strip())
+                if level <= 1:
+                    output.append(rf"\section*{{{title}}}")
+                elif level == 2:
+                    output.append(rf"\subsection*{{{title}}}")
+                elif level == 3:
+                    output.append(rf"\subsubsection*{{{title}}}")
+                else:
+                    output.append(rf"\paragraph*{{{title}}}")
+                continue
+
+        # Blockquote
+        if stripped.startswith(">"):
+            flush_list()
+            quote_text = convert_inline(stripped[1:].strip())
+            output.append(rf"\begin{{quote}}\small\itshape {quote_text}\end{{quote}}")
+            continue
+
+        # Task checkboxes & unordered lists
+        m_chk = re.match(r"^[-*]\s+\[([ xX])\]\s+(.*)", stripped)
+        if m_chk:
+            box = r"$\boxtimes$" if m_chk.group(1).lower() == "x" else r"$\square$"
+            item_text = f"{box} " + convert_inline(m_chk.group(2).strip())
+            if not in_list or list_type != "itemize":
+                flush_list()
+                output.append(r"\begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]")
+                in_list = True
+                list_type = "itemize"
+            output.append(rf"\item {item_text}")
+            continue
+
+        if stripped.startswith(("- ", "* ")):
+            item_text = convert_inline(stripped[2:].strip())
+            if not in_list or list_type != "itemize":
+                flush_list()
+                output.append(r"\begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]")
+                in_list = True
+                list_type = "itemize"
+            output.append(rf"\item {item_text}")
+            continue
+
+        # Ordered lists
+        m_num = re.match(r"^(\d+)\.\s+(.*)", stripped)
+        if m_num:
+            item_text = convert_inline(m_num.group(2).strip())
+            if not in_list or list_type != "enumerate":
+                flush_list()
+                output.append(r"\begin{enumerate}[noitemsep,topsep=2pt,leftmargin=*]")
+                in_list = True
+                list_type = "enumerate"
+            output.append(rf"\item {item_text}")
+            continue
+
+        flush_list()
+        output.append(convert_inline(line))
+
+    flush_list()
+    flush_table()
+    return "\n".join(output)
+
+
+def read_doc(rel_path: str, strip_h1: bool = True) -> str:
+    full_path = os.path.join(BASE_DIR, rel_path)
+    with open(full_path, "r", encoding="utf-8", errors="replace") as fp:
+        text = fp.read()
+    if strip_h1:
+        text = re.sub(r"^#\s+[^\n]*\n+", "", text, count=1)
+    return text
+
+
+def render_evidence_gallery() -> str:
+    """Embed all 10 Playwright E2E UI screenshots (EV-F-01..10) with crisp captions."""
+    figures = [
+        (
+            "EV-F-01",
+            "docs/final/evidence/EV-F-01-returned-stage1.png",
+            r"F-06 (\code{AC-14.1}) | Role: \code{REVIEWER} (\code{manager.hybrid}) | Stage-1 reviewer returns high-value request (\code{REQ-20261210-0008}, 8,500 THB) with mandatory comment; status transitions to \code{RETURNED}.",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-02",
+            "docs/final/evidence/EV-F-02-resubmitted-attachment.png",
+            r"F-06 (\code{AC-14.2}, \code{14.4}), F-08 (\code{AC-16.1}, \code{16.3}) | Role: \code{REQUESTER} (\code{oum.requester}) | Owner edits amount to 8,600.00 THB, resubmits to \code{PENDING}, and uploads synthetic PNG receipt \code{vendor-receipt-e2e.png}.",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-03",
+            "docs/final/evidence/EV-F-03-stage1-pending-stage2.png",
+            r"F-07 (\code{AC-15.1}, \code{15.2}) | Role: \code{REVIEWER} (\code{manager.hybrid}) | Stage-1 approval of high-value request (> 5,000 THB) transitions status to \code{PENDING\_STAGE2} with \code{Stage 2 / 2} badge.",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-04",
+            "docs/final/evidence/EV-F-04-admin-reassign-stage2.png",
+            r"F-10 (\code{AC-18.2}, \code{18.4}), \#78 | Role: \code{ADMIN} (\code{admin@cpe334.local}) | Admin lists users (no \code{passwordHash}) and reassigns Stage-2 active request to \code{finance.reviewer} with confirmation banner.",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-05",
+            "docs/final/evidence/EV-F-05-stage2-approved-audit.png",
+            r"F-07 (\code{AC-15.3}), F-05 (\code{AC-13.1}, \code{13.2}), F-10 | Role: \code{REVIEWER} (\code{finance.reviewer}) | Stage-2 final approval yields \code{APPROVED}; chronological timeline displays \code{SUBMITTED}, \code{RETURNED}, \code{RESUBMITTED}, \code{APPROVED} (st1), \code{ADMIN\_REASSIGNED}, and \code{APPROVED} (st2).",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-06",
+            "docs/final/evidence/EV-F-06-filter-summary-persisted.png",
+            r"F-03, F-09 (\code{AC-17.1}..17.7), NFR-03 | Role: \code{REQUESTER} (\code{oum.requester}) | Filtered URL (\code{?status=APPROVED\&category=SOFTWARE}) and server-aggregated \code{SummaryCard} survive full browser reload.",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-07",
+            "docs/final/evidence/EV-F-07-validation-rejection.png",
+            r"F-02 (\code{AC-02}), BR-04, NFR-04 | Role: \code{REQUESTER} | Boundary validation rejects amount \code{0} near field in UI, backed by API \code{400 VALIDATION\_ERROR} (\code{API-E2E05-01}).",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-08",
+            "docs/final/evidence/EV-F-08-access-403-forbidden.png",
+            r"F-10 (\code{AC-18.1}), BR-05, \#78 | Role: \code{REQUESTER} | Non-admin navigating to \code{/admin} receives role-aware \code{403 --- Forbidden} UI, backed by API \code{403 FORBIDDEN} (\code{API-E2E06-03}).",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-09",
+            "docs/final/evidence/EV-F-09-self-approval-blocked.png",
+            r"F-04 (\code{AC-07}), BR-01 | Role: \code{REVIEWER} (\code{manager.hybrid}, owner) | Reviewer attempting to approve own request is blocked by backend \code{403 SELF\_APPROVAL\_NOT\_ALLOWED} (\code{API-E2E06-06}).",
+            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+        ),
+        (
+            "EV-F-10",
+            "docs/final/evidence/EV-F-10-mobile-360px.png",
+            r"\#78 Responsive Layout | Role: \code{REQUESTER} | 360$\times$740 px mobile viewport on \code{/requests/my} verified with zero horizontal overflow (\code{scrollWidth <= clientWidth + 2}).",
+            r"height=0.36\textheight,keepaspectratio",
+        ),
+    ]
+
+    blocks = [
+        r"\subsection*{Program Demonstration Visual Evidence Gallery (\code{EV-F-01}--\code{EV-F-10})}",
+        r"Captured via Playwright (\code{e2e/final-journeys.spec.ts}, 3/3 PASS in 25.9s) and paired with the 15 verbatim backend API transcripts above. Tested code matches \code{v1.0.0-final} (\code{2cf8869}; PR \#128 modified only \code{Dockerfile}).",
+    ]
+
+    for ev_id, rel_img, caption, opts in figures:
+        abs_img = os.path.join(BASE_DIR, rel_img).replace("\\", "/")
+        if not os.path.exists(abs_img):
+            raise FileNotFoundError(f"Missing evidence image: {abs_img}")
+        blocks.append(
+            f"""\\begin{{figure}}[H]
+  \\centering
+  \\fbox{{\\includegraphics[{opts}]{{{abs_img}}}}}
+  \\caption{{\\textbf{{{ev_id}:}} {caption}}}
+\\end{{figure}}"""
+        )
+
+    return "\n\n".join(blocks)
+
+
+def render_part_e() -> str:
+    """Render Part E from docs/final/part-e-video.md if present, else draft placeholder."""
+    part_e_path = os.path.join(OUT_DIR, "part-e-video.md")
+    if os.path.exists(part_e_path):
+        md = read_doc("docs/final/part-e-video.md", strip_h1=True)
+        return parse_markdown_to_latex(md, section_offset=0)
+
+    # Draft placeholder + planned storyboard until recording & YouTube upload complete
+    storyboard_md = read_doc("docs/final/video-storyboard.md", strip_h1=True)
+    draft_banner = r"""\begin{center}
+\fbox{\parbox{0.95\textwidth}{%
+\textbf{\textcolor{warnamber}{[DRAFT PLACEHOLDER --- PENDING YOUTUBE RECORDING \& UPLOAD (\#108 / \#113)]}}\\[3pt]
+\small Replace this block automatically by creating \code{docs/final/part-e-video.md} with the final YouTube video title, Unlisted URL (verified in Incognito), actual duration ($\le$ 4:00), and real timestamps, then re-running \code{python scripts/build\_final\_delivery\_pdf.py}.
+}}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{@{}L{4.2cm}L{12.8cm}@{}}
+\toprule
+\textbf{Part E Metadata Field} & \textbf{Final Video Record (To Be Completed After Recording)} \\
+\midrule
+Video Title & \textit{[Pending --- e.g., CPE 334 Final Delivery --- Team Pluak Daeng (Theme 5 Approval System, v1.0.0-final)]} \\
+YouTube URL (Unlisted) & \textit{[Pending --- Anyone with the link can view; verify in logged-out Incognito]} \\
+Assessed Release Shown & \code{v1.0.0-final} $\vert$ Commit \code{2cf88693fbdcefdd12f490175f42873d41af4d70} $\vert$ \url{https://sd3cdaba1-4d7hbszvwq-as.a.run.app} \\
+Presenters & Siriwan Yindeephot (67070501075, Oum) \& Thanaboon Tikaew (67070501021, T) --- presenting together in one recording \\
+Duration & \textit{[Pending --- Target 3:45, strictly $\le$ 4:00]} \\
+\bottomrule
+\end{longtable}
+\end{center}
+"""
+    return draft_banner + "\n\n" + parse_markdown_to_latex(storyboard_md, section_offset=1)
+
+
+def build_final_latex() -> str:
+    preamble = r"""\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.7cm,bottom=1.7cm,headheight=14pt]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{tggreen}{HTML}{006B3C}
+\definecolor{tgdark}{HTML}{1A365D}
+\definecolor{codebg}{HTML}{F8FAFC}
+\definecolor{warnamber}{HTML}{B45309}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=tggreen,
+  urlcolor=tggreen,
+  citecolor=tggreen,
+  pdftitle={CPE 334 Final Project Delivery - Team Pluak Daeng (v1.0.0-final)},
+  pdfauthor={Siriwan Yindeephot (67070501075) and Thanaboon Tikaew (67070501021)}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{tgdark}{CPE 334 Final Project Delivery --- Theme 5 (Team Pluak Daeng)}}
+\fancyhead[R]{\footnotesize\textcolor{tggreen}{\texttt{v1.0.0-final (2cf8869)}}}
+\fancyfoot[L]{\footnotesize Siriwan Yindeephot (67070501075) \& Thanaboon Tikaew (67070501021)}
+\fancyfoot[R]{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\sloppy}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\sloppy}p{#1}}
+
+\setlength{\tabcolsep}{3.2pt}
+\setlength{\extrarowheight}{1.4pt}
+\setlength{\aboverulesep}{0.2ex}
+\setlength{\belowrulesep}{0.3ex}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{2pt}
+\setlength{\fboxrule}{0.5pt}
+
+\newcommand{\partheader}[2]{%
+  \vspace{4pt}%
+  \noindent\textbf{\textcolor{tggreen}{\LARGE #1}} \hfill \textbf{\small\textcolor{tgdark}{#2}}\par
+  \vspace{2pt}\hrule height 1.2pt\vspace{6pt}%
+}
+
+\newcommand{\appendixheader}[2]{%
+  \clearpage
+  \noindent\textbf{\textcolor{tgdark}{\Large #1}} \hfill \textbf{\small\textcolor{tggreen}{#2}}\par
+  \vspace{2pt}\hrule height 1.0pt\vspace{5pt}%
+}
+
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=single,
+  rulecolor=\color{rulegray},
+  backgroundcolor=\color{codebg},
+  columns=fullflexible,
+  keepspaces=true,
+  aboveskip=3.0pt,
+  belowskip=3.0pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt
+}
+
+\begin{document}
+
+% =====================================================================
+% FRONT MATTER: COVER, RELEASE IDENTIFICATION & NAVIGATION TABLE
+% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+  \textcolor{tggreen}{\textbf{\LARGE CPE 334 --- Final Project Delivery}}\\[4pt]
+  \textbf{\Large Complete Integrated and Verified Product Release (\texttt{v1.0.0-final})}\\[3pt]
+  \normalsize Theme 5: Corporate Expense \& Purchase Request Approval System \quad$\vert$\quad Team Pluak Daeng (Section 1)\\[4pt]
+  \small\textbf{Students:} Siriwan Yindeephot (\texttt{67070501075}, Oum / \texttt{@ssiriwan}) \ \& \ Thanaboon Tikaew (\texttt{67070501021}, T / \texttt{@thhanabun})\\[2pt]
+  \footnotesize\url{https://github.com/ssiriwan/cpe334-approval-system} \quad$\vert$\quad Semester 1/2026 \quad$\vert$\quad Due 13 December 2026
+\end{center}
+\vspace{-2pt}
+
+\partheader{Front Matter: Release ID \& Navigation}{100 Points (10\% Grade)}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{@{}L{4.4cm}L{13.0cm}@{}}
+\toprule
+\textbf{Submission Attribute} & \textbf{Authoritative Final Release Record} \\
+\midrule
+Course \& Assessment & CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026) --- 100 pts (10\%) \\
+Team \& Students & Team Pluak Daeng (Section 1): Siriwan Yindeephot (\texttt{67070501075}) \& Thanaboon Tikaew (\texttt{67070501021}) \\
+Theme / Product Scope & Theme 5 --- Workflow and Approval System (Corporate Expense \& Purchase Requests; \texttt{F-01}--\texttt{F-11} complete across Sprints 1--3) \\
+Repository URL & \href{https://github.com/ssiriwan/cpe334-approval-system}{https://github.com/ssiriwan/cpe334-approval-system} (Public GitHub Monorepo) \\
+Immutable Release Tag & \textbf{\texttt{v1.0.0-final}} (Release PR \#125 \texttt{a206778} + Post-UAT Hotfix PR \#128 \texttt{2cf8869}) \\
+Submitted Release Commit & \textbf{\texttt{2cf88693fbdcefdd12f490175f42873d41af4d70}} on \texttt{main} \\
+Deployed Application URL & \href{https://sd3cdaba1-4d7hbszvwq-as.a.run.app}{https://sd3cdaba1-4d7hbszvwq-as.a.run.app} (Google Cloud Run, \texttt{asia-southeast1}) \\
+Cloud Run Revision \& Digest & Assessed UAT re-test rev \texttt{sd3cdaba1-00018-nm2} (Deploy \texttt{48785595087}); pinned live rev \texttt{sd3cdaba1-00021-f4n} (Run \texttt{48825723939}) serving identical digest \texttt{sha256:dfa82c776d11...94612deb} \\
+Live Healthcheck Probe & \texttt{GET /api/health} $\to$ \texttt{\{"status":"ok","commit":"2cf88693fbdcefdd12f490175f42873d41af4d70"\}} \\
+Final Automated Suite & CI Run \texttt{48754035145} on \texttt{2cf8869}: \textbf{19 test files / 98 tests PASS} (0 failed, 0 skipped, 57.08s) + Playwright E2E \textbf{3/3 PASS} (25.9s) \\
+Independent Acceptance & Pangtao Team (Chawin \& Supichaya, 11 Dec 2026): \textbf{14/14 PASS} --- \textbf{Accepted with documented minor limitations} (0 open Critical/High defects) \\
+Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}), and Cloud Run deployment remain live through grading. Later commits on \texttt{main} are documentation-only and do not replace the assessed release image. \\
+\bottomrule
+\end{longtable}
+\end{center}
+\vspace{-4pt}
+
+\subsection*{Rubric \& Self-Contained Appendix Navigation Table}
+\begin{center}
+\footnotesize
+\begin{longtable}{@{}L{1.8cm}C{1.9cm}L{4.5cm}C{1.2cm}L{7.6cm}@{}}
+\toprule
+\textbf{Section} & \textbf{PDF Pages} & \textbf{Rubric Part / Appendix Title} & \textbf{Points} & \textbf{Key Contents \& Primary Identifiers} \\
+\midrule
+\textbf{Part A} & pp.~\pageref{part:a}--\pageref{part:a:end} & Final Working Product & 35 pts & \texttt{F-01}--\texttt{F-11} completion table, 9-step cross-sprint journey, negative/access matrices, 15 API transcripts \& 10 screenshots (\texttt{EV-F-01}--\texttt{10}) \\
+\textbf{Part B} & pp.~\pageref{part:b}--\pageref{part:b:end} & Engineering Process \& Team Evidence & 15 pts & 3-sprint release table, 2 verbatim PR chains (S1 \#5/PR \#16, S3 \#98/PR \#117), TDD RED/GREEN log, Contribution table, AI-use declaration \\
+\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--D \\
+\textbf{Part D} & pp.~\pageref{part:d}--\pageref{part:d:end} & Final QA \& Product DoD & 20 pts & CI \texttt{48754035145} output (19/98 PASS), 2 test excerpts (\texttt{TEST-16.5}, \texttt{TEST-19.1/19.6/19.9}), UAT summary, Defect/Debt register, DoD, Deploy/Setup \\
+\textbf{Part E} & pp.~\pageref{part:e}--\pageref{part:e:end} & Demonstration Video & 10 pts & Video title, Unlisted YouTube URL (\href{https://youtu.be/GrBKqlsTZ3M}{youtu.be/GrBKqlsTZ3M}), assessed release \texttt{v1.0.0-final} (\texttt{2cf8869}), 15-point timestamp index (5:04) \\
+\midrule
+\textbf{App.~A} & pp.~\pageref{app:a}--\pageref{app:a:end} & Complete Final SRS & (Part C) & Full render of \texttt{docs/srs.md} (final released requirements \& approved CRs) \\
+\textbf{App.~B} & pp.~\pageref{app:b}--\pageref{app:b:end} & Complete Final Feature Inventory & (Part C) & Full render of \texttt{docs/features.md} (\texttt{F-01}--\texttt{F-11} inventory \& dependency graph) \\
+\textbf{App.~C} & pp.~\pageref{app:c}--\pageref{app:c:end} & Complete Final System-Level SDS & (Part C) & Full render of \texttt{docs/system-sds.md} (architecture, schema, access \& Cloud Run design) \\
+\textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-05} \\
+\textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), UAT pack, \texttt{D-UAT103-01}, \texttt{EV-UAT103-08} re-test \& \texttt{EV-UAT103-14} redeploy transcript \\
+\textbf{App.~F} & pp.~\pageref{app:f}--\pageref{app:f:end} & Checklist, UI \& Migrations & (Part D/\S{}5) & Full render of \texttt{submission-checklist.md} (\#112), \texttt{ui-conventions-checklist.md} (\#78) \& \texttt{migration-note.md} \\
+\midrule
+\textbf{Total} & \textbf{pp.~1--\pageref{LastPage}} & \textbf{Complete Self-Contained Package} & \textbf{100 pts} & \textbf{Single authoritative Contribution, AI-use \& Limitations sections cross-referenced by page} \\
+\bottomrule
+\end{longtable}
+\end{center}
+"""
+
+    parts = [preamble]
+
+    # ---------------- PART A ----------------
+    parts.append(r"\clearpage\label{part:a}")
+    parts.append(r"\partheader{Part A: Final Working Product}{35 Points}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/part-a-working-product.md"), section_offset=0))
+    parts.append(r"\vspace{4pt}\hrule height 0.8pt\vspace{4pt}")
+    parts.append(r"\subsection*{Executed Final Cross-Sprint Demonstrations \& Verbatim API Transcripts (\#102)}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/e2e-program-demonstrations.md"), section_offset=1))
+    parts.append(render_evidence_gallery())
+    parts.append(r"\label{part:a:end}")
+
+    # ---------------- PART B ----------------
+    parts.append(r"\clearpage\label{part:b}")
+    parts.append(r"\partheader{Part B: Engineering Process \& Team Evidence}{15 Points}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/part-b-engineering-history.md"), section_offset=0))
+    parts.append(r"\label{part:b:end}")
+
+    # ---------------- PART C ----------------
+    parts.append(r"\clearpage\label{part:c}")
+    parts.append(r"\partheader{Part C: Final Requirements \& Verification Traceability}{20 Points}")
+    parts.append(
+        r"""\begin{quote}\small\textbf{Complete Final Specifications Included in Self-Contained Appendices (to avoid duplication):}
+Complete Final SRS $\to$ \textbf{Appendix~A (pp.~\pageref{app:a}--\pageref{app:a:end})};
+Complete Final Feature Inventory $\to$ \textbf{Appendix~B (pp.~\pageref{app:b}--\pageref{app:b:end})};
+Complete Final System-Level SDS $\to$ \textbf{Appendix~C (pp.~\pageref{app:c}--\pageref{app:c:end})};
+All Feature Contracts with AC/STS (\texttt{F-01}--\texttt{F-11} + \texttt{CR-05}) $\to$ \textbf{Appendix~D (pp.~\pageref{app:d}--\pageref{app:d:end})}.
+Known limitations are stated once in \textbf{Part~D \S4 (p.~\pageref{part:d})}.
+\end{quote}"""
+    )
+    parts.append(r"\subsection*{Final Requirement-to-Verification Traceability Matrix (v2.1)}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/traceability.md"), section_offset=1))
+    parts.append(r"\vspace{4pt}\hrule height 0.8pt\vspace{4pt}")
+    parts.append(r"\subsection*{Measured Non-Functional Requirements Verification (F-11 / \#101)}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/nfr-measurements.md"), section_offset=1))
+    parts.append(r"\label{part:c:end}")
+
+    # ---------------- PART D ----------------
+    parts.append(r"\clearpage\label{part:d}")
+    parts.append(r"\partheader{Part D: Final QA \& Product Definition of Done}{20 Points}")
+    parts.append(
+        r"""\begin{quote}\small\textbf{Cross-References:}
+Team Contribution Table and AI-Use Declaration appear once in \textbf{Part~B (pp.~\pageref{part:b}--\pageref{part:b:end})}.
+Complete Independent UAT execution records, defect report \texttt{D-UAT103-01}, and verbatim re-test/redeploy API transcripts appear in \textbf{Appendix~E (pp.~\pageref{app:e}--\pageref{app:e:end})};
+UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\pageref{app:f}--\pageref{app:f:end})}.
+\end{quote}"""
+    )
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/part-d-qa-dod-report.md"), section_offset=0))
+    parts.append(r"\label{part:d:end}")
+
+    # ---------------- PART E ----------------
+    parts.append(r"\clearpage\label{part:e}")
+    parts.append(r"\partheader{Part E: Demonstration Video}{10 Points (5:04)}")
+    parts.append(render_part_e())
+    parts.append(r"\label{part:e:end}")
+
+    # ---------------- APPENDIX A: SRS ----------------
+    parts.append(r"\appendixheader{Appendix A: Complete Final Software Requirements Specification (SRS)}{docs/srs.md}\label{app:a}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/srs.md"), section_offset=1))
+    parts.append(r"\label{app:a:end}")
+
+    # ---------------- APPENDIX B: FEATURE INVENTORY ----------------
+    parts.append(r"\appendixheader{Appendix B: Complete Final Feature Inventory}{docs/features.md}\label{app:b}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/features.md"), section_offset=1))
+    parts.append(r"\label{app:b:end}")
+
+    # ---------------- APPENDIX C: SYSTEM SDS ----------------
+    parts.append(r"\appendixheader{Appendix C: Complete Final System-Level SDS}{docs/system-sds.md}\label{app:c}")
+    arch_png = os.path.join(BASE_DIR, "docs", "final", "architecture-diagram.png").replace("\\", "/")
+    if os.path.exists(arch_png):
+        parts.append(
+            f"""\\begin{{figure}}[H]
+  \\centering
+  \\fbox{{\\includegraphics[width=0.94\\textwidth,height=0.38\\textheight,keepaspectratio]{{{arch_png}}}}}
+  \\caption{{\\textbf{{System Architecture Diagram:}} Three-tier deployment across React 19 client, Express/TypeScript API on Google Cloud Run (\\texttt{{sd3cdaba1}}), Prisma ORM, and Cloud SQL PostgreSQL 17 with Secret Manager, Artifact Registry, Cloud Run migration job, and keyless GitHub Actions WIF.}}
+\\end{{figure}}"""
+        )
+    parts.append(parse_markdown_to_latex(read_doc("docs/system-sds.md"), section_offset=1))
+    parts.append(r"\label{app:c:end}")
+
+    # ---------------- APPENDIX D: ALL FEATURE CONTRACTS ----------------
+    parts.append(r"\appendixheader{Appendix D: Complete Feature Contracts with AC \& STS (Sprints 1--3)}{F-01..F-11 + CR-05}\label{app:d}")
+    contracts = [
+        ("D.1 Contract F-01: Authentication \\& Session Foundation (Sprint 1)", "docs/sprints/sprint-1/feature-00-auth.md"),
+        ("D.2 Contract F-02 / F-03: Requester Slice (Sprint 1)", "docs/sprints/sprint-1/feature-01.md"),
+        ("D.3 Contract F-04 / F-05 Write: Reviewer Slice (Sprint 1)", "docs/sprints/sprint-1/feature-02.md"),
+        ("D.4 Approved Change Record CR-05: Lifecycle Extension (Sprint 2)", "docs/sprints/sprint-2/cr-05-lifecycle-change.md"),
+        ("D.5 Contract F-05: Read-Only Approval History \\& Audit View (Sprint 2)", "docs/sprints/sprint-2/f-05-audit-view.md"),
+        ("D.6 Contract F-06: Return for Revision \\& Resubmission (Sprint 2)", "docs/sprints/sprint-2/f-06-return-resubmit.md"),
+        ("D.7 Contract F-07: Multi-Stage Approval Workflow (Sprint 2)", "docs/sprints/sprint-2/f-07-multistage.md"),
+        ("D.8 Contract F-08: Document \\& Receipt Attachments (Sprint 2)", "docs/sprints/sprint-2/f-08-attachments.md"),
+        ("D.9 Contract F-09 (Part 1): Search \\& Server-Side Filtering (Sprint 3)", "docs/sprints/sprint-3/f-09-search-filter.md"),
+        ("D.10 Contract F-09 (Part 2): Expense Reporting Aggregation (Sprint 3)", "docs/sprints/sprint-3/f-09-reporting.md"),
+        ("D.11 Contract F-10: Admin Role \\& Assignment Management (Sprint 3)", "docs/sprints/sprint-3/f-10-admin-management.md"),
+        ("D.12 Contract F-11: System Hardening, NFR Verification \\& Deployment (Sprint 3)", "docs/sprints/sprint-3/f-11-hardening-deployment.md"),
+    ]
+    for title, rel_path in contracts:
+        parts.append(rf"\subsection*{{{title}}}")
+        parts.append(parse_markdown_to_latex(read_doc(rel_path), section_offset=2))
+        parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    parts.append(r"\label{app:d:end}")
+
+    # ---------------- APPENDIX E: INDEPENDENT UAT RECORD ----------------
+    parts.append(r"\appendixheader{Appendix E: Independent UAT Package \& Signed Execution Record (\#103)}{Pangtao Team --- 14/14 PASS}\label{app:e}")
+    uat_docs = [
+        ("E.1 Signed Independent UAT Execution Log (Chawin \\& Supichaya, 11 Dec 2026)", "docs/final/uat-103-execution-log.md"),
+        ("E.2 Independent UAT Defect Report D-UAT103-01 (Issue \\#127 --- Fixed in PR \\#128)", "docs/final/evidence/uat103/D-UAT103-01-issue.md"),
+        ("E.3 Verbatim Re-Test Transcript: EV-UAT103-08 (Attachment Fix Verified on 2cf8869)", "docs/final/evidence/uat103/EV-UAT103-08-retest-api.md"),
+        ("E.4 Verbatim Redeploy Persistence Transcript: EV-UAT103-14 (Cloud Run sd3cdaba1-00018-nm2)", "docs/final/evidence/uat103/EV-UAT103-14-api.md"),
+        ("E.5 Independent UAT Tester Pack (Case Specifications UAT103-01..14)", "docs/final/uat-103-tester-pack.md"),
+    ]
+    for title, rel_path in uat_docs:
+        parts.append(rf"\subsection*{{{title}}}")
+        parts.append(parse_markdown_to_latex(read_doc(rel_path), section_offset=2))
+        parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    parts.append(r"\label{app:e:end}")
+
+    # ---------------- APPENDIX F: SUBMISSION CHECKLIST, UI CHECKLIST & MIGRATION NOTES ----------------
+    parts.append(r"\appendixheader{Appendix F: Submission Checklist, UI \& Migrations}{Supporting Records}\label{app:f}")
+    parts.append(r"\subsection*{F.1 Official Spec \S{}5 Submission Checklist, Version Freeze \& Availability (\#112)}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/submission-checklist.md"), section_offset=2))
+    parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    parts.append(r"\subsection*{F.2 UI Conventions Verification Checklist (Issue \#78)}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/ui-conventions-checklist.md"), section_offset=2))
+    parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    parts.append(r"\subsection*{F.3 Database Migration \& Rollback Notes}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/sprints/sprint-2/migration-note.md"), section_offset=2))
+    parts.append(r"\label{app:f:end}")
+
+    parts.append(r"\end{document}")
+    return "\n\n".join(parts)
+
+
+def compile_pdf() -> None:
+    tex = build_final_latex()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(TEX_PATH, "w", encoding="utf-8") as fp:
+        fp.write(tex)
+    print(f"Wrote {TEX_PATH} ({len(tex):,} chars)")
+
+    cmd = [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-jobname",
+        os.path.splitext(PDF_NAME)[0],
+        "-output-directory",
+        OUT_DIR,
+        TEX_PATH,
+    ]
+    for run_idx in (1, 2):
+        print(f"Running pdflatex pass {run_idx}/2...")
+        proc = subprocess.run(cmd, cwd=OUT_DIR, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if proc.returncode != 0:
+            print("pdflatex FAILED! Tail of stdout:")
+            print("\n".join(proc.stdout.splitlines()[-60:]))
+            sys.exit(proc.returncode)
+
+    pdf_path = os.path.join(OUT_DIR, PDF_NAME)
+    size_mb = os.path.getsize(pdf_path) / (1024 * 1024)
+    print(f"SUCCESS: {pdf_path} ({size_mb:.2f} MB)")
+
+
+if __name__ == "__main__":
+    compile_pdf()

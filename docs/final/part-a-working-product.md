@@ -2,7 +2,7 @@
 
 > **CPE 334 Final Delivery — Part A (35 pts)** · **Issue:** #111  
 > **Project:** Corporate Expense & Purchase Request Approval System · **Theme 5**  
-> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeepot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T)  
+> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeephot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T)  
 > **Assessed Final Release:** `v1.0.0-final` · Commit `2cf88693fbdcefdd12f490175f42873d41af4d70`  
 > **Deployed URL & Revision:** `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` · `sd3cdaba1-00018-nm2`  
 > **Integrated Verification:** CI `48754035145` (**19 test files / 98 tests PASS**, 0 failed, 0 skipped) · Playwright E2E (**3/3 PASS**) · Independent UAT by Pangtao Team (**14/14 PASS**, Accepted with documented minor limitations)
