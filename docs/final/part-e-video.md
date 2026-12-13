@@ -15,7 +15,7 @@
 | **YouTube Access Link** | <https://youtu.be/GrBKqlsTZ3M> |
 | **Visibility & Access Check** | **Unlisted ("Anyone with the link can view")** — verified playable in a logged-out Incognito browser window on 13 Dec 2026 |
 | **Duration** | **5:04** (within the 10-minute ceiling: Final Delivery §2 allows at most 10 minutes, and the course TA adjusted the §3.5 four-minute maximum to 10 minutes on 13 Dec 2026) |
-| **Co-Presenters** | Siriwan Yindeephot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T) — presenting together side-by-side in the same physical room and single camera frame (not separate video-call windows) |
+| **Co-Presenters** | Siriwan Yindeephot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T) — presenting together side-by-side in the same physical room and single camera frame, both visible on camera throughout the recording (not separate video-call windows) |
 | **Assessed Release Shown** | Tag **`v1.0.0-final`** (`2cf8869`) deployed live at `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` (no mockups; live DB records created and persisted during recording) |
 | **LEB2 Submission** | YouTube link submitted separately in LEB2 alongside this self-contained Final PDF |
 

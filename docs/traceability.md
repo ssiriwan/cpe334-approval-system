@@ -3,7 +3,7 @@
 > **CPE 334 Final Delivery — Part C (20 pts)** · updated from Deliverable 1 Part B
 > **Project:** Corporate Expense & Purchase Request Approval System · **Theme 5**
 > **Authors:** Oum (67070501075) & T (67070501021)
-> **Status:** Final released — `v1.0.0-final` commit `2cf88693fbdcefdd12f490175f42873d41af4d70` (**19 test files / 98 tests PASS**, CI run `48754035145`; Playwright E2E **3/3 PASS**; Independent UAT **14/14 PASS**); Cloud Run revision `sd3cdaba1-00018-nm2`; measured evidence `docs/final/nfr-measurements.md`
+> **Status:** Final released — `v1.0.0-final` commit `2cf88693fbdcefdd12f490175f42873d41af4d70` (**19 test files / 98 tests PASS**, CI run `48754035145`; Playwright E2E **3/3 PASS**; Independent UAT **14/14 PASS**); Cloud Run pinned live revision `sd3cdaba1-00021-f4n` (assessed UAT rev `sd3cdaba1-00018-nm2`, identical `2cf8869` digest); measured evidence `docs/final/nfr-measurements.md`
 > **Rule:** PASS only when an executed test/measurement exists. PLANNED/INCOMPLETE never counted as passing coverage.
 
 ---
@@ -12,8 +12,8 @@
 
 | Req | Feature / responsibility | Sprint | AC or target | Planned test | Actual file / measurement | Final result | Version |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| FR-01 | F-01 Auth & session | S1 | AC-AUTH-01..05 | TEST-AUTH-01..05 | `server/tests/auth.test.ts` | **PASS** | `v0.1.0-sprint1` |
-| FR-02 | F-02 Request creation | S1 | AC-01, AC-02 | TEST-01, TEST-02, E2E-01 | `server/tests/requests.test.ts`, `e2e/` | **PASS** | `v0.1.0-sprint1` + CR-04 |
+| FR-01 | F-01 Auth & session | S1 | AC-AUTH-01..05 | TEST-AUTH-01..05 | `server/tests/auth.test.ts` | **PASS** | `v1.0.0-final` (`2cf8869`) |
+| FR-02 | F-02 Request creation | S1 | AC-01, AC-02 | TEST-01, TEST-02, E2E-01 | `server/tests/requests.test.ts`, `e2e/` | **PASS** | `v1.0.0-final` + CR-04 |
 | FR-03 | F-03 My requests / isolation + F-09 filters | S1/S3 | AC-03, AC-04, AC-17.1..17.5 | TEST-03/04, TEST-18.1..18.5 | `server/tests/requests.test.ts`, `search-filter.test.ts` | **PASS** | `v1.0.0-final` (`2cf8869`) |
 | FR-04 | F-04 queue/decision + F-07 stages | S1/S2 | AC-05..12, AC-15.x | TEST-05..13, TEST-16.x | `review.test.ts`, `multistage.test.ts` | **PASS** | `v1.0.0-final` (`2cf8869`) |
 | FR-05 | F-05 history write + audit view | S1/S2 | AC-06, AC-11, AC-13.x | TEST-06, TEST-13, TEST-14.x | `review.test.ts`, `history.test.ts` | **PASS** | `v1.0.0-final` (`2cf8869`) |
@@ -40,7 +40,7 @@
 
 | NFR | Target | Responsibility | Verification / measurement | Result |
 | :--- | :--- | :--- | :--- | :--- |
-| NFR-01 | bcrypt 12, JWT 8h, cookie flags, no secrets | System/F-01/F-11 | `docs/final/nfr-measurements.md`: **247 files scanned, 0 real secrets**; TEST-AUTH-01..05 | **PASS** |
+| NFR-01 | bcrypt 12, JWT 8h, cookie flags, no secrets | System/F-01/F-11 | `docs/final/nfr-measurements.md`: **340 files scanned, 0 real secrets**; TEST-AUTH-01..05 | **PASS** |
 | NFR-02 | p95 < 300 ms / 50 warm requests | F-09 lists/reports, F-10 admin, F-11 | 5 endpoints measured p95: **1.85 / 8.47 / 8.92 / 16.79 / 6.31 ms** (all < 300 ms) | **PASS** |
 | NFR-03 | restart + clean migrate/seed durable | F-02..F-05, F-11 | Local restart `REQ-20261210-0001` readback 200 + live Cloud Run redeploy persistence `UAT103-14` (`sd3cdaba1-00017-6v9 -> 00018-nm2`) | **PASS** |
 | NFR-04 | invalid input → 4xx, no stack trace | All endpoints | TEST-02/12/15.2/16.6/17.2/18.3/18.7/19.1/19.5..19.9 + error middleware | **PASS** |

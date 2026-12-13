@@ -58,13 +58,14 @@
 \setlength{\fboxrule}{0.5pt}
 
 \newcommand{\partheader}[2]{%
+  \phantomsection\addcontentsline{toc}{section}{#1}%
   \vspace{4pt}%
   \noindent\textbf{\textcolor{tggreen}{\LARGE #1}} \hfill \textbf{\small\textcolor{tgdark}{#2}}\par
   \vspace{2pt}\hrule height 1.2pt\vspace{6pt}%
 }
 
 \newcommand{\appendixheader}[2]{%
-  \clearpage
+  \clearpage\phantomsection\addcontentsline{toc}{section}{#1}%
   \noindent\textbf{\textcolor{tgdark}{\Large #1}} \hfill \textbf{\small\textcolor{tggreen}{#2}}\par
   \vspace{2pt}\hrule height 1.0pt\vspace{5pt}%
 }
@@ -118,7 +119,7 @@ Submitted Release Commit & \textbf{\texttt{2cf88693fbdcefdd12f490175f42873d41af4
 Deployed Application URL & \href{https://sd3cdaba1-4d7hbszvwq-as.a.run.app}{https://sd3cdaba1-4d7hbszvwq-as.a.run.app} (Google Cloud Run, \texttt{asia-southeast1}) \\
 Cloud Run Revision \& Digest & Assessed UAT re-test rev \texttt{sd3cdaba1-00018-nm2} (Deploy \texttt{48785595087}); pinned live rev \texttt{sd3cdaba1-00021-f4n} (Run \texttt{48825723939}) serving identical digest \texttt{sha256:dfa82c776d11...94612deb} \\
 Live Healthcheck Probe & \texttt{GET /api/health} $\to$ \texttt{\{"status":"ok","commit":"2cf88693fbdcefdd12f490175f42873d41af4d70"\}} \\
-Final Automated Suite & CI Run \texttt{48754035145} on \texttt{2cf8869}: \textbf{19 test files / 98 tests PASS} (0 failed, 0 skipped, 57.08s) + Playwright E2E \textbf{3/3 PASS} (25.9s) \\
+Final Automated Suite & CI Run \texttt{48754035145} on \texttt{2cf8869}: \textbf{19 test files / 98 tests PASS} (0 failed, 0 skipped, 57.08s) ; Playwright E2E (local run \#102, re-captured at final code 13 Dec) \textbf{3/3 PASS} --- separate from CI run above \\
 Independent Acceptance & Pangtao Team (Chawin \& Supichaya, 11 Dec 2026): \textbf{14/14 PASS} --- \textbf{Accepted with documented minor limitations} (0 open Critical/High defects) \\
 Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}), and Cloud Run deployment remain live through grading. Later commits on \texttt{main} are documentation-only and do not replace the assessed release image. \\
 \bottomrule
@@ -156,7 +157,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \end{center}
 
 
-\clearpage\label{part:a}
+\label{part:a}
 
 \partheader{Part A: Final Working Product}{35 Points}
 
@@ -164,7 +165,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \begin{quote}\small\itshape \textbf{Project:} Corporate Expense \& Purchase Request Approval System $\cdot$ \textbf{Theme 5}\end{quote}
 \begin{quote}\small\itshape \textbf{Team:} Pluak Daeng (ปลวกแดง) --- Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T)\end{quote}
 \begin{quote}\small\itshape \textbf{Assessed Final Release:} {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} $\cdot$ Commit {\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70}\end{quote}
-\begin{quote}\small\itshape \textbf{Deployed URL \& Revision:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}\end{quote}
+\begin{quote}\small\itshape \textbf{Deployed URL \& Revision:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ pinned live {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n} (assessed UAT rev {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}, identical {\ttfamily 2cf8869} digest)\end{quote}
 \begin{quote}\small\itshape \textbf{Integrated Verification:} CI {\ttfamily 48754035145} (\textbf{19 test files /\allowbreak{} 98 tests PASS}, 0 failed, 0 skipped) $\cdot$ Playwright E2E (\textbf{3/\allowbreak{}3 PASS}) $\cdot$ Independent UAT by Pangtao Team (\textbf{14/\allowbreak{}14 PASS}, Accepted with documented minor limitations)\end{quote}
 
 \vspace{2pt}\hrule height 0.5pt\vspace{4pt}
@@ -485,7 +486,7 @@ Security and access isolation are enforced by Express middleware ({\ttfamily req
 
 \subsection*{Program Demonstration Visual Evidence Gallery (\code{EV-F-01}--\code{EV-F-10})}
 
-Captured via Playwright (\code{e2e/final-journeys.spec.ts}, 3/3 PASS in 25.9s) and paired with the 15 verbatim backend API transcripts above. Tested code matches \code{v1.0.0-final} (\code{2cf8869}; PR \#128 modified only \code{Dockerfile}).
+Captured via Playwright (\code{e2e/final-journeys.spec.ts}, 3/3 PASS) re-run at final code \code{v1.0.0-final} (\code{2cf8869}) on 13 Dec 2026 and paired with the 15 verbatim backend API transcripts above (API behaviour unchanged since the original \#102 capture --- server code identical \code{8d06bbd}.. \code{2cf8869}; PR \#128 modified only \code{Dockerfile}).
 
 \begin{figure}[H]
   \centering
@@ -826,7 +827,7 @@ Known limitations are stated once in \textbf{Part~D \S4 (p.~\pageref{part:d})}.
 \begin{quote}\small\itshape \textbf{CPE 334 Final Delivery --- Part C (20 pts)} $\cdot$ updated from Deliverable 1 Part B\end{quote}
 \begin{quote}\small\itshape \textbf{Project:} Corporate Expense \& Purchase Request Approval System $\cdot$ \textbf{Theme 5}\end{quote}
 \begin{quote}\small\itshape \textbf{Authors:} Oum (67070501075) \& T (67070501021)\end{quote}
-\begin{quote}\small\itshape \textbf{Status:} Final released --- {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} commit {\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70} (\textbf{19 test files /\allowbreak{} 98 tests PASS}, CI run {\ttfamily 48754035145}; Playwright E2E \textbf{3/\allowbreak{}3 PASS}; Independent UAT \textbf{14/\allowbreak{}14 PASS}); Cloud Run revision {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}; measured evidence {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md}\end{quote}
+\begin{quote}\small\itshape \textbf{Status:} Final released --- {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} commit {\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70} (\textbf{19 test files /\allowbreak{} 98 tests PASS}, CI run {\ttfamily 48754035145}; Playwright E2E \textbf{3/\allowbreak{}3 PASS}; Independent UAT \textbf{14/\allowbreak{}14 PASS}); Cloud Run pinned live revision {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n} (assessed UAT rev {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}, identical {\ttfamily 2cf8869} digest); measured evidence {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md}\end{quote}
 \begin{quote}\small\itshape \textbf{Rule:} PASS only when an executed test/\allowbreak{}measurement exists. PLANNED/\allowbreak{}INCOMPLETE never counted as passing coverage.\end{quote}
 
 \vspace{2pt}\hrule height 0.5pt\vspace{4pt}
@@ -842,8 +843,8 @@ Known limitations are stated once in \textbf{Part~D \S4 (p.~\pageref{part:d})}.
 \endhead
 \bottomrule
 \endfoot
-FR-01 & F-01 Auth \& session & S1 & AC-AUTH-01..05 & TEST-AUTH-01..05 & {\ttfamily server/\allowbreak{}tests/\allowbreak{}auth.\allowbreak{}test.\allowbreak{}ts} & \textbf{PASS} & {\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1} \\
-FR-02 & F-02 Request creation & S1 & AC-01, AC-02 & TEST-01, TEST-02, E2E-01 & {\ttfamily server/\allowbreak{}tests/\allowbreak{}requests.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily e2e/\allowbreak{}} & \textbf{PASS} & {\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1} + CR-04 \\
+FR-01 & F-01 Auth \& session & S1 & AC-AUTH-01..05 & TEST-AUTH-01..05 & {\ttfamily server/\allowbreak{}tests/\allowbreak{}auth.\allowbreak{}test.\allowbreak{}ts} & \textbf{PASS} & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} ({\ttfamily 2cf8869}) \\
+FR-02 & F-02 Request creation & S1 & AC-01, AC-02 & TEST-01, TEST-02, E2E-01 & {\ttfamily server/\allowbreak{}tests/\allowbreak{}requests.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily e2e/\allowbreak{}} & \textbf{PASS} & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} + CR-04 \\
 FR-03 & F-03 My requests /\allowbreak{} isolation + F-09 filters & S1/\allowbreak{}S3 & AC-03, AC-04, AC-17.1..17.5 & TEST-03/\allowbreak{}04, TEST-18.1..18.5 & {\ttfamily server/\allowbreak{}tests/\allowbreak{}requests.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily search-\allowbreak{}filter.\allowbreak{}test.\allowbreak{}ts} & \textbf{PASS} & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} ({\ttfamily 2cf8869}) \\
 FR-04 & F-04 queue/\allowbreak{}decision + F-07 stages & S1/\allowbreak{}S2 & AC-05..12, AC-15.x & TEST-05..13, TEST-16.x & {\ttfamily review.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily multistage.\allowbreak{}test.\allowbreak{}ts} & \textbf{PASS} & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} ({\ttfamily 2cf8869}) \\
 FR-05 & F-05 history write + audit view & S1/\allowbreak{}S2 & AC-06, AC-11, AC-13.x & TEST-06, TEST-13, TEST-14.x & {\ttfamily review.\allowbreak{}test.\allowbreak{}ts}, {\ttfamily history.\allowbreak{}test.\allowbreak{}ts} & \textbf{PASS} & {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} ({\ttfamily 2cf8869}) \\
@@ -888,7 +889,7 @@ BR-07 Decision validation & F-04, F-07 & S1/\allowbreak{}S2 & AC-12 & TEST-12, T
 \endhead
 \bottomrule
 \endfoot
-NFR-01 & bcrypt 12, JWT 8h, cookie flags, no secrets & System/\allowbreak{}F-01/\allowbreak{}F-11 & {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md}: \textbf{247 files scanned, 0 real secrets}; TEST-AUTH-01..05 & \textbf{PASS} \\
+NFR-01 & bcrypt 12, JWT 8h, cookie flags, no secrets & System/\allowbreak{}F-01/\allowbreak{}F-11 & {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md}: \textbf{340 files scanned, 0 real secrets}; TEST-AUTH-01..05 & \textbf{PASS} \\
 NFR-02 & p95 < 300 ms /\allowbreak{} 50 warm requests & F-09 lists/\allowbreak{}reports, F-10 admin, F-11 & 5 endpoints measured p95: \textbf{1.85 /\allowbreak{} 8.47 /\allowbreak{} 8.92 /\allowbreak{} 16.79 /\allowbreak{} 6.31 ms} (all < 300 ms) & \textbf{PASS} \\
 NFR-03 & restart + clean migrate/\allowbreak{}seed durable & F-02..F-05, F-11 & Local restart {\ttfamily REQ-\allowbreak{}20261210-\allowbreak{}0001} readback 200 + live Cloud Run redeploy persistence {\ttfamily UAT103-\allowbreak{}14} ({\ttfamily sd3cdaba1-\allowbreak{}00017-\allowbreak{}6v9 -\allowbreak{}> 00018-\allowbreak{}nm2}) & \textbf{PASS} \\
 NFR-04 & invalid input $\to$ 4xx, no stack trace & All endpoints & TEST-02/\allowbreak{}12/\allowbreak{}15.2/\allowbreak{}16.6/\allowbreak{}17.2/\allowbreak{}18.3/\allowbreak{}18.7/\allowbreak{}19.1/\allowbreak{}19.5..19.9 + error middleware & \textbf{PASS} \\
@@ -971,16 +972,16 @@ v2.1 & 11 Dec 2026 & Final released {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-
 \subsection*{Measured Non-Functional Requirements Verification (F-11 / \#101)}
 
 \begin{quote}\small\itshape \textbf{Issue:} \#101 $\cdot$ \textbf{Contract:} {\ttfamily docs/\allowbreak{}sprints/\allowbreak{}sprint-\allowbreak{}3/\allowbreak{}f-\allowbreak{}11-\allowbreak{}hardening-\allowbreak{}deployment.\allowbreak{}md} v1.1\end{quote}
-\begin{quote}\small\itshape Measured on integrated {\ttfamily sprint-\allowbreak{}3-\allowbreak{}staging} candidate {\ttfamily 8d06bbd} (F-09 reporting PR \#117 + F-10 admin PR \#120 merged, CI green) + local PostgreSQL 17, refreshed 10 Dec 2026. Earlier measurements on {\ttfamily ed8fb1b} were superseded by this re-run.\end{quote}
+\begin{quote}\small\itshape Measured on integrated {\ttfamily sprint-\allowbreak{}3-\allowbreak{}staging} candidate {\ttfamily 8d06bbd} (F-09 reporting PR \#117 + F-10 admin PR \#120 merged, CI green) + local PostgreSQL 17, refreshed 10 Dec 2026. Earlier measurements on {\ttfamily ed8fb1b} were superseded by this re-run. Server code is unchanged between {\ttfamily 8d06bbd} and the final release {\ttfamily 2cf8869} (verified: {\ttfamily git diff 8d06bbd.\allowbreak{}.\allowbreak{}2cf8869 -\allowbreak{}-\allowbreak{} server/\allowbreak{}} is empty --- intervening changes are client UI, Dockerfile, tests/\allowbreak{}docs), so these measurements hold for the released server. Scripts: {\ttfamily scripts/\allowbreak{}secret\_\allowbreak{}scan.\allowbreak{}py}, {\ttfamily scripts/\allowbreak{}nfr02\_\allowbreak{}perf.\allowbreak{}py} (50 sequential requests after 5 warm-ups per endpoint; the SRS NFR-02 target wording says concurrent --- sequential single-client latency is what was executed and is disclosed here).\end{quote}
 \begin{quote}\small\itshape No invented numbers: every value below came from an executed command.\end{quote}
 
 \subsubsection*{NFR-01 Security --- PASS}
 Command: {\ttfamily python scripts/\allowbreak{}secret\_\allowbreak{}scan.\allowbreak{}py} (regex scan over all {\ttfamily git ls-\allowbreak{}files} tracked files; known synthetic demo password and documented placeholders classified separately).
 Output:
 \begin{lstlisting}
-TRACKED FILES SCANNED: 247
+TRACKED FILES SCANNED: 340
 REAL-SECRET FINDINGS: 0
-EXPECTED SYNTHETIC/PLACEHOLDER OCCURRENCES: 25
+EXPECTED SYNTHETIC/PLACEHOLDER OCCURRENCES: 38
 \end{lstlisting}
 Cookie flags ({\ttfamily httpOnly}, {\ttfamily sameSite=lax}, {\ttfamily secure} in production), bcrypt cost 12, JWT HS256/\allowbreak{}8h are enforced in code and covered by TEST-AUTH-01..05. CSRF token /\allowbreak{} rate limiting /\allowbreak{} audit export: \textbf{documented decision --- deferred}, requires an approved change record; not implemented.
 
@@ -1010,10 +1011,10 @@ Clean-clone {\ttfamily migrate deploy} + idempotent seed were already verified i
 Negative/\allowbreak{}boundary suites assert 4xx with explicit codes and no stack trace: TEST-02, TEST-12, TEST-15.2/\allowbreak{}15.5, TEST-16.6, TEST-17.2/\allowbreak{}17.5, TEST-18.3, TEST-18.7, TEST-AUTH-02, and F-10 TEST-19.1 (non-admin 403), TEST-19.5 (invalid assignee 400), TEST-19.6 (admin review 403), TEST-19.7 (stage mismatch 400), TEST-19.8 (terminal reassignment 400), TEST-19.9 (non-admin list 403). Central error middleware maps {\ttfamily AppError}, {\ttfamily ZodError}, Multer errors and oversized bodies; unexpected errors return a generic 500.
 
 \subsubsection*{NFR-05 Testability --- PASS}
-18 test files /\allowbreak{} 92 tests pass on the integrated candidate {\ttfamily 8d06bbd} (CI run {\ttfamily 48580924108}); every executed AC in the AC$\to$TEST registry has at least one automated test, now including F-09 reporting (TEST-18.6..18.8 + SummaryCard UI tests) and F-10 admin (TEST-19.1..19.9 + AdminPage test). Final E2E/\allowbreak{}UAT/\allowbreak{}video evidence is tracked separately (\#102/\allowbreak{}\#103/\allowbreak{}\#108) and is not counted here.
+19 test files /\allowbreak{} 98 tests pass on the final release {\ttfamily 2cf8869} (CI run {\ttfamily 48754035145}); every executed AC in the AC$\to$TEST registry has at least one automated test, including F-09 reporting (TEST-18.6..18.8 + SummaryCard UI tests) and F-10 admin (TEST-19.1..19.9 + AdminPage test). Playwright E2E (3/\allowbreak{}3, \#102; local run re-captured at final code 13 Dec) and independent Pangtao UAT (14/\allowbreak{}14, \#103) are reported in Part D and are not counted in the CI total.
 
-\subsubsection*{NFR-06 Deployability --- PASS (pending final release)}
-{\ttfamily ci-\allowbreak{}docker.\allowbreak{}yml} runs on {\ttfamily sprint-\allowbreak{}3-\allowbreak{}staging} (\#110) and builds/\allowbreak{}tests the Docker image with a {\ttfamily /\allowbreak{}api/\allowbreak{}health} smoke check. {\ttfamily deploy.\allowbreak{}yml} deploys from {\ttfamily main} and verifies {\ttfamily /\allowbreak{}api/\allowbreak{}health} reports the release commit --- proved for {\ttfamily v0.\allowbreak{}2.\allowbreak{}0-\allowbreak{}sprint2} /\allowbreak{} {\ttfamily 125a6cb} in {\ttfamily docs/\allowbreak{}deliverable-\allowbreak{}2/\allowbreak{}part-\allowbreak{}e-\allowbreak{}release-\allowbreak{}readiness.\allowbreak{}md}. The final {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} health match is recorded in \#106.
+\subsubsection*{NFR-06 Deployability --- PASS (final)}
+{\ttfamily ci-\allowbreak{}docker.\allowbreak{}yml} runs on {\ttfamily sprint-\allowbreak{}3-\allowbreak{}staging} (\#110) and builds/\allowbreak{}tests the Docker image with a {\ttfamily /\allowbreak{}api/\allowbreak{}health} smoke check. {\ttfamily deploy.\allowbreak{}yml} deploys from {\ttfamily main} and verifies {\ttfamily /\allowbreak{}api/\allowbreak{}health} reports the release commit --- proved for {\ttfamily v0.\allowbreak{}2.\allowbreak{}0-\allowbreak{}sprint2} /\allowbreak{} {\ttfamily 125a6cb} in {\ttfamily docs/\allowbreak{}deliverable-\allowbreak{}2/\allowbreak{}part-\allowbreak{}e-\allowbreak{}release-\allowbreak{}readiness.\allowbreak{}md}. Final release verified: Deploy run {\ttfamily 48785595087} and rollback-pin run {\ttfamily 48825723939} on {\ttfamily 2cf8869}; pinned live revision {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n}; {\ttfamily /\allowbreak{}api/\allowbreak{}health} = {\ttfamily 2cf8869} (Part D \S{}6).
 
 \subsubsection*{DoD /\allowbreak{} disclosure}
 \begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]
@@ -1038,7 +1039,7 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
 \begin{quote}\small\itshape \textbf{Project:} Corporate Expense \& Purchase Request Approval System $\cdot$ \textbf{Theme 5}\end{quote}
 \begin{quote}\small\itshape \textbf{Team:} Pluak Daeng (ปลวกแดง) --- Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T)\end{quote}
 \begin{quote}\small\itshape \textbf{Assessed Final Release:} {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} $\cdot$ Commit {\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70}\end{quote}
-\begin{quote}\small\itshape \textbf{Live Cloud Run Service:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ Revision {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}\end{quote}
+\begin{quote}\small\itshape \textbf{Live Cloud Run Service:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ Pinned live revision {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n} (assessed UAT rev {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}, identical digest)\end{quote}
 
 \vspace{2pt}\hrule height 0.5pt\vspace{4pt}
 
@@ -1239,8 +1240,8 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \endhead
 \bottomrule
 \endfoot
-\textbf{{\ttfamily F-\allowbreak{}PB-\allowbreak{}01}} ({\ttfamily \#39}) & Lab 6 Partner UAT ({\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1}) & Medium & Validation/\allowbreak{}UI defect flagged by independent partner tester & {\ttfamily 854aa67} (PR {\ttfamily \#51}, TDD RED {\ttfamily 97a01a6}) & Re-tested \textbf{PASS} (Lab 6 PR {\ttfamily \#50}, preserved in regression suite) \\
-\textbf{{\ttfamily F-\allowbreak{}PB-\allowbreak{}02}} ({\ttfamily \#39}) & Lab 6 Partner UAT ({\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1}) & Medium & Decision/\allowbreak{}display defect flagged by independent partner tester & {\ttfamily 854aa67} (PR {\ttfamily \#51}, TDD RED {\ttfamily 97a01a6}) & Re-tested \textbf{PASS} (Lab 6 PR {\ttfamily \#50}, preserved in regression suite) \\
+\textbf{{\ttfamily F-\allowbreak{}PB-\allowbreak{}01}} ({\ttfamily \#39}) & Lab 6 Partner UAT ({\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1}, runtime {\ttfamily f371c23}) & \textbf{Major} & Valid 2-decimal amount {\ttfamily 1234567.\allowbreak{}89} rejected --- float {\ttfamily v*100} rounding ({\ttfamily 123456788.\allowbreak{}99999999}) in client+server validation (case {\ttfamily UAT-\allowbreak{}PB-\allowbreak{}03}, AC-01/\allowbreak{}BR-04) & {\ttfamily 854aa67}, merge {\ttfamily 90e9fac} (PR {\ttfamily \#51}, TDD RED {\ttfamily 97a01a6}) & Partner re-test \textbf{PASS} on corrected release rev {\ttfamily sd3cdaba1-\allowbreak{}00010-\allowbreak{}lxj} (23 Nov 2026; acceptance Decision B signed after retest); regression preserved in suite ({\ttfamily requests.\allowbreak{}test.\allowbreak{}ts} F-PB-01) \\
+\textbf{{\ttfamily F-\allowbreak{}PB-\allowbreak{}02}} ({\ttfamily \#39}) & Lab 6 Partner UAT ({\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1}, runtime {\ttfamily f371c23}) & \textbf{Minor} & Oversized request body returned {\ttfamily 500 INTERNAL\_\allowbreak{}ERROR} instead of 4xx --- {\ttfamily entity.\allowbreak{}too.\allowbreak{}large} unmapped in the error handler (case {\ttfamily UAT-\allowbreak{}PB-\allowbreak{}04}, AC-02/\allowbreak{}AC-04/\allowbreak{}NFR-04) & {\ttfamily 854aa67}, merge {\ttfamily 90e9fac} (PR {\ttfamily \#51}, TDD RED {\ttfamily 97a01a6}) & Partner re-test \textbf{PASS} on rev {\ttfamily sd3cdaba1-\allowbreak{}00010-\allowbreak{}lxj} (live smoke: 200k body $\to$ {\ttfamily 400 VALIDATION\_\allowbreak{}ERROR}); regression preserved ({\ttfamily requests.\allowbreak{}test.\allowbreak{}ts} F-PB-02) \\
 \textbf{{\ttfamily D-\allowbreak{}UAT103-\allowbreak{}01}} ({\ttfamily \#127}) & Final UAT Round 1 ({\ttfamily a206778}, rev {\ttfamily sd3cdaba1-\allowbreak{}00017-\allowbreak{}6v9}) & \textbf{High} & {\ttfamily POST /\allowbreak{}api/\allowbreak{}requests/\allowbreak{}:\allowbreak{}id/\allowbreak{}attachments} returned {\ttfamily 500 INTERNAL\_\allowbreak{}ERROR} on Cloud Run because the container ran as {\ttfamily USER node} without a writable {\ttfamily /\allowbreak{}app/\allowbreak{}uploads} directory & {\ttfamily 9bdfbb0} /\allowbreak{} {\ttfamily 2cf8869} (PR {\ttfamily \#128}: {\ttfamily RUN mkdir -\allowbreak{}p /\allowbreak{}app/\allowbreak{}uploads \&\& chown -\allowbreak{}R node:\allowbreak{}node /\allowbreak{}app/\allowbreak{}uploads}) & Re-tested \textbf{PASS} by Pangtao on {\ttfamily 2cf8869} /\allowbreak{} {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2} (2026-12-11 20:00 ICT, {\ttfamily EV-\allowbreak{}UAT103-\allowbreak{}08-\allowbreak{}retest-\allowbreak{}api.\allowbreak{}md}) \\
 \end{longtable}
 \endgroup
@@ -1283,9 +1284,9 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \textbf{2. Automated Tests} & Full build + regression suite green on final commit; meaningful assertions; 0 disabled/\allowbreak{}skipped & \textbf{MET} --- CI Run {\ttfamily 48754035145} on {\ttfamily 2cf8869}: \textbf{19 files /\allowbreak{} 98 tests PASS}, {\ttfamily 0 failed}, {\ttfamily 0 skipped}; E2E \textbf{3/\allowbreak{}3 PASS} \\
 \textbf{3. Review \& Integration} & Contract-first, bounded branches, non-author reviews, staging integration, recorded main releases & \textbf{MET} --- Verified across all 3 sprints ({\ttfamily docs/\allowbreak{}final/\allowbreak{}part-\allowbreak{}b-\allowbreak{}engineering-\allowbreak{}history.\allowbreak{}md}, PR {\ttfamily \#16}, {\ttfamily \#117}, {\ttfamily \#125}, {\ttfamily \#128}) \\
 \textbf{4. Independent Acceptance} & Independent partner UAT executed on final deployment; defects fixed \& re-tested & \textbf{MET} --- Pangtao Team \textbf{14/\allowbreak{}14 PASS} ({\ttfamily D-\allowbreak{}UAT103-\allowbreak{}01} fixed in {\ttfamily \#128}, re-tested PASS; {\ttfamily docs/\allowbreak{}final/\allowbreak{}uat-\allowbreak{}103-\allowbreak{}execution-\allowbreak{}log.\allowbreak{}md}) \\
-\textbf{5. Deployment \& Persistence} & Deployed from {\ttfamily main} via pipeline; {\ttfamily /\allowbreak{}api/\allowbreak{}health} matches tag; durable data survives redeploy & \textbf{MET} --- Deploy Run {\ttfamily 48785595087}, {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}, {\ttfamily /\allowbreak{}api/\allowbreak{}health} = {\ttfamily 2cf8869}, {\ttfamily UAT103-\allowbreak{}14} PASS \\
+\textbf{5. Deployment \& Persistence} & Deployed from {\ttfamily main} via pipeline; {\ttfamily /\allowbreak{}api/\allowbreak{}health} matches tag; durable data survives redeploy & \textbf{MET} --- Deploy Run {\ttfamily 48785595087}, {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n} (pinned; same digest as assessed {\ttfamily 00018-\allowbreak{}nm2}), {\ttfamily /\allowbreak{}api/\allowbreak{}health} = {\ttfamily 2cf8869}, {\ttfamily UAT103-\allowbreak{}14} PASS \\
 \textbf{6. Engineering Documents} & Final SRS, Feature Inventory, System SDS, all contracts/\allowbreak{}AC/\allowbreak{}STS, Traceability Matrix match code & \textbf{MET} --- Updated \& verified in {\ttfamily docs/\allowbreak{}srs.\allowbreak{}md}, {\ttfamily docs/\allowbreak{}features.\allowbreak{}md}, {\ttfamily docs/\allowbreak{}system-\allowbreak{}sds.\allowbreak{}md}, {\ttfamily docs/\allowbreak{}traceability.\allowbreak{}md}, {\ttfamily docs/\allowbreak{}sprints/\allowbreak{}} \\
-\textbf{7. Configuration \& Secrets} & Reproducible Docker/\allowbreak{}env/\allowbreak{}migration/\allowbreak{}seed setup; synthetic data only; 0 real secrets in repo/\allowbreak{}PDF & \textbf{MET} --- {\ttfamily secret\_\allowbreak{}scan.\allowbreak{}py}: \textbf{247 files, 0 real secrets}; {\ttfamily .\allowbreak{}env.\allowbreak{}example} \& {\ttfamily README.\allowbreak{}md} current; Cloud SQL + Secret Manager \\
+\textbf{7. Configuration \& Secrets} & Reproducible Docker/\allowbreak{}env/\allowbreak{}migration/\allowbreak{}seed setup; synthetic data only; 0 real secrets in repo/\allowbreak{}PDF & \textbf{MET} --- {\ttfamily secret\_\allowbreak{}scan.\allowbreak{}py}: \textbf{340 files, 0 real secrets}; {\ttfamily .\allowbreak{}env.\allowbreak{}example} \& {\ttfamily README.\allowbreak{}md} current; Cloud SQL + Secret Manager \\
 \end{longtable}
 \endgroup
 
@@ -1308,7 +1309,7 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \textbf{Delivery Pipeline Run} & {\ttfamily .\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}deploy.\allowbreak{}yml} Run \textbf{{\ttfamily 48785595087}} ({\ttfamily 2026-\allowbreak{}12-\allowbreak{}11T12:\allowbreak{}46:\allowbreak{}56Z} -- {\ttfamily 12:\allowbreak{}52:\allowbreak{}26Z}, \textbf{success}) \\
 \textbf{Cloud Run Migration Job} & {\ttfamily sd3cdaba1-\allowbreak{}migrate} execution \textbf{{\ttfamily sd3cdaba1-\allowbreak{}migrate-\allowbreak{}8f8jr}} ({\ttfamily prisma migrate deploy} --- 4 migrations already applied, no data reset) \\
 \textbf{Deployed Image Digest} & {\ttfamily asia-\allowbreak{}southeast1-\allowbreak{}docker.\allowbreak{}pkg.\allowbreak{}dev/\allowbreak{}cpe-\allowbreak{}se-\allowbreak{}course-\allowbreak{}2026/\allowbreak{}sd3cdaba1/\allowbreak{}sd3cdaba1@sha256:\allowbreak{}dfa82c776d115506\allowbreak{}5611d86a308d4ca2\allowbreak{}2f65cb6e0e0f3869\allowbreak{}38e4ccba94612deb} \\
-\textbf{Public URL \& Active Revision} & {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ \textbf{{\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}} (100\% traffic) \\
+\textbf{Public URL \& Active Revision} & {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} $\cdot$ \textbf{{\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n}} pinned live (100\% traffic; rollback-pin to the assessed {\ttfamily 2cf8869} image --- UAT round-2 revision was {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}, identical digest) \\
 \textbf{Post-Deploy Health Check} & {\ttfamily GET /\allowbreak{}api/\allowbreak{}health} -> {\ttfamily commit:\allowbreak{} "2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70"} (verified both in deploy smoke step and by Pangtao at 19:59 ICT) \\
 \textbf{Post-Deploy Persistence Proof} & {\ttfamily UAT103-\allowbreak{}14} ({\ttfamily EV-\allowbreak{}UAT103-\allowbreak{}14-\allowbreak{}api.\allowbreak{}md}): {\ttfamily REQ-\allowbreak{}20261211-\allowbreak{}0003} created before redeploy ({\ttfamily sd3cdaba1-\allowbreak{}00017-\allowbreak{}6v9}) retrieved intact after redeploy ({\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}) with {\ttfamily status=APPROVED}, {\ttfamily stage=2}, {\ttfamily amount=8600.\allowbreak{}00}, and all 4 identical {\ttfamily ApprovalHistory} rows \\
 \textbf{Availability \& Freeze Statement} & Tag {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} ({\ttfamily 2cf8869}), the GitHub repository, and Cloud Run service {\ttfamily sd3cdaba1} remain live and accessible through the grading period. Subsequent commits on {\ttfamily main} are documentation-only and do not alter the deployed application image or tag {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final}. \\
@@ -1385,7 +1386,7 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \textbf{YouTube Access Link} & \url{https://youtu.be/GrBKqlsTZ3M} \\
 \textbf{Visibility \& Access Check} & \textbf{Unlisted ("Anyone with the link can view")} --- verified playable in a logged-out Incognito browser window on 13 Dec 2026 \\
 \textbf{Duration} & \textbf{5:04} (within the 10-minute ceiling: Final Delivery \S{}2 allows at most 10 minutes, and the course TA adjusted the \S{}3.5 four-minute maximum to 10 minutes on 13 Dec 2026) \\
-\textbf{Co-Presenters} & Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T) --- presenting together side-by-side in the same physical room and single camera frame (not separate video-call windows) \\
+\textbf{Co-Presenters} & Siriwan Yindeephot ({\ttfamily 67070501075}, Oum) \& Thanaboon Tikaew ({\ttfamily 67070501021}, T) --- presenting together side-by-side in the same physical room and single camera frame, both visible on camera throughout the recording (not separate video-call windows) \\
 \textbf{Assessed Release Shown} & Tag \textbf{{\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final}} ({\ttfamily 2cf8869}) deployed live at {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} (no mockups; live DB records created and persisted during recording) \\
 \textbf{LEB2 Submission} & YouTube link submitted separately in LEB2 alongside this self-contained Final PDF \\
 \end{longtable}
@@ -1610,8 +1611,8 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \textbf{NFR-02} & Performance & เวลาตอบสนอง p95 < 300 ms สำหรับ API ทั้งหมดใน Sprint 1 ภายใต้ local load 50 concurrent requests (warm DB); การดึงรายการไม่เกิดปัญหา N+1 queries & Supertest execution timer /\allowbreak{} autocannon script & S1 Baseline; S3 Recheck \\
 \textbf{NFR-03} & Persistence \& Durability & ข้อมูลคำขอและประวัติทั้งหมดต้องคงอยู่หลัง restart เซิร์ฟเวอร์; รัน database migration และ idempotent seed ได้ซ้ำจากฐานข้อมูลเปล่า & Restart verification test + {\ttfamily prisma migrate reset} + seed script & S1; Lab 5 Deployment \\
 \textbf{NFR-04} & Validation \& Error Safety & 100\% ของ invalid payload ส่งคืน status 4xx พร้อมรหัส error code มาตรฐาน; ห้ามส่งคืน stack trace หรือ 500 สำหรับข้อผิดพลาดที่คาดหมายได้ & Negative \& boundary unit/\allowbreak{}integration tests & S1 \\
-\textbf{NFR-05} & Testability \& Traceability & 100\% ของ AC ใน Sprint 1 \textbf{และ Sprint 2} ต้องมี automated test อย่างน้อย 1 ตัว; Critical journeys มี Playwright E2E & Traceability matrix + AC/\allowbreak{}TEST registry; 75 tests passing on candidate ({\ttfamily 14 files}) & S1 /\allowbreak{} S2 \\
-\textbf{NFR-06} & Deployability \& Config & รันผ่าน Docker โดยอ่าน env ทั้งหมด, ไม่มี hardcoded secret, มี {\ttfamily /\allowbreak{}api/\allowbreak{}health}; F-08 เพิ่ม {\ttfamily UPLOAD\_\allowbreak{}DIR}, {\ttfamily MAX\_\allowbreak{}ATTACHMENT\_\allowbreak{}MB} (เฉพาะชื่อตัวแปรในเอกสาร) & Docker build/\allowbreak{}run + env inspection; CI quality gate on {\ttfamily sprint-\allowbreak{}2-\allowbreak{}staging} & Design S1; Verify Lab 5; CI S2 \\
+\textbf{NFR-05} & Testability \& Traceability & 100\% ของ AC ใน Sprint 1 \textbf{และ Sprint 2} ต้องมี automated test อย่างน้อย 1 ตัว; Critical journeys มี Playwright E2E & Traceability matrix + AC/\allowbreak{}TEST registry; 19 test files /\allowbreak{} 98 tests passing on {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} ({\ttfamily 2cf8869}, CI {\ttfamily 48754035145}); see {\ttfamily docs/\allowbreak{}final/\allowbreak{}nfr-\allowbreak{}measurements.\allowbreak{}md} & S1 /\allowbreak{} S2 \\
+\textbf{NFR-06} & Deployability \& Config & รันผ่าน Docker โดยอ่าน env ทั้งหมด, ไม่มี hardcoded secret, มี {\ttfamily /\allowbreak{}api/\allowbreak{}health}; F-08 เพิ่ม {\ttfamily UPLOAD\_\allowbreak{}DIR}, {\ttfamily MAX\_\allowbreak{}ATTACHMENT\_\allowbreak{}MB} (เฉพาะชื่อตัวแปรในเอกสาร) & Docker build/\allowbreak{}run + env inspection; CI + Deploy on {\ttfamily main}; live {\ttfamily /\allowbreak{}api/\allowbreak{}health} = {\ttfamily 2cf8869} (pinned rev {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n}) & Design S1; Verify Lab 5; CI S2 \\
 \end{longtable}
 \endgroup
 
@@ -1621,7 +1622,7 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 
 \begingroup
 \footnotesize
-\begin{longtable}{@{}L{1.29cm}L{3.68cm}L{5.22cm}L{6.45cm}@{}}
+\begin{longtable}{@{}L{1.29cm}L{3.80cm}L{5.17cm}L{6.38cm}@{}}
 \toprule
 \textbf{ID} & \textbf{Type} & \textbf{Title} & \textbf{Description \& Rationale} \\
 \midrule
@@ -1647,8 +1648,8 @@ Independent acceptance testing was performed by the \textbf{Pangtao Team (Chawin
 \textbf{D-17} & Decision (F-07 v1.1) & Third seeded reviewer & เพิ่ม {\ttfamily finance.\allowbreak{}reviewer@cpe334.\allowbreak{}local} เพื่อให้มี stage-2 reviewer ที่แตกต่างจาก requester และ stage 1 เสมอ โดยไม่เปลี่ยน CR-04 mapping (ป้องกัน regression ของ TEST-01f) \\
 \textbf{D-18} & Decision (F-08) & Attachment storage policy & เก็บไฟล์ใน {\ttfamily uploads/\allowbreak{}} (gitignored) ผ่าน API ที่ authorize ทุกครั้ง; whitelist PDF/\allowbreak{}PNG/\allowbreak{}JPEG, $\le$ 5 MB, ชื่อไฟล์บน disk เป็น UUID; ไม่มี delete endpoint ใน Sprint 2 \\
 \textbf{D-19} & Decision (F-09) & Server-side filters & ใช้ query params บน {\ttfamily /\allowbreak{}my} และ {\ttfamily /\allowbreak{}pending} + {\ttfamily AND} กับ ownership predicate; filter ต้องไม่ขยายสิทธิ์; ช่วงวันเป็น Asia/\allowbreak{}Bangkok แบบ inclusive \\
-\textbf{D-20} & Decision (S2 evidence) & Honest status labels & F-10/\allowbreak{}F-11 มี contract แต่ไม่มี AC ที่รัน $\to$ ต้องระบุเป็น \textit{planned} ในตาราง traceability และ PDF Part C \\
-\textbf{Q-01} & Open (S3) & Global Admin Visibility & ใน Sprint 3 ผู้ดูแลระบบควรมีสิทธิ์ดูคำขอของทุกแผนกหรือไม่ (ต้องตกลงตอนทำ F-10) \\
+\textbf{D-20} & Decision (S2 evidence) & Honest status labels & F-10/\allowbreak{}F-11 เดิมมีเพียง contract ใน Sprint 2 $\to$ ระบุเป็น \textit{planned} ณ เวลานั้น; อัปเดต 13 ธ.ค. 2026: implemented และ PASS บน {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} (ดู \S{}9) \\
+\textbf{Q-01} & Resolved (F-10, Sprint 3) & Global Admin Visibility & Admin เห็น users ทั้งหมดและรายการคำขอที่ assignable ผ่าน {\ttfamily /\allowbreak{}admin} ได้ แต่ตัดสินคำขอใด ๆ ไม่ได้ (403) --- ตาม F-10 contract \\
 \textbf{Q-02} & Resolved (D-16/\allowbreak{}F-06) & Return for Revision Rules & ยื่นใหม่แล้ว \textbf{assign ใหม่ตาม CR-04} จาก amount/\allowbreak{}category/\allowbreak{}time ปัจจุบัน ไม่ใช่ reviewer คนเดิมเสมอไป \\
 \textbf{Q-03} & Resolved (D-18/\allowbreak{}F-08) & Attachment Storage Strategy & $\le$ 5 MB, PDF/\allowbreak{}PNG/\allowbreak{}JPEG, local {\ttfamily uploads/\allowbreak{}}, authorize ผ่าน API ทุกครั้ง \\
 \end{longtable}
@@ -1945,7 +1946,7 @@ All demo accounts use a synthetic local password documented in the README. No pr
 \item Authorization checks role, ownership, assignment, and state in the required order.
 \item Hiding a button is not authorization; the API must return the correct {\ttfamily 401}/\allowbreak{}{\ttfamily 403}/\allowbreak{}{\ttfamily 400} error.
 \item {\ttfamily REVIEWER} may create requests in Sprint 1 so that BR-01 no-self-approval can be tested with a real reviewer-owned request.
-\item {\ttfamily ADMIN} is present in the enum for future work only; it is not seeded and has no Sprint 1 endpoint.
+\item {\ttfamily ADMIN} is present in the enum for future work only; it is not seeded and has no Sprint 1 endpoint. \textit{(Sprint 3: ADMIN activated with a seeded account and endpoints --- see \S{}14.)}
 \end{itemize}
 
 \paragraph*{4.2 Endpoint permission matrix}
@@ -2381,7 +2382,7 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 \paragraph*{13.5 Known limitations of the candidate}
 
 \begin{itemize}[noitemsep,topsep=2pt,leftmargin=*]
-\item {\ttfamily ADMIN} role/\allowbreak{}endpoints remain planned (F-10).
+\item {\ttfamily ADMIN} role/\allowbreak{}endpoints implemented in Sprint 3 (F-10) --- see \S{}14 below; this \S{}13 list is the Sprint 1/\allowbreak{}2 baseline.
 \item Multi-stage is bounded at two stages; {\ttfamily RETURN} from {\ttfamily PENDING\_\allowbreak{}STAGE2} is rejected.
 \item Attachments are append-only in Sprint 2 (no delete/\allowbreak{}update) and the MIME check trusts the declared content type.
 \item Stateless JWT logout still leaves a stolen token valid until expiry.
@@ -5851,7 +5852,7 @@ D-UAT103-01 (\href{https://github.com/ssiriwan/cpe334-approval-system/issues/127
 \endhead
 \bottomrule
 \endfoot
-\textbf{1} & The PDF contains every required part and a page-based navigation table; the rubric totals 100 points. & \textbf{PASS} & Front Matter Navigation Table (p. 1) maps Parts A (35), B (15), C (20), D (20), E (10) = \textbf{100 pts} + Appendices A--F with dynamic internal page references. \\
+\textbf{1} & The PDF contains every required part and a page-based navigation table; the rubric totals 100 points. & \textbf{PASS} & Front Matter Navigation Table (p. 1) maps Parts A (35), B (15), C (20), D (20), E (10) = \textbf{100 pts} + Appendices A--J with dynamic internal page references. \\
 \textbf{2} & The full required engineering documents and selected evidence appear inside the PDF. & \textbf{PASS} & Complete Final SRS (App. A), Feature Inventory (App. B), System SDS (App. C), all Feature Contracts {\ttfamily F-\allowbreak{}01}..{\ttfamily F-\allowbreak{}11} + {\ttfamily CR-\allowbreak{}05} (App. D), Traceability Matrix v2.1 \& NFR Measurements (Part C), 15 API transcripts + 10 UI screenshots {\ttfamily EV-\allowbreak{}F-\allowbreak{}01.\allowbreak{}.\allowbreak{}10} (Part A), 2 verbatim PR chains (Part B), CI output + 2 test excerpts (Part D), and signed Pangtao UAT record (App. E) are rendered directly inside this PDF. \\
 \textbf{3} & Feature and requirement statuses disclose incomplete, failed and skipped work. & \textbf{PASS} & All 11 baseline features ({\ttfamily F-\allowbreak{}01}..{\ttfamily F-\allowbreak{}11}), {\ttfamily FR-\allowbreak{}01}..{\ttfamily 11}, {\ttfamily BR-\allowbreak{}01}..{\ttfamily 07}, and {\ttfamily NFR-\allowbreak{}01}..{\ttfamily 06} are {\ttfamily PASS} (0 failed, 0 skipped, 0 unfinished required features). Minor accepted limitations \& technical debt ({\ttfamily TD-\allowbreak{}01}..{\ttfamily TD-\allowbreak{}05}) are disclosed transparently in Part D \S{}4. \\
 \textbf{4} & Program, test, CI and deployment evidence identify the assessed versions. & \textbf{PASS} & Every section stamps \textbf{{\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final}} /\allowbreak{} \textbf{{\ttfamily 2cf88693fbdcefdd\allowbreak{}12f490175f42873d41af4d70}}, CI Run {\ttfamily 48754035145}, Deploy Run {\ttfamily 48785595087} ({\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2}), and pinned live revision {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n} (Run {\ttfamily 48825723939}, identical digest). \\
@@ -6033,7 +6034,7 @@ v1.0 & 28 Nov 2026 & Initial migration bundle and verification note. & Issue \#7
 \begin{quote}\small\itshape \textbf{Final Integrated Product Release --- {\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} (Sprints 1--3 Complete)}\end{quote}
 \begin{quote}\small\itshape \textbf{Course:} CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/\allowbreak{}2026)\end{quote}
 \begin{quote}\small\itshape \textbf{Theme:} Theme 5 --- Workflow and Approval System (Corporate Expense \& Purchase Requests)\end{quote}
-\begin{quote}\small\itshape \textbf{Live Deployment:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} ({\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} $\cdot$ {\ttfamily 2cf8869} $\cdot$ revision {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2})\end{quote}
+\begin{quote}\small\itshape \textbf{Live Deployment:} {\ttfamily https:\allowbreak{}/\allowbreak{}/\allowbreak{}sd3cdaba1-\allowbreak{}4d7hbszvwq-\allowbreak{}as.\allowbreak{}a.\allowbreak{}run.\allowbreak{}app} ({\ttfamily v1.\allowbreak{}0.\allowbreak{}0-\allowbreak{}final} $\cdot$ {\ttfamily 2cf8869} $\cdot$ pinned live revision {\ttfamily sd3cdaba1-\allowbreak{}00021-\allowbreak{}f4n}, serving the assessed {\ttfamily 2cf8869} digest; UAT round-2 revision was {\ttfamily sd3cdaba1-\allowbreak{}00018-\allowbreak{}nm2})\end{quote}
 \begin{quote}\small\itshape \textbf{Authors (Team Pluak Daeng /\allowbreak{} ปลวกแดง):}\end{quote}
 \begin{quote}\small\itshape - Siriwan Yindeephot /\allowbreak{} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan})\end{quote}
 \begin{quote}\small\itshape - Thanaboon Tikaew /\allowbreak{} T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
@@ -10662,7 +10663,7 @@ model Attachment {
 
 \appendixheader{Appendix J: Complete Project Document Archive}{Every remaining repository MD, verbatim}\label{app:j}
 
-\begin{quote}\small\textbf{Completeness note:} This appendix reproduces \textit{every remaining Markdown document in the repository} verbatim (historical lab records, Deliverable 2 archive, and process notes), so the submitted PDF is fully self-contained without opening separate files. Where a historical record was superseded by later final documents (Parts A-E and Appendices A-I), the final record governs; these texts are preserved as the engineering trail required by Part B. \texttt{MASTER\_PLAN.md} is byte-identical to \texttt{AGENTS.md} (same MD5) and is therefore printed once at J.1.
+\begin{quote}\small\textbf{Completeness note:} This appendix reproduces \textit{every remaining Markdown document in the repository} verbatim (historical lab records, Deliverable 2 archive, and process notes), so the submitted PDF is fully self-contained without opening separate files. Where a historical record was superseded by later final documents (Parts A-E and Appendices A-I), the final record governs; these texts are preserved as the engineering trail required by Part B. \texttt{MASTER\_PLAN.md} is byte-identical to \texttt{AGENTS.md} (same MD5) and is therefore printed once at J.1. Historical records may carry the superseded surname spelling \texttt{Yindeepot} (Lab 6 re-test result; Lab 7 readiness retro); correct spelling: \texttt{Yindeephot}. Sections J.6--J.23 are historical lab records.
 \end{quote}
 
 \subsection*{J.1 Master Plan and Engineering Guide (AGENTS.md; MASTER\_PLAN.md is an identical duplicate)}
@@ -12213,7 +12214,7 @@ Feature contracts for Sprint 1 are committed before implementation:
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.6 Lab 5 Plan}
+\subsection*{J.6 Lab 5 Plan (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Repository:} \url{https://github.com/ssiriwan/cpe334-approval-system} (public, R-12)\end{quote}
@@ -12435,7 +12436,7 @@ Every PR has a substantive teammate review; no self-approval & R-09 \\
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.7 Lab 5 Evidence Index}
+\subsection*{J.7 Lab 5 Evidence Index (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Topic:} Theme 5 - Workflow and Approval System (corporate expense and purchase request)\end{quote}
@@ -12696,7 +12697,7 @@ Demo account passwords & Seeded into Cloud SQL, shared with the Lab 6 partner te
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.8 Lab 5 Evidence README}
+\subsection*{J.8 Lab 5 Evidence README (historical)}
 
 Raw capture files referenced by {\ttfamily .\allowbreak{}.\allowbreak{}/\allowbreak{}evidence-\allowbreak{}index.\allowbreak{}md}. Files here are transcripts, not
 summaries: they are pasted verbatim so a TA can see what the commands actually printed.
@@ -12765,7 +12766,7 @@ Notes for honesty:
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.9 Lab 5 Rulesets README}
+\subsection*{J.9 Lab 5 Rulesets README (historical)}
 
 The merge gate for Lab 5 is a GitHub \textbf{repository ruleset}, not a local habit.
 Two rulesets are needed so a failing check cannot enter the release path:
@@ -12837,7 +12838,7 @@ meaningful because this gate is enforced by the repository, not by discipline.
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.10 Lab 6 README}
+\subsection*{J.10 Lab 6 README (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Roles (handout \S{}2):} Product Team for \textbf{our} app (partner tests us) and UAT Team for \textbf{the partner's} app (we test them).\end{quote}
@@ -12938,7 +12939,7 @@ Partner product (UAT target) & {\ttfamily v0.\allowbreak{}1.\allowbreak{}0} (bas
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.11 Lab 6 Acceptance Record}
+\subsection*{J.11 Lab 6 Acceptance Record (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Partner:} ผิงโหด - {\ttfamily yakginmomo/\allowbreak{}pangtao}\end{quote}
@@ -13057,7 +13058,7 @@ Git, or the PDF. Every proposed command was read before use.
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.12 Lab 6 Controlled Exercise Report}
+\subsection*{J.12 Lab 6 Controlled Exercise Report (historical)}
 
 \begin{quote}\small\itshape \textbf{UAT Team /\allowbreak{} reporters:} Oum ({\ttfamily 67070501075}) and T ({\ttfamily 67070501021}), team ปลวกแดง\end{quote}
 \begin{quote}\small\itshape \textbf{Developer Team /\allowbreak{} product owner:} team ผิงโหด ({\ttfamily yakginmomo/\allowbreak{}pangtao})\end{quote}
@@ -13172,7 +13173,7 @@ PRs or CI runs before reporting. When a corrected build is supplied we will inde
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.13 Lab 6 Defect Chain}
+\subsection*{J.13 Lab 6 Defect Chain (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Handout:} \S{}3.4 (resolution + independent retest), \S{}3.5 (controlled exercise if no real defect)\end{quote}
@@ -13332,7 +13333,7 @@ Independent retest &  & Pending \\
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.14 Lab 6 Findings Triage}
+\subsection*{J.14 Lab 6 Findings Triage (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} ปลวกแดง --- Siriwan ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and Thanabun ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Partner:} ผิงโหด --- Chawin Chinpraditsuk ({\ttfamily 67070501012}) and Supichaya ({\ttfamily 67070501087}), repo {\ttfamily yakginmomo/\allowbreak{}pangtao}\end{quote}
@@ -13407,7 +13408,7 @@ Source: {\ttfamily yakginmomo/\allowbreak{}pangtao} branch {\ttfamily sprint-\al
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.15 Lab 6 Handoff Message to Partner Team}
+\subsection*{J.15 Lab 6 Handoff Message to Partner Team (historical)}
 
 Channel: private message /\allowbreak{} agreed handoff with the partner. Do \textbf{not} include any password here.
 
@@ -13464,7 +13465,7 @@ Oum \& T (67070501075 /\allowbreak{} 67070501021)
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.16 Lab 6 Partner-Cases Execution Summary}
+\subsection*{J.16 Lab 6 Partner-Cases Execution Summary (historical)}
 
 \begin{quote}\small\itshape \textbf{UAT Team:} Chawin and Supichaya ({\ttfamily yakginmomo/\allowbreak{}pangtao})\end{quote}
 \begin{quote}\small\itshape \textbf{Product Team:} Oum and T (our team)\end{quote}
@@ -13533,7 +13534,7 @@ in the product, and the two actual product failures are being corrected.
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.17 Lab 6 Review of Partner Product}
+\subsection*{J.17 Lab 6 Review of Partner Product (historical)}
 
 \begin{quote}\small\itshape Reviewer: Oum \& T (UAT Team) $\cdot$ Date: 22 Nov 2026 $\cdot$ Issue \#36\end{quote}
 \begin{quote}\small\itshape Partner: \url{https://github.com/yakginmomo/pangtao}\end{quote}
@@ -13642,7 +13643,7 @@ revision and private credentials are confirmed**. No billing, IAM or database ch
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.18 Lab 7 README}
+\subsection*{J.18 Lab 7 README (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) and T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Repository:} {\ttfamily cpe334-\allowbreak{}approval-\allowbreak{}system} (public) - Theme 5 Workflow and Approval System\end{quote}
@@ -13736,7 +13737,7 @@ Implementation now exists in PR \#63 (RED {\ttfamily 2b56a7b}, GREEN {\ttfamily 
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.19 Lab 7 Change Request (CR-04 Origin)}
+\subsection*{J.19 Lab 7 Change Request (CR-04 Origin) (historical)}
 
 \begin{quote}\small\itshape \textbf{Issue:} \#57 $\cdot$ \textbf{Status:} drafted, awaiting instructor/\allowbreak{}TA approval and teammate contract review\end{quote}
 \begin{quote}\small\itshape \textbf{Lab 7 rule:} the change must alter behavior \textbf{already implemented in Sprint 1}, not add a new subsystem.\end{quote}
@@ -13850,7 +13851,7 @@ Teammate contract review & \textbf{PENDING} - see {\ttfamily contract-\allowbrea
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.20 Lab 7 Impact Analysis}
+\subsection*{J.20 Lab 7 Impact Analysis (historical)}
 
 \begin{quote}\small\itshape \textbf{Issue:} \#57 $\cdot$ Pre-change commit {\ttfamily e695264} $\cdot$ Baseline {\ttfamily v0.\allowbreak{}1.\allowbreak{}0-\allowbreak{}sprint1} /\allowbreak{} {\ttfamily f35ad24}\end{quote}
 
@@ -13933,7 +13934,7 @@ Migration drift & None - no schema change; migrate status is verified unchanged 
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.21 Lab 7 Metrics}
+\subsection*{J.21 Lab 7 Metrics (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) \& T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Repository:} {\ttfamily ssiriwan/\allowbreak{}cpe334-\allowbreak{}approval-\allowbreak{}system} (Theme 5 Workflow and Approval System)\end{quote}
@@ -14100,7 +14101,7 @@ Migration drift & None - no schema change; migrate status is verified unchanged 
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.22 Lab 7 Readiness Retrospective}
+\subsection*{J.22 Lab 7 Readiness Retrospective (historical)}
 
 \begin{quote}\small\itshape \textbf{Team:} Oum ({\ttfamily 67070501075}, {\ttfamily @ssiriwan}) \& T ({\ttfamily 67070501021}, {\ttfamily @thhanabun})\end{quote}
 \begin{quote}\small\itshape \textbf{Release Target:} {\ttfamily main} (Commit {\ttfamily a5b9636}) /\allowbreak{} Google Cloud Run Revision {\ttfamily sd3cdaba1-\allowbreak{}00012-\allowbreak{}skm}\end{quote}
@@ -14214,7 +14215,7 @@ AI coding assistance (Google Antigravity /\allowbreak{} Gemini) was utilized dur
 
 \vspace{4pt}\hrule height 0.6pt\vspace{4pt}
 
-\subsection*{J.23 Lab 7 Test Plan}
+\subsection*{J.23 Lab 7 Test Plan (historical)}
 
 \begin{quote}\small\itshape \textbf{Issue:} \#58 $\cdot$ Depends on \#57 approval + contract review\end{quote}
 \begin{quote}\small\itshape \textbf{Rule:} tests are written and run against the \textbf{pre-change commit {\ttfamily e695264}} before any implementation.\end{quote}

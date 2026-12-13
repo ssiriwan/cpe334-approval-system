@@ -523,7 +523,7 @@ def render_evidence_gallery() -> str:
 
     blocks = [
         r"\subsection*{Program Demonstration Visual Evidence Gallery (\code{EV-F-01}--\code{EV-F-10})}",
-        r"Captured via Playwright (\code{e2e/final-journeys.spec.ts}, 3/3 PASS in 25.9s) and paired with the 15 verbatim backend API transcripts above. Tested code matches \code{v1.0.0-final} (\code{2cf8869}; PR \#128 modified only \code{Dockerfile}).",
+        r"Captured via Playwright (\code{e2e/final-journeys.spec.ts}, 3/3 PASS) re-run at final code \code{v1.0.0-final} (\code{2cf8869}) on 13 Dec 2026 and paired with the 15 verbatim backend API transcripts above (API behaviour unchanged since the original \#102 capture --- server code identical \code{8d06bbd}.. \code{2cf8869}; PR \#128 modified only \code{Dockerfile}).",
     ]
 
     for ev_id, rel_img, caption, opts in figures:
@@ -637,13 +637,14 @@ def build_final_latex() -> str:
 \setlength{\fboxrule}{0.5pt}
 
 \newcommand{\partheader}[2]{%
+  \phantomsection\addcontentsline{toc}{section}{#1}%
   \vspace{4pt}%
   \noindent\textbf{\textcolor{tggreen}{\LARGE #1}} \hfill \textbf{\small\textcolor{tgdark}{#2}}\par
   \vspace{2pt}\hrule height 1.2pt\vspace{6pt}%
 }
 
 \newcommand{\appendixheader}[2]{%
-  \clearpage
+  \clearpage\phantomsection\addcontentsline{toc}{section}{#1}%
   \noindent\textbf{\textcolor{tgdark}{\Large #1}} \hfill \textbf{\small\textcolor{tggreen}{#2}}\par
   \vspace{2pt}\hrule height 1.0pt\vspace{5pt}%
 }
@@ -697,7 +698,7 @@ Submitted Release Commit & \textbf{\texttt{2cf88693fbdcefdd12f490175f42873d41af4
 Deployed Application URL & \href{https://sd3cdaba1-4d7hbszvwq-as.a.run.app}{https://sd3cdaba1-4d7hbszvwq-as.a.run.app} (Google Cloud Run, \texttt{asia-southeast1}) \\
 Cloud Run Revision \& Digest & Assessed UAT re-test rev \texttt{sd3cdaba1-00018-nm2} (Deploy \texttt{48785595087}); pinned live rev \texttt{sd3cdaba1-00021-f4n} (Run \texttt{48825723939}) serving identical digest \texttt{sha256:dfa82c776d11...94612deb} \\
 Live Healthcheck Probe & \texttt{GET /api/health} $\to$ \texttt{\{"status":"ok","commit":"2cf88693fbdcefdd12f490175f42873d41af4d70"\}} \\
-Final Automated Suite & CI Run \texttt{48754035145} on \texttt{2cf8869}: \textbf{19 test files / 98 tests PASS} (0 failed, 0 skipped, 57.08s) + Playwright E2E \textbf{3/3 PASS} (25.9s) \\
+Final Automated Suite & CI Run \texttt{48754035145} on \texttt{2cf8869}: \textbf{19 test files / 98 tests PASS} (0 failed, 0 skipped, 57.08s) ; Playwright E2E (local run \#102, re-captured at final code 13 Dec) \textbf{3/3 PASS} --- separate from CI run above \\
 Independent Acceptance & Pangtao Team (Chawin \& Supichaya, 11 Dec 2026): \textbf{14/14 PASS} --- \textbf{Accepted with documented minor limitations} (0 open Critical/High defects) \\
 Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}), and Cloud Run deployment remain live through grading. Later commits on \texttt{main} are documentation-only and do not replace the assessed release image. \\
 \bottomrule
@@ -738,7 +739,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
     parts = [preamble]
 
     # ---------------- PART A ----------------
-    parts.append(r"\clearpage\label{part:a}")
+    parts.append(r"\label{part:a}")
     parts.append(r"\partheader{Part A: Final Working Product}{35 Points}")
     parts.append(parse_markdown_to_latex(read_doc("docs/final/part-a-working-product.md"), section_offset=0))
     parts.append(r"\vspace{4pt}\hrule height 0.8pt\vspace{4pt}")
@@ -941,7 +942,7 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
     # ---------------- APPENDIX J: COMPLETE PROJECT DOCUMENT ARCHIVE ----------------
     parts.append(r"\appendixheader{Appendix J: Complete Project Document Archive}{Every remaining repository MD, verbatim}\label{app:j}")
     parts.append(
-        r"""\begin{quote}\small\textbf{Completeness note:} This appendix reproduces \textit{every remaining Markdown document in the repository} verbatim (historical lab records, Deliverable 2 archive, and process notes), so the submitted PDF is fully self-contained without opening separate files. Where a historical record was superseded by later final documents (Parts A-E and Appendices A-I), the final record governs; these texts are preserved as the engineering trail required by Part B. \texttt{MASTER\_PLAN.md} is byte-identical to \texttt{AGENTS.md} (same MD5) and is therefore printed once at J.1.
+        r"""\begin{quote}\small\textbf{Completeness note:} This appendix reproduces \textit{every remaining Markdown document in the repository} verbatim (historical lab records, Deliverable 2 archive, and process notes), so the submitted PDF is fully self-contained without opening separate files. Where a historical record was superseded by later final documents (Parts A-E and Appendices A-I), the final record governs; these texts are preserved as the engineering trail required by Part B. \texttt{MASTER\_PLAN.md} is byte-identical to \texttt{AGENTS.md} (same MD5) and is therefore printed once at J.1. Historical records may carry the superseded surname spelling \texttt{Yindeepot} (Lab 6 re-test result; Lab 7 readiness retro); correct spelling: \texttt{Yindeephot}. Sections J.6--J.23 are historical lab records.
 \end{quote}"""
     )
     j_docs = [
@@ -981,7 +982,9 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
         ("J.34 Final UAT Message Draft to Pangtao Team (passwords out-of-band by design)", "docs/final/pangtao-uat-message.md"),
     ]
     for title, rel_path in j_docs:
-        parts.append(rf"\subsection*{{{title}}}")
+        _m = re.match(r"J\.(\d+)", title)
+        _suffix = " (historical)" if _m and 6 <= int(_m.group(1)) <= 23 else ""
+        parts.append(rf"\subsection*{{{title}{_suffix}}}")
         parts.append(parse_markdown_to_latex(read_doc(rel_path), section_offset=2))
         parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
     parts.append(r"\label{app:j:end}")

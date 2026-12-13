@@ -123,8 +123,8 @@
 | **NFR-02** | Performance | เวลาตอบสนอง p95 < 300 ms สำหรับ API ทั้งหมดใน Sprint 1 ภายใต้ local load 50 concurrent requests (warm DB); การดึงรายการไม่เกิดปัญหา N+1 queries | Supertest execution timer / autocannon script | S1 Baseline; S3 Recheck |
 | **NFR-03** | Persistence & Durability | ข้อมูลคำขอและประวัติทั้งหมดต้องคงอยู่หลัง restart เซิร์ฟเวอร์; รัน database migration และ idempotent seed ได้ซ้ำจากฐานข้อมูลเปล่า | Restart verification test + `prisma migrate reset` + seed script | S1; Lab 5 Deployment |
 | **NFR-04** | Validation & Error Safety | 100% ของ invalid payload ส่งคืน status 4xx พร้อมรหัส error code มาตรฐาน; ห้ามส่งคืน stack trace หรือ 500 สำหรับข้อผิดพลาดที่คาดหมายได้ | Negative & boundary unit/integration tests | S1 |
-| **NFR-05** | Testability & Traceability | 100% ของ AC ใน Sprint 1 **และ Sprint 2** ต้องมี automated test อย่างน้อย 1 ตัว; Critical journeys มี Playwright E2E | Traceability matrix + AC/TEST registry; 75 tests passing on candidate (`14 files`) | S1 / S2 |
-| **NFR-06** | Deployability & Config | รันผ่าน Docker โดยอ่าน env ทั้งหมด, ไม่มี hardcoded secret, มี `/api/health`; F-08 เพิ่ม `UPLOAD_DIR`, `MAX_ATTACHMENT_MB` (เฉพาะชื่อตัวแปรในเอกสาร) | Docker build/run + env inspection; CI quality gate on `sprint-2-staging` | Design S1; Verify Lab 5; CI S2 |
+| **NFR-05** | Testability & Traceability | 100% ของ AC ใน Sprint 1 **และ Sprint 2** ต้องมี automated test อย่างน้อย 1 ตัว; Critical journeys มี Playwright E2E | Traceability matrix + AC/TEST registry; 19 test files / 98 tests passing on `v1.0.0-final` (`2cf8869`, CI `48754035145`); see `docs/final/nfr-measurements.md` | S1 / S2 |
+| **NFR-06** | Deployability & Config | รันผ่าน Docker โดยอ่าน env ทั้งหมด, ไม่มี hardcoded secret, มี `/api/health`; F-08 เพิ่ม `UPLOAD_DIR`, `MAX_ATTACHMENT_MB` (เฉพาะชื่อตัวแปรในเอกสาร) | Docker build/run + env inspection; CI + Deploy on `main`; live `/api/health` = `2cf8869` (pinned rev `sd3cdaba1-00021-f4n`) | Design S1; Verify Lab 5; CI S2 |
 
 ---
 
@@ -151,8 +151,8 @@
 | **D-17** | Decision (F-07 v1.1) | Third seeded reviewer | เพิ่ม `finance.reviewer@cpe334.local` เพื่อให้มี stage-2 reviewer ที่แตกต่างจาก requester และ stage 1 เสมอ โดยไม่เปลี่ยน CR-04 mapping (ป้องกัน regression ของ TEST-01f) |
 | **D-18** | Decision (F-08) | Attachment storage policy | เก็บไฟล์ใน `uploads/` (gitignored) ผ่าน API ที่ authorize ทุกครั้ง; whitelist PDF/PNG/JPEG, ≤ 5 MB, ชื่อไฟล์บน disk เป็น UUID; ไม่มี delete endpoint ใน Sprint 2 |
 | **D-19** | Decision (F-09) | Server-side filters | ใช้ query params บน `/my` และ `/pending` + `AND` กับ ownership predicate; filter ต้องไม่ขยายสิทธิ์; ช่วงวันเป็น Asia/Bangkok แบบ inclusive |
-| **D-20** | Decision (S2 evidence) | Honest status labels | F-10/F-11 มี contract แต่ไม่มี AC ที่รัน → ต้องระบุเป็น *planned* ในตาราง traceability และ PDF Part C |
-| **Q-01** | Open (S3) | Global Admin Visibility | ใน Sprint 3 ผู้ดูแลระบบควรมีสิทธิ์ดูคำขอของทุกแผนกหรือไม่ (ต้องตกลงตอนทำ F-10) |
+| **D-20** | Decision (S2 evidence) | Honest status labels | F-10/F-11 เดิมมีเพียง contract ใน Sprint 2 → ระบุเป็น *planned* ณ เวลานั้น; อัปเดต 13 ธ.ค. 2026: implemented และ PASS บน `v1.0.0-final` (ดู §9) |
+| **Q-01** | Resolved (F-10, Sprint 3) | Global Admin Visibility | Admin เห็น users ทั้งหมดและรายการคำขอที่ assignable ผ่าน `/admin` ได้ แต่ตัดสินคำขอใด ๆ ไม่ได้ (403) — ตาม F-10 contract |
 | **Q-02** | Resolved (D-16/F-06) | Return for Revision Rules | ยื่นใหม่แล้ว **assign ใหม่ตาม CR-04** จาก amount/category/time ปัจจุบัน ไม่ใช่ reviewer คนเดิมเสมอไป |
 | **Q-03** | Resolved (D-18/F-08) | Attachment Storage Strategy | ≤ 5 MB, PDF/PNG/JPEG, local `uploads/`, authorize ผ่าน API ทุกครั้ง |
 

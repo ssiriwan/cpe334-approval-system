@@ -126,7 +126,7 @@ All demo accounts use a synthetic local password documented in the README. No pr
 - Authorization checks role, ownership, assignment, and state in the required order.
 - Hiding a button is not authorization; the API must return the correct `401`/`403`/`400` error.
 - `REVIEWER` may create requests in Sprint 1 so that BR-01 no-self-approval can be tested with a real reviewer-owned request.
-- `ADMIN` is present in the enum for future work only; it is not seeded and has no Sprint 1 endpoint.
+- `ADMIN` is present in the enum for future work only; it is not seeded and has no Sprint 1 endpoint. *(Sprint 3: ADMIN activated with a seeded account and endpoints — see §14.)*
 
 ### 4.2 Endpoint permission matrix
 
@@ -439,7 +439,7 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 
 ### 13.5 Known limitations of the candidate
 
-- `ADMIN` role/endpoints remain planned (F-10).
+- `ADMIN` role/endpoints implemented in Sprint 3 (F-10) — see §14 below; this §13 list is the Sprint 1/2 baseline.
 - Multi-stage is bounded at two stages; `RETURN` from `PENDING_STAGE2` is rejected.
 - Attachments are append-only in Sprint 2 (no delete/update) and the MIME check trusts the declared content type.
 - Stateless JWT logout still leaves a stolen token valid until expiry.
