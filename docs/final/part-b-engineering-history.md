@@ -2,7 +2,7 @@
 
 > **CPE 334 Final Delivery — Part B (15 pts)** · **Issue:** #109  
 > **Project:** Corporate Expense & Purchase Request Approval System · **Theme 5**  
-> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeepot (`67070501075`, `@ssiriwan`, Oum) & Thanaboon Tikaew (`67070501021`, `@thhanabun`, T)  
+> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeephot (`67070501075`, `@ssiriwan`, Oum) & Thanaboon Tikaew (`67070501021`, `@thhanabun`, T)  
 > **Repository:** `https://github.com/ssiriwan/cpe334-approval-system`  
 > **Final Assessed Tag / Commit:** `v1.0.0-final` · `2cf88693fbdcefdd12f490175f42873d41af4d70`
 
@@ -187,7 +187,7 @@ All blockers resolved. Approved and ready to merge into `sprint-3-staging`.
 
 > *Per Final Delivery §4.1, this table is stated once here and cross-referenced from other sections.*
 
-| Work Area & Sprint | Siriwan Yindeepot (`67070501075`, Oum / `@ssiriwan`) | Thanaboon Tikaew (`67070501021`, T / `@thhanabun`) |
+| Work Area & Sprint | Siriwan Yindeephot (`67070501075`, Oum / `@ssiriwan`) | Thanaboon Tikaew (`67070501021`, T / `@thhanabun`) |
 | :--- | :--- | :--- |
 | **Baseline Specs & Architecture (S1)** | Author: SRS, Feature Inventory, Traceability Matrix (`#1`, PR `#11`) | Author: System-Level SDS & 3-Sprint Plan (`#2`, PR `#10`); Reviewer (`#11`) |
 | **Sprint 1 Core Slices (F-01..F-05 write)** | Author: F-02/F-03 Requester slice (`#4`, PR `#15`); Substantive Reviewer: Auth (`#12`), Reviewer slice (`#16`), Release `#18` | Author: F-01 Auth (`#3`, PR `#12`), F-04 Reviewer slice (`#5`, PR `#16`), Release PR `#18`; Reviewer (`#15`) |

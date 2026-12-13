@@ -2,9 +2,9 @@
 
 > **CPE 334 Final Delivery — Part D (20 pts)** · **Issues:** #105, #103, #106  
 > **Project:** Corporate Expense & Purchase Request Approval System · **Theme 5**  
-> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeepot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T)  
+> **Team:** Pluak Daeng (ปลวกแดง) — Siriwan Yindeephot (`67070501075`, Oum) & Thanaboon Tikaew (`67070501021`, T)  
 > **Assessed Final Release:** `v1.0.0-final` · Commit `2cf88693fbdcefdd12f490175f42873d41af4d70`  
-> **Live Cloud Run Service:** `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` · Revision `sd3cdaba1-00018-nm2`
+> **Live Cloud Run Service:** `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` · Pinned live revision `sd3cdaba1-00021-f4n` (assessed UAT rev `sd3cdaba1-00018-nm2`, identical digest)
 
 ---
 
@@ -183,8 +183,8 @@ Independent acceptance testing was performed by the **Pangtao Team (Chawin & Sup
 
 | Defect ID / Issue | Source & Version Found | Severity | Affected Behavior & Root Cause | Fix Commit / PR | Re-Test Version & Status |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| **`F-PB-01`** (`#39`) | Lab 6 Partner UAT (`v0.1.0-sprint1`) | Medium | Validation/UI defect flagged by independent partner tester | `854aa67` (PR `#51`, TDD RED `97a01a6`) | Re-tested **PASS** (Lab 6 PR `#50`, preserved in regression suite) |
-| **`F-PB-02`** (`#39`) | Lab 6 Partner UAT (`v0.1.0-sprint1`) | Medium | Decision/display defect flagged by independent partner tester | `854aa67` (PR `#51`, TDD RED `97a01a6`) | Re-tested **PASS** (Lab 6 PR `#50`, preserved in regression suite) |
+| **`F-PB-01`** (`#39`) | Lab 6 Partner UAT (`v0.1.0-sprint1`, runtime `f371c23`) | **Major** | Valid 2-decimal amount `1234567.89` rejected — float `v*100` rounding (`123456788.99999999`) in client+server validation (case `UAT-PB-03`, AC-01/BR-04) | `854aa67`, merge `90e9fac` (PR `#51`, TDD RED `97a01a6`) | Partner re-test **PASS** on corrected release rev `sd3cdaba1-00010-lxj` (23 Nov 2026; acceptance Decision B signed after retest); regression preserved in suite (`requests.test.ts` F-PB-01) |
+| **`F-PB-02`** (`#39`) | Lab 6 Partner UAT (`v0.1.0-sprint1`, runtime `f371c23`) | **Minor** | Oversized request body returned `500 INTERNAL_ERROR` instead of 4xx — `entity.too.large` unmapped in the error handler (case `UAT-PB-04`, AC-02/AC-04/NFR-04) | `854aa67`, merge `90e9fac` (PR `#51`, TDD RED `97a01a6`) | Partner re-test **PASS** on rev `sd3cdaba1-00010-lxj` (live smoke: 200k body → `400 VALIDATION_ERROR`); regression preserved (`requests.test.ts` F-PB-02) |
 | **`D-UAT103-01`** (`#127`) | Final UAT Round 1 (`a206778`, rev `sd3cdaba1-00017-6v9`) | **High** | `POST /api/requests/:id/attachments` returned `500 INTERNAL_ERROR` on Cloud Run because the container ran as `USER node` without a writable `/app/uploads` directory | `9bdfbb0` / `2cf8869` (PR `#128`: `RUN mkdir -p /app/uploads && chown -R node:node /app/uploads`) | Re-tested **PASS** by Pangtao on `2cf8869` / `sd3cdaba1-00018-nm2` (2026-12-11 20:00 ICT, `EV-UAT103-08-retest-api.md`) |
 
 **Unresolved Critical / High Blockers:** **None (0 open blockers).**
@@ -209,9 +209,9 @@ Independent acceptance testing was performed by the **Pangtao Team (Chawin & Sup
 | **2. Automated Tests** | Full build + regression suite green on final commit; meaningful assertions; 0 disabled/skipped | **MET** — CI Run `48754035145` on `2cf8869`: **19 files / 98 tests PASS**, `0 failed`, `0 skipped`; E2E **3/3 PASS** |
 | **3. Review & Integration** | Contract-first, bounded branches, non-author reviews, staging integration, recorded main releases | **MET** — Verified across all 3 sprints (`docs/final/part-b-engineering-history.md`, PR `#16`, `#117`, `#125`, `#128`) |
 | **4. Independent Acceptance** | Independent partner UAT executed on final deployment; defects fixed & re-tested | **MET** — Pangtao Team **14/14 PASS** (`D-UAT103-01` fixed in `#128`, re-tested PASS; `docs/final/uat-103-execution-log.md`) |
-| **5. Deployment & Persistence** | Deployed from `main` via pipeline; `/api/health` matches tag; durable data survives redeploy | **MET** — Deploy Run `48785595087`, `sd3cdaba1-00018-nm2`, `/api/health` = `2cf8869`, `UAT103-14` PASS |
+| **5. Deployment & Persistence** | Deployed from `main` via pipeline; `/api/health` matches tag; durable data survives redeploy | **MET** — Deploy Run `48785595087`, `sd3cdaba1-00021-f4n` (pinned; same digest as assessed `00018-nm2`), `/api/health` = `2cf8869`, `UAT103-14` PASS |
 | **6. Engineering Documents** | Final SRS, Feature Inventory, System SDS, all contracts/AC/STS, Traceability Matrix match code | **MET** — Updated & verified in `docs/srs.md`, `docs/features.md`, `docs/system-sds.md`, `docs/traceability.md`, `docs/sprints/` |
-| **7. Configuration & Secrets** | Reproducible Docker/env/migration/seed setup; synthetic data only; 0 real secrets in repo/PDF | **MET** — `secret_scan.py`: **247 files, 0 real secrets**; `.env.example` & `README.md` current; Cloud SQL + Secret Manager |
+| **7. Configuration & Secrets** | Reproducible Docker/env/migration/seed setup; synthetic data only; 0 real secrets in repo/PDF | **MET** — `secret_scan.py`: **340 files, 0 real secrets**; `.env.example` & `README.md` current; Cloud SQL + Secret Manager |
 
 ---
 
@@ -225,7 +225,7 @@ Independent acceptance testing was performed by the **Pangtao Team (Chawin & Sup
 | **Delivery Pipeline Run** | `.github/workflows/deploy.yml` Run **`48785595087`** (`2026-12-11T12:46:56Z` – `12:52:26Z`, **success**) |
 | **Cloud Run Migration Job** | `sd3cdaba1-migrate` execution **`sd3cdaba1-migrate-8f8jr`** (`prisma migrate deploy` — 4 migrations already applied, no data reset) |
 | **Deployed Image Digest** | `asia-southeast1-docker.pkg.dev/cpe-se-course-2026/sd3cdaba1/sd3cdaba1@sha256:dfa82c776d1155065611d86a308d4ca22f65cb6e0e0f386938e4ccba94612deb` |
-| **Public URL & Active Revision** | `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` · **`sd3cdaba1-00018-nm2`** (100% traffic) |
+| **Public URL & Active Revision** | `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` · **`sd3cdaba1-00021-f4n`** pinned live (100% traffic; rollback-pin to the assessed `2cf8869` image — UAT round-2 revision was `sd3cdaba1-00018-nm2`, identical digest) |
 | **Post-Deploy Health Check** | `GET /api/health` -> `commit: "2cf88693fbdcefdd12f490175f42873d41af4d70"` (verified both in deploy smoke step and by Pangtao at 19:59 ICT) |
 | **Post-Deploy Persistence Proof** | `UAT103-14` (`EV-UAT103-14-api.md`): `REQ-20261211-0003` created before redeploy (`sd3cdaba1-00017-6v9`) retrieved intact after redeploy (`sd3cdaba1-00018-nm2`) with `status=APPROVED`, `stage=2`, `amount=8600.00`, and all 4 identical `ApprovalHistory` rows |
 | **Availability & Freeze Statement** | Tag `v1.0.0-final` (`2cf8869`), the GitHub repository, and Cloud Run service `sd3cdaba1` remain live and accessible through the grading period. Subsequent commits on `main` are documentation-only and do not alter the deployed application image or tag `v1.0.0-final`. |

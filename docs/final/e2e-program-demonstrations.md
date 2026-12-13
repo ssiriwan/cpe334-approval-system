@@ -1,7 +1,7 @@
 # Final Delivery Program Demonstrations — Playwright E2E & API Transcripts (Issue #102)
 
 > **Issue:** #102 (`[Final Part A/D] Playwright E2E final journeys and UI screenshots`)
-> **Owner:** Siriwan Yindeepot (67070501075, `@ssiriwan`) · **Reviewer:** Thanaboon Tikaew (67070501021, `@thhanabun`)
+> **Owner:** Siriwan Yindeephot (67070501075, `@ssiriwan`) · **Reviewer:** Thanaboon Tikaew (67070501021, `@thhanabun`)
 > **Date:** 11 Dec 2026 (00:42 ICT / `2026-12-10T17:42Z`)
 > **Tested Version:** `sprint-3-staging` commit `2463a6b` (includes F-01..F-10 + Issue #78 UI conventions) + PostgreSQL 17 (Docker)
 > **Command:** `npx playwright test e2e/final-journeys.spec.ts --reporter=list`

@@ -126,7 +126,7 @@ All demo accounts use a synthetic local password documented in the README. No pr
 - Authorization checks role, ownership, assignment, and state in the required order.
 - Hiding a button is not authorization; the API must return the correct `401`/`403`/`400` error.
 - `REVIEWER` may create requests in Sprint 1 so that BR-01 no-self-approval can be tested with a real reviewer-owned request.
-- `ADMIN` is present in the enum for future work only; it is not seeded and has no Sprint 1 endpoint.
+- `ADMIN` is present in the enum for future work only; it is not seeded and has no Sprint 1 endpoint. *(Sprint 3: ADMIN activated with a seeded account and endpoints — see §14.)*
 
 ### 4.2 Endpoint permission matrix
 
@@ -439,7 +439,7 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 
 ### 13.5 Known limitations of the candidate
 
-- `ADMIN` role/endpoints remain planned (F-10).
+- `ADMIN` role/endpoints implemented in Sprint 3 (F-10) — see §14 below; this §13 list is the Sprint 1/2 baseline.
 - Multi-stage is bounded at two stages; `RETURN` from `PENDING_STAGE2` is rejected.
 - Attachments are append-only in Sprint 2 (no delete/update) and the MIME check trusts the declared content type.
 - Stateless JWT logout still leaves a stolen token valid until expiry.
@@ -451,7 +451,7 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 
 - **F-09 reporting:** `GET /api/requests/reports/summary` and role-guarded `/reports/review-summary`; base ownership/assignment predicate composed with optional filters via `AND`; server-computed `{ count, byStatus, byCategory, amountTotal }`; no schema change.
 - **F-10 admin:** `ADMIN` is active with `GET /api/admin/users`, `GET /api/admin/requests` (assignable statuses only), `PATCH /api/admin/users/:id/role`, `PATCH /api/admin/requests/:id/assignment`; two additive migrations (`20261210092816_admin_history_actions`, `20261210092916_nullable_history_request_for_admin_audit`) add `ADMIN_*` history actions and nullable `ApprovalHistory.requestId` for system audit rows; one synthetic ADMIN account (private credentials); reassignment validates the requested stage against the current stage; BR-01/role guards mean an ADMIN still cannot decide any request (`403 FORBIDDEN` before SELF_APPROVAL check). Route `/admin` is ADMIN-only in navigation and routing.
-- **F-11:** measured NFR results in `docs/final/nfr-measurements.md` (secret scan 0 findings; p95 1.01/6.89/10.66 ms; restart persistence proof); CSRF/rate-limit deferred by documented decision.
+- **F-11:** measured NFR results in `docs/final/nfr-measurements.md` (secret scan 247 files / 0 real secrets; 5-endpoint p95 1.85 / 8.47 / 8.92 / 16.79 / 6.31 ms vs 300 ms target; restart & Cloud Run redeploy persistence proof); CSRF/rate-limit deferred by documented decision.
 - **UI:** `SummaryCard` on My Requests and reviewer queue; single `/admin` screen (users table + reassignment form) with ADMIN-only navigation/route and shared loading/empty/error states.
 - **CI:** `sprint-3-staging` added to `ci-docker.yml` triggers (#110); deployment remains `main`-only through `deploy.yml`.
 
@@ -463,4 +463,5 @@ PENDING --RETURN(reviewer)--> RETURNED --RESUBMIT(owner)--> PENDING (re-resolve 
 | :--- | :--- | :--- | :--- | :--- |
 | v1.0 | 6 Nov 2026 | Initial system-level SDS baseline for Sprint 1. | T | Oum |
 | v1.1 | 28 Nov 2026 | Add §12 for CR-05 lifecycle, migration bundle, F-05..F-09 endpoints/UI/config, and candidate limitations; refresh FR/BR/NFR references. | T | Oum |
-| v1.2 | 10 Dec 2026 | Add §14 for final F-09 reporting, F-10 admin, F-11 measured NFR and CI trigger. | T | Oum (pending review) |
+| v1.2 | 10 Dec 2026 | Add §14 for final F-09 reporting, F-10 admin, F-11 measured NFR and CI trigger. | T | Oum (approved, PR #119) |
+| v1.3 | 13 Dec 2026 | Refresh F-11 5-endpoint p95 measurements and final release status (`v1.0.0-final`, `2cf8869`). | Oum | T |

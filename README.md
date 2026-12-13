@@ -3,9 +3,9 @@
 > **Final Integrated Product Release — `v1.0.0-final` (Sprints 1–3 Complete)**  
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Theme:** Theme 5 — Workflow and Approval System (Corporate Expense & Purchase Requests)  
-> **Live Deployment:** `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` (`v1.0.0-final` · `2cf8869` · revision `sd3cdaba1-00018-nm2`)  
+> **Live Deployment:** `https://sd3cdaba1-4d7hbszvwq-as.a.run.app` (`v1.0.0-final` · `2cf8869` · pinned live revision `sd3cdaba1-00021-f4n`, serving the assessed `2cf8869` digest; UAT round-2 revision was `sd3cdaba1-00018-nm2`)  
 > **Authors (Team Pluak Daeng / ปลวกแดง):**
-> - Siriwan Yindeepot / Oum (`67070501075`, `@ssiriwan`)
+> - Siriwan Yindeephot / Oum (`67070501075`, `@ssiriwan`)
 > - Thanaboon Tikaew / T (`67070501021`, `@thhanabun`)
 
 ---

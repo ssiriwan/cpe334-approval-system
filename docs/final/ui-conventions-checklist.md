@@ -1,7 +1,7 @@
 # UI Conventions & Role-Aware State Checklist (Issue #78)
 
 > **Issue:** #78 (`[D2 cross-cutting] UI conventions and role-aware states for new screens`)
-> **Owner:** Siriwan Yindeepot (67070501075, `@ssiriwan`) · **Reviewer:** Thanaboon Tikaew (67070501021, `@thhanabun`)
+> **Owner:** Siriwan Yindeephot (67070501075, `@ssiriwan`) · **Reviewer:** Thanaboon Tikaew (67070501021, `@thhanabun`)
 > **Date:** 10 Dec 2026
 > **Baseline:** `sprint-3-staging` (integrated F-01..F-10)
 

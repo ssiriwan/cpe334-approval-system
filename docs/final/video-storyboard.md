@@ -9,7 +9,7 @@
 
 ## 1. Mandatory Spec Constraints
 
-- **Hard Length Cap:** **Maximum 4:00** (target runtime **3:50**, leave a 10 s safety margin).
+- **Hard Length Cap:** **Maximum 4:00** (target runtime **3:50**, leave a 10 s safety margin). *(TA adjustment 13 Dec 2026: ceiling raised to 10 minutes; the recorded video is 5:04 — see `part-e-video.md`.)*
 - **Co-Presentation:** Both students appear **together in the same recording** (side-by-side camera or PiP over the screen) — not split calls.
 - **Segment 1 uses slides** (`intro-slides.html`, open fullscreen in the browser and screen-record it); **all other segments are the live deployed app** — no mockups.
 - **Hosts:** YouTube **Unlisted** ("Anyone with the link can view"), verified in a logged-out Incognito window; link submitted separately on LEB2 and indexed in Final PDF Part E (`docs/final/part-e-video.md`, to be created after recording).
@@ -61,6 +61,6 @@ My Requests summary view. *"ครบ 11 ฟีเจอร์, เทสต์�
 
 - [ ] Dry-run 20 s: both voices clear, Network JSON readable at 1080p, slide text readable, total ≤ 3:55
 - [ ] One clean take of Segment 2 (retake only that segment if needed; keep cuts invisible)
-- [ ] Upload to YouTube → **Unlisted** → verify playback in logged-out Incognito from 0:00 to end
-- [ ] Record exact title, URL, duration, and per-segment timestamps in `docs/final/part-e-video.md` + Final PDF Part E; submit link on LEB2
-- [ ] No further deploys/merges to `main` after recording (deployed image must stay `2cf8869`); docs PRs after this point merge with `[skip ci]`
+- [x] Upload to YouTube → **Unlisted** → verify playback in logged-out Incognito from 0:00 to end (recorded 5:04, verified 13 Dec 2026 — see `part-e-video.md`)
+- [x] Record exact title, URL, duration, and per-segment timestamps in `docs/final/part-e-video.md` + Final PDF Part E; submit link on LEB2
+- [x] No further deploys/merges to `main` after recording (deployed image must stay `2cf8869`); docs PRs after this point merge with `[skip ci]`
