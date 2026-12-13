@@ -463,55 +463,55 @@ def render_evidence_gallery() -> str:
             "EV-F-01",
             "docs/final/evidence/EV-F-01-returned-stage1.png",
             r"F-06 (\code{AC-14.1}) | Role: \code{REVIEWER} (\code{manager.hybrid}) | Stage-1 reviewer returns high-value request (\code{REQ-20261210-0008}, 8,500 THB) with mandatory comment; status transitions to \code{RETURNED}.",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-02",
             "docs/final/evidence/EV-F-02-resubmitted-attachment.png",
             r"F-06 (\code{AC-14.2}, \code{14.4}), F-08 (\code{AC-16.1}, \code{16.3}) | Role: \code{REQUESTER} (\code{oum.requester}) | Owner edits amount to 8,600.00 THB, resubmits to \code{PENDING}, and uploads synthetic PNG receipt \code{vendor-receipt-e2e.png}.",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-03",
             "docs/final/evidence/EV-F-03-stage1-pending-stage2.png",
             r"F-07 (\code{AC-15.1}, \code{15.2}) | Role: \code{REVIEWER} (\code{manager.hybrid}) | Stage-1 approval of high-value request (> 5,000 THB) transitions status to \code{PENDING\_STAGE2} with \code{Stage 2 / 2} badge.",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-04",
             "docs/final/evidence/EV-F-04-admin-reassign-stage2.png",
             r"F-10 (\code{AC-18.2}, \code{18.4}), \#78 | Role: \code{ADMIN} (\code{admin@cpe334.local}) | Admin lists users (no \code{passwordHash}) and reassigns Stage-2 active request to \code{finance.reviewer} with confirmation banner.",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-05",
             "docs/final/evidence/EV-F-05-stage2-approved-audit.png",
             r"F-07 (\code{AC-15.3}), F-05 (\code{AC-13.1}, \code{13.2}), F-10 | Role: \code{REVIEWER} (\code{finance.reviewer}) | Stage-2 final approval yields \code{APPROVED}; chronological timeline displays \code{SUBMITTED}, \code{RETURNED}, \code{RESUBMITTED}, \code{APPROVED} (st1), \code{ADMIN\_REASSIGNED}, and \code{APPROVED} (st2).",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-06",
             "docs/final/evidence/EV-F-06-filter-summary-persisted.png",
             r"F-03, F-09 (\code{AC-17.1}..17.7), NFR-03 | Role: \code{REQUESTER} (\code{oum.requester}) | Filtered URL (\code{?status=APPROVED\&category=SOFTWARE}) and server-aggregated \code{SummaryCard} survive full browser reload.",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-07",
             "docs/final/evidence/EV-F-07-validation-rejection.png",
             r"F-02 (\code{AC-02}), BR-04, NFR-04 | Role: \code{REQUESTER} | Boundary validation rejects amount \code{0} near field in UI, backed by API \code{400 VALIDATION\_ERROR} (\code{API-E2E05-01}).",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-08",
             "docs/final/evidence/EV-F-08-access-403-forbidden.png",
             r"F-10 (\code{AC-18.1}), BR-05, \#78 | Role: \code{REQUESTER} | Non-admin navigating to \code{/admin} receives role-aware \code{403 --- Forbidden} UI, backed by API \code{403 FORBIDDEN} (\code{API-E2E06-03}).",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-09",
             "docs/final/evidence/EV-F-09-self-approval-blocked.png",
             r"F-04 (\code{AC-07}), BR-01 | Role: \code{REVIEWER} (\code{manager.hybrid}, owner) | Reviewer attempting to approve own request is blocked by backend \code{403 SELF\_APPROVAL\_NOT\_ALLOWED} (\code{API-E2E06-06}).",
-            r"width=0.90\textwidth,height=0.35\textheight,keepaspectratio",
+            r"width=0.90\textwidth,height=0.52\textheight,keepaspectratio",
         ),
         (
             "EV-F-10",
@@ -714,7 +714,7 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \midrule
 \textbf{Part A} & pp.~\pageref{part:a}--\pageref{part:a:end} & Final Working Product & 35 pts & \texttt{F-01}--\texttt{F-11} completion table, 9-step cross-sprint journey, negative/access matrices, 15 API transcripts \& 10 screenshots (\texttt{EV-F-01}--\texttt{10}) \\
 \textbf{Part B} & pp.~\pageref{part:b}--\pageref{part:b:end} & Engineering Process \& Team Evidence & 15 pts & 3-sprint release table, 2 verbatim PR chains (S1 \#5/PR \#16, S3 \#98/PR \#117), TDD RED/GREEN log, Contribution table, AI-use declaration \\
-\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--F \\
+\textbf{Part C} & pp.~\pageref{part:c}--\pageref{part:c:end} & Final Requirements \& Traceability & 20 pts & Complete traceability matrix v2.1 (\texttt{FR-01}--\texttt{11}, \texttt{BR-01}--\texttt{07}, \texttt{NFR-01}--\texttt{06}), measured NFRs (\texttt{nfr-measurements.md}), links to Appendices A--I \\
 \textbf{Part D} & pp.~\pageref{part:d}--\pageref{part:d:end} & Final QA \& Product DoD & 20 pts & CI \texttt{48754035145} output (19/98 PASS), 2 test excerpts (\texttt{TEST-16.5}, \texttt{TEST-19.1/19.6/19.9}), UAT summary, Defect/Debt register, DoD, Deploy/Setup \\
 \textbf{Part E} & pp.~\pageref{part:e}--\pageref{part:e:end} & Demonstration Video & 10 pts & Video title, Unlisted YouTube URL (\href{https://youtu.be/GrBKqlsTZ3M}{youtu.be/GrBKqlsTZ3M}), assessed release \texttt{v1.0.0-final} (\texttt{2cf8869}), 15-point timestamp index (5:04) \\
 \midrule
@@ -724,6 +724,9 @@ Availability \& Freeze & Repository, tag \texttt{v1.0.0-final} (\texttt{2cf8869}
 \textbf{App.~D} & pp.~\pageref{app:d}--\pageref{app:d:end} & All Feature Contracts (AC/STS) & (Part C) & Complete Sprints 1--3 feature contracts \texttt{F-01}--\texttt{F-11} + \texttt{CR-04} \& \texttt{CR-05} \\
 \textbf{App.~E} & pp.~\pageref{app:e}--\pageref{app:e:end} & Independent UAT Record (\#103) & (Part D) & Signed Pangtao execution log (14/14 PASS), defect report \texttt{D-UAT103-01}, all 15 verbatim API transcripts (incl.\ \texttt{EV-UAT103-08} re-test), UAT pack \\
 \textbf{App.~F} & pp.~\pageref{app:f}--\pageref{app:f:end} & Checklist, UI \& Migrations & (Part D/\S{}5) & Full render of \texttt{submission-checklist.md} (\#112), \texttt{ui-conventions-checklist.md} (\#78) \& \texttt{migration-note.md} \\
+\textbf{App.~G} & pp.~\pageref{app:g}--\pageref{app:g:end} & Repository \& Deployment Pack & (Part D) & Full \texttt{README.md}, config/deployment files verbatim (\texttt{.env.example}, \texttt{Dockerfile}, \texttt{docker-compose.yml}, \texttt{deploy/release.sh}, workflows), architecture companion (\texttt{architecture.md}) \\
+\textbf{App.~H} & pp.~\pageref{app:h}--\pageref{app:h:end} & Sprint Plans, Completions \& Lab Evidence & (Part B/D) & Three-sprint plan, Sprint 1 verification record, Sprint 2/3 completion records, Lab 5 GCP setup/deployment, Lab 6 reciprocal UAT records \\
+\textbf{App.~I} & pp.~\pageref{app:i}--\pageref{app:i:end} & Verification Inventory & (Part C/D) & API endpoint inventory (20 endpoints), 98-test inventory by file, full Prisma schema \\
 \midrule
 \textbf{Total} & \textbf{pp.~1--\pageref{LastPage}} & \textbf{Complete Self-Contained Package} & \textbf{100 pts} & \textbf{Single authoritative Contribution, AI-use \& Limitations sections cross-referenced by page} \\
 \bottomrule
@@ -878,6 +881,61 @@ UI Conventions Checklist and Migration Notes appear in \textbf{Appendix~F (pp.~\
     parts.append(r"\subsection*{F.3 Database Migration \& Rollback Notes}")
     parts.append(parse_markdown_to_latex(read_doc("docs/sprints/sprint-2/migration-note.md"), section_offset=2))
     parts.append(r"\label{app:f:end}")
+
+    # ---------------- APPENDIX G: REPOSITORY & DEPLOYMENT PACK ----------------
+    parts.append(r"\appendixheader{Appendix G: Repository, Deployment \& Architecture Pack}{README + config/deployment files verbatim}\label{app:g}")
+    parts.append(r"\subsection*{G.1 Project README (setup, runbook \& operations)}")
+    parts.append(parse_markdown_to_latex(read_doc("README.md"), section_offset=2))
+    parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    g2_files = [
+        ("G.2 Configuration Example: .env.example", ".env.example"),
+        ("G.3 Container Image Definition: Dockerfile", "Dockerfile"),
+        ("G.4 Local Stack Definition: docker-compose.yml", "docker-compose.yml"),
+        ("G.5 Release Script: deploy/release.sh (migrate -> digest deploy -> smoke)", "deploy/release.sh"),
+        ("G.6 Deployment Workflow: .github/workflows/deploy.yml (WIF keyless deploy)", ".github/workflows/deploy.yml"),
+        ("G.7 CI Workflow: .github/workflows/ci-docker.yml (quality gate)", ".github/workflows/ci-docker.yml"),
+    ]
+    for title, rel_path in g2_files:
+        parts.append(rf"\subsection*{{{title}}}")
+        raw = open(os.path.join(BASE_DIR, rel_path), encoding="utf-8").read()
+        parts.append(parse_markdown_to_latex("```\n" + raw.rstrip() + "\n```", section_offset=2))
+        parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    parts.append(r"\subsection*{G.8 Architecture Companion: Interactive Diagram Description (architecture.md)}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/architecture.md"), section_offset=2))
+    parts.append(r"\label{app:g:end}")
+
+    # ---------------- APPENDIX H: SPRINT PLANS, COMPLETIONS & LAB EVIDENCE ----------------
+    parts.append(r"\appendixheader{Appendix H: Sprint Plans, Completions \& Lab Evidence}{Plans + Lab 5-7 records}\label{app:h}")
+    h_docs = [
+        ("H.1 Three-Sprint Plan (goals, dependencies \& exam-period plan)", "docs/sprints/plan.md"),
+        ("H.2 Sprint 1 Verification Record (Deliverable 1 Part F)", "docs/sprints/sprint-1/verification-part-f.md"),
+        ("H.3 Sprint 2 Completion: F-05 Audit View", "docs/sprints/sprint-2/f-05-completion.md"),
+        ("H.4 Sprint 2 Completion: F-06 Return \& Resubmission", "docs/sprints/sprint-2/f-06-completion.md"),
+        ("H.5 Sprint 2 Completion: F-07 Multi-Stage Approval", "docs/sprints/sprint-2/f-07-completion.md"),
+        ("H.6 Sprint 2 Completion: F-08 Attachments", "docs/sprints/sprint-2/f-08-completion.md"),
+        ("H.7 Sprint 2 Continuity \& Change Register (Part A Continuity)", "docs/sprints/sprint-2/part-a-continuity-and-changes.md"),
+        ("H.8 Sprint 3 Completion: F-09 Search \& Filtering", "docs/sprints/sprint-3/f-09-completion.md"),
+        ("H.9 Sprint 3 Completion: F-09 Reporting Aggregation", "docs/sprints/sprint-3/f-09-reporting-completion.md"),
+        ("H.10 Sprint 3 Completion: F-10 Admin Management", "docs/sprints/sprint-3/f-10-completion.md"),
+        ("H.11 Sprint 3 Progress \& Remaining-Work Record", "docs/sprints/sprint-3/progress-and-remaining-work.md"),
+        ("H.12 Lab 5: GCP Project Setup (course-provisioned resources)", "docs/labs/lab-05/gcp-setup.md"),
+        ("H.13 Lab 5: Deployment Record", "docs/labs/lab-05/deployment.md"),
+        ("H.14 Lab 6: Case Pack Sent to Partner (UAT cases for our Sprint 1 product)", "docs/labs/lab-06/uat-cases-for-partner.md"),
+        ("H.15 Lab 6: Partner Execution Results on Our Product", "docs/labs/lab-06/execution-results-partner.md"),
+        ("H.16 Lab 6: Partner Re-Test Result", "docs/labs/lab-06/execution-retest-result-partner.md"),
+        ("H.17 Lab 6: Our Independent UAT of Pangtao v1.0.0 --- Execution Record (14/14 PASS)", "docs/labs/lab-06/pangtao-v1-uat-execution.md"),
+    ]
+    for title, rel_path in h_docs:
+        parts.append(rf"\subsection*{{{title}}}")
+        parts.append(parse_markdown_to_latex(read_doc(rel_path), section_offset=2))
+        parts.append(r"\vspace{4pt}\hrule height 0.6pt\vspace{4pt}")
+    parts.append(r"\label{app:h:end}")
+
+    # ---------------- APPENDIX I: VERIFICATION INVENTORY ----------------
+    parts.append(r"\appendixheader{Appendix I: Verification Inventory}{Endpoints - 98 tests - Prisma schema}\label{app:i}")
+    parts.append(r"\subsection*{I.1 Endpoint, Test \& Schema Inventory (generated from released code)}")
+    parts.append(parse_markdown_to_latex(read_doc("docs/final/appendix-i-verification-inventory.md"), section_offset=2))
+    parts.append(r"\label{app:i:end}")
 
     parts.append(r"\end{document}")
     return "\n\n".join(parts)
